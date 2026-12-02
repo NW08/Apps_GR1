@@ -36,11 +36,33 @@ firebase-debug.log*
 firestore-debug.log*
 ui-debug.log*
 
-# Mobile platforms & builds
+# Flutter & Dart build output / caches
+.dart_tool/
+**/.dart_tool/
+.pub-cache/
+**/.pub-cache/
+.pub/
+**/.pub/
+build/
+**/build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.widget_preview/
+**/.widget_preview/
+app.*.symbols
+app.*.map.json
+
+# Mobile & desktop platforms / builds
 android/
 **/android/
 ios/
 **/ios/
+linux/
+**/linux/
+macos/
+**/macos/
+windows/
+**/windows/
 .gradle/
 **/.gradle/
 local.properties
@@ -133,7 +155,13 @@ Thumbs.db
 !/src/Semana_09/Clase_16/control-electoral/android/
 !/src/Semana_09/Clase_16/control-electoral/android/gradle/wrapper/gradle-wrapper.jar
 /src/Semana_09/Clase_16/control-electoral/node_modules
-/src/Semana_10/Clase_18/node_modules
+/src/Semana_10/Clase_18/turismo/.dart_tool
+/src/Semana_10/Clase_18/turismo/build
+/src/Semana_10/Clase_18/turismo/android
+/src/Semana_10/Clase_18/turismo/ios
+/src/Semana_10/Clase_18/turismo/linux
+/src/Semana_10/Clase_18/turismo/macos
+/src/Semana_10/Clase_18/turismo/windows
 /src/Semana_10/Clase_19/node_modules
 
 # APKs de entrega (excepciones a *.apk)

@@ -10,6 +10,7 @@ Cada carpeta corresponde a un proyecto independiente con su propio README.md don
 
 | #   | Proyecto                                                | Descripción                                                      | Novedad                         |
 | --- | ------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------- |
+| 18  | [`Turismo`](./src/Semana_10/Clase_18/)                  | Primer Proyecto Flutter: interfaz base con cantones de Loja.     | Flutter, Dart, material_ui      |
 | 17  | [`Control Electoral`](./src/Semana_09/Clase_16/)        | Prueba 2: escrutinio con roles, actas con foto, GPS y dashboard. | Supabase RLS + Edge Functions   |
 | 16  | [`smartCampus`](./src/Semana_08/Clase_15/)              | Repaso del bimestre: actividades, usuarios API y sensores.       | Firestore, Motion, Preferences  |
 | 15  | [`novaSync`](./src/Semana_08/Clase_14/)                 | Mensajería en tiempo real con salas, multimedia y GPS.           | Supabase + Firebase RTDB        |
