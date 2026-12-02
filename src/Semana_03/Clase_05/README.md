@@ -30,14 +30,20 @@ cd Apps_GR1/src/Semana_03/Clase_05
 
 _(o `cd src/Semana_03/Clase_05` si ya estás dentro del repositorio)_
 
-2. **Ingresa a la carpeta `gps` e instala las dependencias de la aplicación**
+2. **Instala Ionic CLI (dependencias raíz de la clase)**
+
+```bash
+npm install
+```
+
+3. **Ingresa a la carpeta `gps` e instala las dependencias de la aplicación**
 
 ```bash
 cd gps
 npm install
 ```
 
-3. **Ejecuta el servidor de desarrollo local**
+4. **Ejecuta el servidor de desarrollo local**
 
 ```bash
 ionic serve
@@ -45,7 +51,7 @@ ionic serve
 
 > **Nota:** Si no tienes Ionic instalado de forma global en tu equipo, también puedes iniciar el servidor con `npx ionic serve`.
 
-4. **Visualiza la aplicación**
+5. **Visualiza la aplicación**
 
 - La aplicación se abrirá automáticamente en tu navegador en `http://localhost:8100/`.
 - Permite el acceso a la ubicación cuando el navegador lo solicite para obtener tus coordenadas GPS reales.

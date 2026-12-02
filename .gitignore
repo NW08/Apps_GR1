@@ -77,6 +77,7 @@ Thumbs.db
 
 # Projects by Week/Class (explicit mappings)
 /src/Semana_01/Clase_01/node_modules
+/src/Semana_01/Clase_01/CV/android
 /src/Semana_01/Clase_01/CV/node_modules
 /src/Semana_02/Clase_02/node_modules
 /src/Semana_02/Clase_02/multiplos/android
@@ -109,6 +110,10 @@ Thumbs.db
 /src/Semana_06/Clase_10/hello-firebase/android
 /src/Semana_06/Clase_10/hello-firebase/node_modules
 /src/Semana_06/Clase_10/hello-firebase/.firebase
+/src/Semana_06/Clase_11/node_modules
+/src/Semana_06/Clase_11/municipio/android
+/src/Semana_06/Clase_11/municipio/node_modules
+/src/Semana_06/Clase_11/municipio/.firebase
 /src/Semana_07/Clase_12/node_modules
 /src/Semana_07/Clase_12/TalentFlow/android
 /src/Semana_07/Clase_12/TalentFlow/node_modules
@@ -116,12 +121,20 @@ Thumbs.db
 /src/Semana_07/Clase_13/node_modules
 /src/Semana_07/Clase_13/ionic-sensores/android
 /src/Semana_07/Clase_13/ionic-sensores/node_modules
+/src/Semana_08/Clase_14/node_modules
 /src/Semana_08/Clase_14/nova/android
 /src/Semana_08/Clase_14/nova/node_modules
+/src/Semana_08/Clase_14/nova/.firebase
+/src/Semana_08/Clase_15/node_modules
+/src/Semana_08/Clase_15/smart/android
+/src/Semana_08/Clase_15/smart/node_modules
+/src/Semana_09/Clase_16/node_modules
 # control-electoral versiona su android/ (permisos y wrapper Gradle 9.1); los artefactos los excluye su propio .gitignore
 !/src/Semana_09/Clase_16/control-electoral/android/
 !/src/Semana_09/Clase_16/control-electoral/android/gradle/wrapper/gradle-wrapper.jar
 /src/Semana_09/Clase_16/control-electoral/node_modules
+/src/Semana_10/Clase_18/node_modules
+/src/Semana_10/Clase_19/node_modules
 
 # APKs de entrega (excepciones a *.apk)
 !/src/Semana_05/Clase_08/app-debug.apk

@@ -30,7 +30,7 @@ cd Apps_GR1/src/Semana_02/Clase_02
 
 _(o `cd src/Semana_02/Clase_02` si ya estás dentro del repositorio)_
 
-2. **Instala Ionic CLI (dependencias raíz)**
+2. **Instala Ionic CLI (dependencias raíz de la clase)**
 
 En la carpeta `src/Semana_02/Clase_02`, ejecuta la primera instalación para tener Ionic CLI disponible:
 

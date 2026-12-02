@@ -1,4 +1,4 @@
-# UrbanInspect|| `SEMANA 05 - CLASE 08 (28|10|2026)`
+# UrbanInspect || `SEMANA 05 - CLASE 08 (28|10|2026)`
 
 Se realizó este proyecto como práctica y evaluación en la materia de Desarrollo de Aplicaciones Móviles mediante **Ionic**, **Angular (Standalone Components)** y **Capacitor**, implementando la solución **UrbanInspect**: una aplicación móvil para el reporte, consulta, geolocalización, verificación meteorológica, cambio de estado y seguimiento de incidencias de infraestructura urbana en el Distrito Metropolitano de Quito (DMQ). La aplicación integra servicios nativos del dispositivo (cámara, geolocalización y persistencia en preferencias) junto con servicios en la nube (MockAPI, Cloudinary y Open-Meteo) bajo una arquitectura reactiva zoneless y modo claro forzado.
 
@@ -26,10 +26,10 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 ```bash
 git clone https://github.com/NW08/Apps_GR1.git
-cd Apps_GR1/src/Clase_08
+cd Apps_GR1/src/Semana_05/Clase_08
 ```
 
-_(o `cd src/Clase_08` si ya estás dentro del repositorio)_
+_(o `cd src/Semana_05/Clase_08` si ya estás dentro del repositorio)_
 
 2. **Instala Ionic CLI (dependencias raíz de la clase)**
 

@@ -21,22 +21,29 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 ### Pasos
 
-1. **Clona el repositorio y navega al directorio del proyecto**
+1. **Clona el repositorio y navega al directorio de la clase**
 
 ```bash
 git clone https://github.com/NW08/Apps_GR1.git
-cd Apps_GR1/src/Semana_04/Clase_07/explorer
+cd Apps_GR1/src/Semana_04/Clase_07
 ```
 
-_(o `cd src/Semana_04/Clase_07/explorer` si ya estás dentro del repositorio)_
+_(o `cd src/Semana_04/Clase_07` si ya estás dentro del repositorio)_
 
-2. **Instala las dependencias de la aplicación**
+2. **Instala Ionic CLI (dependencias raíz de la clase)**
 
 ```bash
 npm install
 ```
 
-3. **Ejecuta el servidor de desarrollo local**
+3. **Ingresa a la carpeta `explorer` e instala las dependencias de la aplicación**
+
+```bash
+cd explorer
+npm install
+```
+
+4. **Ejecuta el servidor de desarrollo local**
 
 ```bash
 ionic serve
@@ -44,7 +51,7 @@ ionic serve
 
 > **Nota:** Si no tienes el Ionic CLI instalado de forma global, puedes ejecutar el servidor directamente con `npx ionic serve` o con `npm start`.
 
-4. **Visualiza la aplicación**
+5. **Visualiza la aplicación**
 
 - La aplicación se abrirá automáticamente en tu navegador en `http://localhost:8100/`.
 - Puedes utilizar la consola de desarrollador (F12) en modo dispositivo móvil para visualizarla en formato smartphone.
