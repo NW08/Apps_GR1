@@ -1,7 +1,0 @@
-{
-  "name": "smartCampus",
-  "integrations": {
-    "capacitor": {}
-  },
-  "type": "angular-standalone"
-}
