@@ -268,7 +268,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Agrega en `android/app/src/main/AndroidManifest.xml` los permisos `CAMERA`, `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION` (`INTERNET` ya viene incluido) y genera el APK desde **Build → Build APK(s)**.
+Agrega en `android/app/src/main/AndroidManifest.xml` los permisos `CAMERA`, `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION` (`INTERNET` ya viene incluido). El APK entregado se compiló con el Gradle wrapper **9.1.0**: ajusta `distributionUrl` en `android/gradle/wrapper/gradle-wrapper.properties` (la plantilla de Capacitor trae 8.14.3) y genera el APK desde **Build → Build APK(s)**.
 
 7. **Desplegar en la web (Firebase Hosting)**
 
