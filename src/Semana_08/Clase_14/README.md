@@ -56,19 +56,25 @@ _(o `cd src/Semana_08/Clase_14` si ya estás dentro del repositorio)_
 > git subtree push --prefix=src/Semana_08/Clase_14/nova nova master
 > ```
 
-2. **Ingresa a la carpeta `nova` e instala las dependencias de la aplicación**
+2. **Instala las dependencias raíz de la clase**
+
+```bash
+npm install
+```
+
+3. **Ingresa a la carpeta `nova` e instala las dependencias de la aplicación**
 
 ```bash
 cd nova
 npm install
 ```
 
-3. **Configura Supabase y Firebase**
+4. **Configura Supabase y Firebase**
 
 - En Supabase, ejecuta [`nova/supabase/schema.sql`](./nova/supabase/schema.sql) desde el **SQL Editor**.
 - En Firebase, habilita **Realtime Database** y publica las reglas de [`nova/firebase/database.rules.json`](./nova/firebase/database.rules.json).
 
-4. **Crea el archivo `.env` con las credenciales**
+5. **Crea el archivo `.env` con las credenciales**
 
 ```bash
 cp .env.example .env
@@ -78,7 +84,7 @@ Completa la URL y la clave **anon** de Supabase, y la configuración de la app w
 
 > **Importante:** `.env` y `env.config.ts` nunca se suben al repositorio; ambos están excluidos en `.gitignore`. Nunca uses la clave `service_role` de Supabase en la app.
 
-5. **Ejecuta el servidor de desarrollo local en el navegador**
+6. **Ejecuta el servidor de desarrollo local en el navegador**
 
 ```bash
 npx ionic serve
@@ -86,7 +92,7 @@ npx ionic serve
 
 > **Nota:** Se utiliza `npx` para ejecutar Ionic CLI directamente desde las dependencias del proyecto o las instaladas en el sistema.
 
-6. **Compila y sincroniza con Android Studio (Nativo)**
+7. **Compila y sincroniza con Android Studio (Nativo)**
 
 ```bash
 npx ionic build
@@ -95,7 +101,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Agrega los permisos `CAMERA`, `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION` en el `AndroidManifest.xml` y ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada.
+Agrega los permisos `CAMERA`, `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION` en el `AndroidManifest.xml`; el APK entregado se compiló con el Gradle wrapper **9.1.0** (`distributionUrl` en `android/gradle/wrapper/gradle-wrapper.properties`; la plantilla de Capacitor trae 8.14.3). Luego ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada.
 
 ---
 

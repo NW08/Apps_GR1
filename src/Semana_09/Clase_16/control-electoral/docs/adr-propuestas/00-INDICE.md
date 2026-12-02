@@ -2,7 +2,7 @@
 
 > **Estado:** propuestas individuales de Josué Ortiz (Equipo 6), presentadas en la deliberación del 2026-11-24. Cada archivo conserva
 > la propuesta original y registra su resultado en «Estado» y «Consenso del equipo». Las decisiones definitivas del equipo están en
-> `../adr-final/` y en `../ADR-CONSOLIDADO.md`.
+> [`../adr/`](../adr/) y en [`../grupal/ADR-CONSOLIDADO.md`](../grupal/ADR-CONSOLIDADO.md).
 
 ## Lista de decisiones
 
