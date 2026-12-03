@@ -52,11 +52,13 @@ flutter create . --platforms=android   # solo la primera vez (la carpeta android
 flutter run
 ```
 
-Para generar el APK de depuración:
+Para generar el APK de release:
 
 ```bash
-flutter build apk --debug
+flutter build apk --release
 ```
+
+El APK compilado está en [`turismo/app-release.apk`](./turismo/app-release.apk).
 
 ---
 
@@ -69,6 +71,7 @@ flutter build apk --debug
 | `turismo/analysis_options.yaml` | Reglas de análisis estático basadas en `flutter_lints` y exclusión de directorios generados.                                                  |
 | `turismo/assets/images/`        | Directorio reservado para imágenes locales del proyecto (declarado en `pubspec.yaml`).                                                        |
 | `turismo/web/`                  | Plantilla web (`index.html`, `manifest.json`, íconos) para ejecución directa en navegador.                                                    |
+| `turismo/app-release.apk`       | APK compilado en modo release listo para instalar en Android.                                                                                 |
 | `turismo/README.md`             | Guía y estructura específica de la aplicación Flutter `turismo`.                                                                              |
 
 ---

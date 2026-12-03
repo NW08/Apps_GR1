@@ -50,11 +50,13 @@ flutter create . --platforms=android   # solo la primera vez
 flutter run
 ```
 
-Para generar el APK de depuración:
+Para generar el APK de release:
 
 ```bash
-flutter build apk --debug
+flutter build apk --release
 ```
+
+El APK compilado está en [`app-release.apk`](./app-release.apk).
 
 ---
 
@@ -69,6 +71,7 @@ flutter build apk --debug
 | `analysis_options.yaml` | Configuración de reglas de análisis estático con `package:flutter_lints/flutter.yaml` y exclusión de directorios generados.                                        |
 | `assets/images/`        | Carpeta configurada para recursos gráficos locales del proyecto.                                                                                                   |
 | `web/`                  | Archivos base (`index.html`, `manifest.json`, `favicon.png` e íconos) para ejecución en navegador web.                                                             |
+| `app-release.apk`       | APK compilado en modo release listo para instalar en Android.                                                                                                      |
 
 ---
 
