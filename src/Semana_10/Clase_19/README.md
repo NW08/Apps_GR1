@@ -97,3 +97,4 @@ flutter test
 Desarrollado por:
 
 - **Ortiz Josué** · EPN · Periodo 2026B
+- **Eduardo Ganchala** · EPN · Periodo 2026B
