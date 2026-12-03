@@ -162,7 +162,13 @@ Thumbs.db
 /src/Semana_10/Clase_18/turismo/linux
 /src/Semana_10/Clase_18/turismo/macos
 /src/Semana_10/Clase_18/turismo/windows
-/src/Semana_10/Clase_19/node_modules
+/src/Semana_10/Clase_19/poke_fl/.dart_tool
+/src/Semana_10/Clase_19/poke_fl/build
+/src/Semana_10/Clase_19/poke_fl/android
+/src/Semana_10/Clase_19/poke_fl/ios
+/src/Semana_10/Clase_19/poke_fl/linux
+/src/Semana_10/Clase_19/poke_fl/macos
+/src/Semana_10/Clase_19/poke_fl/windows
 
 # APKs de entrega (excepciones a *.apk)
 !/src/Semana_05/Clase_08/app-debug.apk
