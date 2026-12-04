@@ -56,6 +56,8 @@ Para generar el APK de release:
 flutter build apk --release
 ```
 
+El APK compilado está en [`app-release.apk`](./app-release.apk).
+
 > **Nota para release en Android:** asegúrate de incluir `<uses-permission android:name="android.permission.INTERNET" />` en `android/app/src/main/AndroidManifest.xml` antes de compilar el APK de release para permitir las peticiones HTTP a PokéAPI.
 
 ---
@@ -71,6 +73,7 @@ flutter build apk --release
 | `analysis_options.yaml`             | Configuración de reglas de análisis estático con `package:flutter_lints/flutter.yaml` y exclusión de directorios generados.                                                                                                                                                                            |
 | `test/widget_test.dart`             | Prueba de widgets que verifica el renderizado de `PokemonApp`, el título `Lista de Pokémon` y el botón de recarga (`Icons.refresh`).                                                                                                                                                                   |
 | `web/`                              | Archivos base (`index.html`, `manifest.json`, `favicon.png` e `icons/`) para ejecución en navegador web.                                                                                                                                                                                               |
+| `app-release.apk`                   | APK compilado en modo release listo para instalar en Android.                                                                                                                                                                                                                                          |
 
 ---
 
@@ -91,9 +94,9 @@ flutter test
 
 ---
 
-## Autor
+## Autores
 
 Desarrollado por:
 
-- **Ortiz Josué** · EPN · Periodo 2026B
 - **Ganchala Eduardo** · EPN · Periodo 2026B
+- **Ortiz Josué** · EPN · Periodo 2026B

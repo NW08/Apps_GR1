@@ -1,5 +1,7 @@
 # PokéAPI Flutter - Infinite Scroll || `SEMANA 10 - CLASE 19 (03|12|2026)`
 
+### Ganchala Eduardo & Ortiz Josué
+
 Se realizó esta práctica en la materia de Desarrollo de Aplicaciones Móviles con **Flutter** y **Dart** (carpeta `poke_fl`, paquete `pokemonapi`), tomando como base el repositorio de referencia [jzaldumbide/pokemonapi_flutter](https://github.com/jzaldumbide/pokemonapi_flutter). La aplicación consume la API REST pública de **PokéAPI** mediante `http` y construye la interfaz con `material_ui`, integrando `infinite_scroll_pagination` v5 (`PagingController`, `PagingListener`, `PagedListView` y `RefreshIndicator`) para cargar Pokémon en páginas de 20 elementos, resolver sus sprites y detalles en paralelo mediante `Future.wait`, y ofrecer estados de error y reintento tanto en la primera carga como en páginas adicionales.
 
 La documentación específica de la aplicación está en el [README de `poke_fl`](./poke_fl/README.md).
@@ -58,6 +60,8 @@ Para generar el APK de release:
 flutter build apk --release
 ```
 
+El APK compilado está en [`poke_fl/app-release.apk`](./poke_fl/app-release.apk).
+
 > **Nota para release en Android:** asegúrate de incluir `<uses-permission android:name="android.permission.INTERNET" />` en `android/app/src/main/AndroidManifest.xml` antes de compilar el APK de release para permitir las peticiones HTTP a PokéAPI.
 
 ---
@@ -70,8 +74,9 @@ flutter build apk --release
 | `poke_fl/pubspec.yaml`          | Metadatos del paquete `pokemonapi` (`v1.1.0+2`), SDK Dart `^3.5.4` y dependencias (`flutter`, `material_ui`, `http`, `infinite_scroll_pagination`, `cupertino_icons`, `flutter_test`, `flutter_lints`). |
 | `poke_fl/analysis_options.yaml` | Reglas de análisis estático basadas en `flutter_lints` y exclusión de directorios generados y de plataformas.                                                                              |
 | `poke_fl/test/widget_test.dart` | Prueba de widget que verifica el renderizado inicial del título `Lista de Pokémon` y el botón de actualización (`Icons.refresh`).                                                          |
-| `poke_fl/web/`                  | Plantilla web (`index.html`, `manifest.json`, íconos) para ejecución directa en navegador.                                                                                                 |
-| `poke_fl/README.md`             | Guía y estructura específica de la aplicación Flutter `poke_fl`.                                                                                                                           |
+| `poke_fl/web/`                  | Plantilla web (`index.html`, `manifest.json`, íconos) para ejecución directa en navegador.                                                                                                             |
+| `poke_fl/app-release.apk`       | APK compilado en modo release listo para instalar en Android.                                                                                                                                          |
+| `poke_fl/README.md`             | Guía y estructura específica de la aplicación Flutter `poke_fl`.                                                                                                                                       |
 
 ---
 
@@ -92,9 +97,9 @@ flutter test
 
 ---
 
-## Autor
+## Autores
 
 Desarrollado por:
 
+- **Ganchala Eduardo** · EPN · Periodo 2026B
 - **Ortiz Josué** · EPN · Periodo 2026B
-- **Eduardo Ganchala** · EPN · Periodo 2026B
