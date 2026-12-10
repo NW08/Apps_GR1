@@ -12,7 +12,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Visual Studio Code](https://code.visualstudio.com/)   | Editor de código recomendado                              |
@@ -88,3 +88,11 @@ ionic serve
 
 5. **Diseño de Interfaz Minimalista:**
    - Estética limpia y funcional en tonos neutros y monocromáticos, eliminando gradientes pesados, sombras excesivas y saturación visual innecesaria.
+
+---
+
+## Autor
+
+Desarrollado por:
+
+- **Ortiz Josué** · EPN · Periodo 2026B

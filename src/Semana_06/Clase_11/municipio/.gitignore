@@ -30,6 +30,7 @@ log.txt
 build/
 local.properties
 *.apk
+!/app-debug.apk
 *.aab
 
 # Compiled output

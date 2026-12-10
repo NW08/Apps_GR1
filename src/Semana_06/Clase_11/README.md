@@ -4,6 +4,8 @@ Se realizó esta práctica en la materia de Desarrollo de Aplicaciones Móviles 
 
 - **Hosting URL:** https://app-quito-prueba.web.app
 - **Project Console:** https://console.firebase.google.com/project/app-quito-prueba/overview
+- **Documentación de la aplicación:** [README de `municipio`](./municipio/README.md)
+- **APK de depuración:** [Descargar `app-debug.apk`](./municipio/app-debug.apk)
 
 ---
 
@@ -15,7 +17,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Firebase CLI](https://firebase.google.com/docs/cli)   | Incluido en las dependencias de `municipio` (`firebase-tools`) |
@@ -78,7 +80,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada, o genera el APK desde **Build > Build APK(s)**.
+Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada, o genera el APK desde **Build > Build APK(s)**. El APK compilado de la práctica está disponible en [`municipio/app-debug.apk`](./municipio/app-debug.apk).
 
 ---
 
@@ -93,14 +95,29 @@ Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo fís
 
 ## Vista General del Proyecto
 
-| Componente / Archivo  | Responsabilidad                                                                       |
-| --------------------- | ------------------------------------------------------------------------------------- |
-| `municipio/src/`      | Código de UrbanInspect, igual al de la [Clase 09](../../Semana_05/Clase_09/).          |
-| `firebase.json`       | Configuración de Firebase Hosting con directorio público `www` y soporte SPA.          |
-| `.firebaserc`         | Proyecto activo en Firebase (`app-quito-prueba`).                                      |
-| `angular.json`        | Salida de compilación en `www/`, el mismo directorio que publica Firebase.             |
-| `capacitor.config.ts` | Configuración de Capacitor (`io.ionic.starter`) con directorio web `www`.              |
-| `debug.apk`           | APK de depuración generado desde Android Studio.                                       |
+| Componente / Archivo                                               | Responsabilidad                                                                       |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| `municipio/src/`                                                   | Código de UrbanInspect, igual al de la [Clase 09](../../Semana_05/Clase_09/).         |
+| [`municipio/README.md`](./municipio/README.md)                     | Documentación detallada de la aplicación, sus pantallas, validaciones y despliegue.   |
+| [`municipio/firebase.json`](./municipio/firebase.json)             | Configuración de Firebase Hosting con directorio público `www` y soporte SPA.         |
+| [`municipio/.firebaserc`](./municipio/.firebaserc)                 | Proyecto activo en Firebase (`app-quito-prueba`).                                     |
+| [`municipio/angular.json`](./municipio/angular.json)               | Salida de compilación en `www/`, el mismo directorio que publica Firebase.            |
+| [`municipio/capacitor.config.ts`](./municipio/capacitor.config.ts) | Configuración de Capacitor (`io.ionic.starter`) con directorio web `www`.             |
+| [`municipio/app-debug.apk`](./municipio/app-debug.apk)             | APK de depuración generado desde Android Studio.                                      |
+
+---
+
+## Calidad de Código y Linter
+
+Dentro de la carpeta `municipio/`, el proyecto incluye scripts configurados para análisis estático y formateo de código:
+
+```bash
+# Ejecutar verificación de linter, tipos y estilos Prettier
+npm run lint
+
+# Aplicar correcciones automáticas de eslint y formateo Prettier
+npm run lint:fix
+```
 
 ---
 

@@ -219,6 +219,8 @@ cd novaSync
 npm install
 ```
 
+> **Nota (monorepo):** Si ya clonaste el repositorio general de la materia (`Apps_GR1`), la aplicación se encuentra en `src/Semana_08/Clase_14/nova`: ejecuta `cd src/Semana_08/Clase_14/nova` y luego `npm install`.
+
 2. **Configurar Supabase**
    1. Crea un proyecto en [Supabase](https://supabase.com/).
    2. En **SQL Editor**, ejecuta todo [`supabase/schema.sql`](./supabase/schema.sql) (se puede volver a ejecutar sin errores para aplicar cambios). Crea las tablas, las políticas RLS, el trigger `handle_new_user`, la función `join_room_by_code`, los _buckets_ `avatars` y `chat-media`, y habilita Realtime.

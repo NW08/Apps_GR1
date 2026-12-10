@@ -38,7 +38,7 @@ _(o `cd src/Semana_04/Clase_06` si ya estás dentro del repositorio)_
 > **Nota:** La aplicación `poke` también se mantiene en el repositorio compartido del equipo ([Eduxrd-o/PokeAPP](https://github.com/Eduxrd-o/PokeAPP)). En el repositorio general se integra mediante `git subtree`, por lo que sus archivos forman parte del repositorio y se sincronizan con:
 >
 > ```bash
-> git remote add poke git@github.com:Eduxrd-o/PokeAPP.git   # solo la primera vez
+> git remote add poke https://github.com/Eduxrd-o/PokeAPP.git   # solo la primera vez
 > git subtree pull --prefix=src/Semana_04/Clase_06/poke poke master --squash
 > git subtree push --prefix=src/Semana_04/Clase_06/poke poke master
 > ```
@@ -121,14 +121,19 @@ Los artefactos firmados de la versión `1.0.0` ya están listos en la carpeta de
 
 ## Calidad de Código y Linter
 
-El proyecto incluye scripts configurados para análisis estático y formateo de código:
+El proyecto incluye scripts configurados dentro de la carpeta `poke/` para análisis estático, formateo de código y pruebas unitarias (ver también [`./poke/README.md`](./poke/README.md)):
 
 ```bash
-# Ejecutar verificación de linter, tipos y estilos Prettier
+cd poke
+
+# Ejecutar verificación de linter (ESLint), tipos de e2e y formato Prettier
 npm run lint
 
-# Aplicar correcciones automáticas de eslint y formateo Prettier
+# Aplicar correcciones automáticas de ESLint y formateo Prettier
 npm run lint:fix
+
+# Ejecutar pruebas unitarias (Vitest)
+npm run test:unit
 ```
 
 ---

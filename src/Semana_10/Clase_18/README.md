@@ -12,12 +12,12 @@ La documentación específica de la aplicación está en el [README de `turismo`
 
 Antes de empezar, asegúrate de contar con el entorno base:
 
-| Herramienta                                                 | Versión recomendada                                    |
-| ----------------------------------------------------------- | ------------------------------------------------------ |
-| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0`                                            |
-| [Dart SDK](https://dart.dev/get-dart)                       | `^3.14.0` (incluido con Flutter)                       |
-| [Android Studio](https://developer.android.com/studio)      | Para compilación y ejecución nativa en Android         |
-| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart) |
+| Herramienta                                                 | Versión recomendada                                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0` (según `pubspec.lock`)                                                    |
+| [Dart SDK](https://dart.dev/get-dart)                       | `^3.14.0` (`>=3.14.0 <4.0.0` en `pubspec.yaml`, incluido con Flutter)                 |
+| [Android Studio](https://developer.android.com/studio)      | Para compilación y ejecución nativa en Android                                        |
+| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart)                                |
 
 ---
 
@@ -68,7 +68,7 @@ El APK compilado está en [`turismo/app-release.apk`](./turismo/app-release.apk)
 | ------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
 | `turismo/lib/main.dart`         | Punto de entrada (`main`), widget raíz `MyApp` y widgets personalizados `TitleSection` (título, subtítulo, estrella y autor) y `TextSection`. |
 | `turismo/pubspec.yaml`          | Metadatos de la app, SDK Dart `^3.14.0`, dependencias (`flutter`, `material_ui`, `flutter_lints`) y registro de recursos `assets/images/`.    |
-| `turismo/analysis_options.yaml` | Reglas de análisis estático basadas en `flutter_lints` y exclusión de directorios generados.                                                  |
+| `turismo/analysis_options.yaml` | Reglas de análisis estático basadas en `flutter_lints` y exclusión de directorios generados y de plataformas.                                 |
 | `turismo/assets/images/`        | Directorio reservado para imágenes locales del proyecto (declarado en `pubspec.yaml`).                                                        |
 | `turismo/web/`                  | Plantilla web (`index.html`, `manifest.json`, íconos) para ejecución directa en navegador.                                                    |
 | `turismo/app-release.apk`       | APK compilado en modo release listo para instalar en Android.                                                                                 |

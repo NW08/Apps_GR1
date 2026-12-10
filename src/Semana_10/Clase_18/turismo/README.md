@@ -10,12 +10,12 @@ Aplicación móvil desarrollada con **Flutter**, **Dart** y **`material_ui`** co
 
 Antes de empezar, asegúrate de contar con el entorno base:
 
-| Herramienta                                                 | Versión recomendada                                    |
-| ----------------------------------------------------------- | ------------------------------------------------------ |
-| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0`                                            |
-| [Dart SDK](https://dart.dev/get-dart)                       | `^3.14.0` (incluido con Flutter)                       |
-| [Android Studio](https://developer.android.com/studio)      | Para compilación y emulación nativa en Android         |
-| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart) |
+| Herramienta                                                 | Versión recomendada                                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------- |
+| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0` (según `pubspec.lock`)                                                    |
+| [Dart SDK](https://dart.dev/get-dart)                       | `^3.14.0` (`>=3.14.0 <4.0.0` en `pubspec.yaml`, incluido con Flutter)                 |
+| [Android Studio](https://developer.android.com/studio)      | Para compilación y emulación nativa en Android                                        |
+| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart)                                |
 
 ---
 
@@ -68,7 +68,7 @@ El APK compilado está en [`app-release.apk`](./app-release.apk).
 | `TitleSection`          | Widget personalizado con `Padding`, `Row` y `Expanded(Column)` que muestra el título en negrita (`CANTONES DE LA PROVINCIA DE LOJA`), subtítulo, ícono estrella y autor. |
 | `TextSection`           | Widget personalizado con `Padding` y `Text` (`softWrap: true`) que renderiza el listado de 10 cantones de la provincia de Loja.                                    |
 | `pubspec.yaml`          | Configuración del paquete `turismo` (`v0.1.0+1`), SDK Dart `^3.14.0`, dependencias (`flutter`, `material_ui`, `flutter_lints`) y declaración de `assets/images/`.   |
-| `analysis_options.yaml` | Configuración de reglas de análisis estático con `package:flutter_lints/flutter.yaml` y exclusión de directorios generados.                                        |
+| `analysis_options.yaml` | Configuración de reglas de análisis estático con `package:flutter_lints/flutter.yaml` y exclusión de directorios generados y de plataformas.                       |
 | `assets/images/`        | Carpeta configurada para recursos gráficos locales del proyecto.                                                                                                   |
 | `web/`                  | Archivos base (`index.html`, `manifest.json`, `favicon.png` e íconos) para ejecución en navegador web.                                                             |
 | `app-release.apk`       | APK compilado en modo release listo para instalar en Android.                                                                                                      |

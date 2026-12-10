@@ -200,6 +200,8 @@ cd TalentFlow
 npm install
 ```
 
+> **Nota (monorepo):** Si ya clonaste el repositorio general de la materia (`Apps_GR1`), la aplicación se encuentra en `src/Semana_07/Clase_12/TalentFlow`: ejecuta `cd src/Semana_07/Clase_12/TalentFlow` y luego `npm install`.
+
 2. **Configurar Firebase**
    1. En la [consola de Firebase](https://console.firebase.google.com/) crea un proyecto, habilita **Cloud Firestore** y registra una **app web** (Configuración del proyecto → General → Tus apps).
    2. Copia la plantilla y completa los valores del SDK:
@@ -281,6 +283,26 @@ Capturas sin datos sensibles, guardadas en [`docs/evidencias/`](./docs/evidencia
 ---
 
 ## 9. Pruebas
+
+Se ejecutaron **7 casos de prueba funcionales** sobre el registro, la validación, la persistencia en Cloud Firestore, el detalle, la edición y el ordenamiento de perfiles. Las capturas se almacenan en [`docs/pruebas/`](./docs/pruebas/):
+
+| ID    | Caso de prueba          | Resultado verificado                                                                                      | Captura                                                       |
+| ----- | ----------------------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------- |
+| `P01` | Registro válido         | El formulario completo pasa todas las validaciones, guarda en `candidatos` y muestra toast de éxito.      | [`P01-registro-valido.jpeg`](docs/pruebas/P01-registro-valido.jpeg) |
+| `P02` | Persistencia            | El perfil recién guardado persiste en Cloud Firestore y aparece listado tras recargar la pestaña.         | [`P02-persistencia.jpeg`](docs/pruebas/P02-persistencia.jpeg) |
+| `P03` | Validación vacío        | Al enviar el formulario vacío se marcan los errores por campo, aparece aviso y no se escribe en Firestore.| [`P03-validacion-vacio.jpeg`](docs/pruebas/P03-validacion-vacio.jpeg) |
+| `P04` | Validación de rangos    | Se rechazan valores fuera de rango o formato inválido (teléfono, experiencia, aspiración, fechas, resumen).| [`P04-validacion-rangos.jpeg`](docs/pruebas/P04-validacion-rangos.jpeg) |
+| `P05` | Detalle del candidato   | Al abrir una tarjeta se despliega el `ion-modal` con todos los datos, consentimiento y marcas de tiempo.  | [`P05-detalle.jpeg`](docs/pruebas/P05-detalle.jpeg)           |
+| `P06` | Edición de perfil       | **Editar perfil** precarga los datos, valida cambios y actualiza el documento con `actualizadoEn`.        | [`P06-edicion.jpeg`](docs/pruebas/P06-edicion.jpeg)           |
+| `P07` | Ordenamiento por fecha  | El `ion-segment` alterna correctamente el listado entre **Recientes** y **Antiguos** según `creadoEn`.    | [`P07-ordenamiento.jpeg`](docs/pruebas/P07-ordenamiento.jpeg) |
+
+| P01 · Registro válido | P02 · Persistencia | P03 · Validación vacío | P04 · Validación de rangos |
+| :---: | :---: | :---: | :---: |
+| ![P01 Registro válido](docs/pruebas/P01-registro-valido.jpeg) | ![P02 Persistencia](docs/pruebas/P02-persistencia.jpeg) | ![P03 Validación vacío](docs/pruebas/P03-validacion-vacio.jpeg) | ![P04 Validación de rangos](docs/pruebas/P04-validacion-rangos.jpeg) |
+
+| P05 · Detalle del candidato | P06 · Edición de perfil | P07 · Ordenamiento por fecha |
+| :---: | :---: | :---: |
+| ![P05 Detalle](docs/pruebas/P05-detalle.jpeg) | ![P06 Edición](docs/pruebas/P06-edicion.jpeg) | ![P07 Ordenamiento](docs/pruebas/P07-ordenamiento.jpeg) |
 
 ### APK Resultante
 > [Descargar APK](app-debug.apk)

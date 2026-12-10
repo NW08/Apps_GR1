@@ -1,4 +1,4 @@
-# Control Electoral — Prueba 2
+# Control Electoral — Prueba 2 || `SEMANA 09 - CLASE 16 (25|11|2026)`
 
 Aplicación móvil para gestionar, registrar y supervisar el escrutinio electoral de una organización política en **Pichincha / Quito**:
 recintos, juntas receptoras del voto (JRV), actas de alcaldía y prefectura con foto y GPS, y un dashboard consolidado.
@@ -17,7 +17,7 @@ desarrollo individual de **Josué Ortiz**.
 
 | Elemento | Versión |
 |---|---|
-| Node.js | 26.x |
+| Node.js | v22.x / v26.x o LTS vigente |
 | Angular / Angular CLI | 22.3 (TypeScript 6.0) |
 | Ionic Angular (standalone) | 9.0 |
 | Capacitor | 8.6 · `@capacitor/camera` · `@capacitor/geolocation` |
@@ -38,9 +38,10 @@ recuperación por correo; las cuentas se crean con Edge Functions, sin claves ad
 
 ## Instalación y ejecución
 
-Requisitos: Node 26, Android Studio (SDK 36) y JDK 21. **No se instala nada globalmente**: las CLIs se usan con `npx`.
+Requisitos: Node.js v22.x / v26.x o LTS vigente, Android Studio (SDK 36) y JDK 21. **No se instala nada globalmente**: las CLIs se usan con `npx`.
 
 ```bash
+cd src/Semana_09/Clase_16/control-electoral   # omite este paso si ya estás dentro de la carpeta
 npm install
 cp src/environments/environment.example.ts src/environments/environment.ts
 cp src/environments/environment.example.ts src/environments/environment.prod.ts   # con production: true

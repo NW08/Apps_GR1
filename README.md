@@ -30,10 +30,13 @@ Cada carpeta corresponde a un proyecto independiente con su propio README.md don
 | 2   | [`Múltiplos & Primos`](./src/Semana_02/Clase_02/)       | Cálculo de múltiplos y números primos.                           | Angular Standalone              |
 | 1   | [`CV Ionic`](./src/Semana_01/Clase_01/)                 | Hoja de vida interactiva.                                        | Ionic, Angular                  |
 
+> **Nota sobre la numeración:** [`Clase_03`](./src/Semana_02/Clase_03/) contiene dos proyectos independientes (`contador` y `producto`), mientras que [`Clase_17`](./src/Semana_09/Clase_17/) corresponde a una jornada sin clase (*Actividades Universitarias*), por lo que no se lista como proyecto.
+
 ---
 
-## Autor
+## Autores
 
 Desarrollado por:
 
 - **Ortiz Josué** · EPN · Periodo 2026B
+- **Ganchala Eduardo** · Colaborador en proyectos compartidos (`Clase_06`, `Clase_12`, `Clase_14`, `Clase_15`, `Clase_19`) · EPN · Periodo 2026B

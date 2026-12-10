@@ -2,7 +2,7 @@
 
 Se realizó esta versión corregida de la prueba de la Clase 08 en la materia de Desarrollo de Aplicaciones Móviles mediante **Ionic**, **Angular (Standalone Components)** y **Capacitor**. Parte de la solución **UrbanInspect** (reporte, consulta, geolocalización, verificación meteorológica, cambio de estado y seguimiento de incidencias de infraestructura urbana en el Distrito Metropolitano de Quito) y se centra en **corregir y mejorar las funciones existentes y la interfaz**, sin añadir módulos nuevos. Destaca la vista de **detalle de cada incidencia**, que antes estaba vacía, y desde la que ahora se consulta toda la información y se cambia el estado.
 
-> Este mismo contenido vive de forma independiente en la rama [`prueba_uno_mejorada`](https://github.com/NW08/Apps_GR1/tree/prueba_uno_mejorada).
+> Este mismo contenido vive de forma independiente en la rama [`prueba_uno_mejorada`](https://github.com/NW08/Apps_GR1/tree/prueba_uno_mejorada). La documentación interna de la aplicación está en [`./municipio/README.md`](./municipio/README.md) y el APK de depuración compilado en [`./municipio/app-debug.apk`](./municipio/app-debug.apk).
 
 ---
 
@@ -14,7 +14,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Android Studio](https://developer.android.com/studio) | Para compilación y ejecución nativa en Android            |
@@ -31,7 +31,7 @@ git clone https://github.com/NW08/Apps_GR1.git
 cd Apps_GR1/src/Semana_05/Clase_09
 ```
 
-_(o `git clone -b prueba_uno_mejorada https://github.com/NW08/Apps_GR1.git` para obtener solo este proyecto en la raíz)_
+_(o `cd src/Semana_05/Clase_09` si ya estás dentro del repositorio; también puedes usar `git clone -b prueba_uno_mejorada https://github.com/NW08/Apps_GR1.git` para obtener solo este proyecto en la raíz)_
 
 2. **Instala Ionic CLI (dependencias raíz de la clase)**
 
@@ -63,7 +63,9 @@ npx cap sync android
 npx cap open android
 ```
 
-Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada.
+Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada. También puedes instalar directamente el APK de prueba disponible en [`./municipio/app-debug.apk`](./municipio/app-debug.apk).
+
+> **Datos de prueba (opcional):** Si necesitas poblar MockAPI con 28 incidencias de ejemplo, ejecuta `node scripts/seed.mjs` dentro de `municipio/`.
 
 ---
 
@@ -116,6 +118,7 @@ Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo fís
 | `ubicacion.component.ts`       | Coordenadas por GPS (`@capacitor/geolocation`) o ingreso manual validado.                                                             |
 | `incidencias.service.ts`       | Cliente HTTP de MockAPI; expone una versión que cambia con cada alta o actualización para refrescar las vistas.                       |
 | `estados.ts`                   | Fuente única de transiciones, etiquetas, colores e íconos de estado, tipo y prioridad.                                                |
+| `scripts/seed.mjs`             | Script auxiliar en Node.js para poblar el endpoint de MockAPI con 28 incidencias de prueba.                                           |
 
 ---
 

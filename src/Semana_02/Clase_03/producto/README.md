@@ -10,7 +10,7 @@ Aplicación móvil desarrollada con **Ionic**, **Angular (Standalone Components)
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Visual Studio Code](https://code.visualstudio.com/)   | Editor de código recomendado                              |
@@ -19,21 +19,29 @@ Aplicación móvil desarrollada con **Ionic**, **Angular (Standalone Components)
 
 ### Pasos
 
-1. **Navega al directorio del proyecto**
+1. **Clona el repositorio y navega al directorio de la clase**
 
 ```bash
-cd Apps_GR1/src/Semana_02/Clase_03/producto
+git clone https://github.com/NW08/Apps_GR1.git
+cd Apps_GR1/src/Semana_02/Clase_03
 ```
 
-_(o `cd src/Semana_02/Clase_03/producto` si ya estás dentro del repositorio)_
+_(o `cd src/Semana_02/Clase_03` si ya estás dentro del repositorio)_
 
-2. **Instala las dependencias**
+2. **Instala Ionic CLI (dependencias raíz de la clase)**
 
 ```bash
 npm install
 ```
 
-3. **Genera los íconos y splash screen con `@capacitor/assets` (opcional)**
+3. **Ingresa a la carpeta `producto` e instala las dependencias de la aplicación**
+
+```bash
+cd producto
+npm install
+```
+
+4. **Genera los íconos y splash screen con `@capacitor/assets` (opcional)**
 
 Coloca tus archivos fuente (`logo.png`, `splash.png`) dentro de la carpeta `assets/` y ejecuta:
 
@@ -41,7 +49,7 @@ Coloca tus archivos fuente (`logo.png`, `splash.png`) dentro de la carpeta `asse
 npx @capacitor/assets generate
 ```
 
-4. **Inicia el servidor de desarrollo local**
+5. **Inicia el servidor de desarrollo local**
 
 ```bash
 ionic serve
@@ -49,7 +57,7 @@ ionic serve
 
 > **Nota:** Si no tienes Ionic de forma global, puedes ejecutar `npx ionic serve`.
 
-5. **Visualiza la aplicación**
+6. **Visualiza la aplicación**
 
 - Abre en tu navegador `http://localhost:8100/`.
 - Presiona `F12` y activa el modo móvil (**Toggle Device Toolbar**).
@@ -61,7 +69,7 @@ ionic serve
 | Componente / Archivo         | Responsabilidad                                                                                                                                                                                                                   |
 | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `compra.service.ts`          | Servicio centralizado con Signals (`nombre_producto`, `cantidad`, `precio_unitario`, `descuento_porcentaje`, `dinero_recibido`) y valores computados (`subtotal`, `monto_descuento`, `total_final`, `cambio`, `saldo_pendiente`). |
-| `tab1.page.ts / html / scss` | Pantalla de **Inicio** con ícono `storefront-outline`, imagen de portada (`assets/images/inicio.jpg`) con fallback automático y acceso directo al flujo de compra.                                                                |
+| `tab1.page.ts / html / scss` | Pantalla de **Inicio** con ícono `storefront-outline`, imagen de portada (`assets/images/inicio.png`) con fallback automático y acceso directo al flujo de compra.                                                                |
 | `tab2.page.ts / html / scss` | Pestaña de **Compra** con ícono `cart-outline`. Formulario para nombre, cantidad y precio unitario con validaciones en tiempo real y previsualización de subtotal.                                                                |
 | `tab3.page.ts / html / scss` | Pestaña de **Pago** con ícono `cash-outline`. Muestra subtotal recibido, solicita descuento porcentual y dinero recibido, calculando total final, cambio o saldo pendiente.                                                       |
 | `tabs.page.ts / html / scss` | Barra de navegación inferior con íconos temáticos para cada vista.                                                                                                                                                                |
@@ -113,3 +121,11 @@ A continuación se presentan los espacios para las capturas de pantalla del fluj
 |         Saldo Pendiente (Pago Incompleto)          |          Cambio a Entregar (Pago Cubierto)           |
 | :------------------------------------------------: | :--------------------------------------------------: |
 | ![Saldo Pendiente](assets/05_saldo_pendiente.jpeg) | ![Cambio Entregado](assets/06_cambio_entregado.jpeg) |
+
+---
+
+## Autor
+
+Desarrollado por:
+
+- **Ortiz Josué** · EPN · Periodo 2026B

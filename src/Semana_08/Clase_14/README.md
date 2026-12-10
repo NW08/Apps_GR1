@@ -51,7 +51,7 @@ _(o `cd src/Semana_08/Clase_14` si ya estás dentro del repositorio)_
 > **Nota:** La aplicación `nova` también se mantiene en el repositorio compartido del equipo ([Eduxrd-o/novaSync](https://github.com/Eduxrd-o/novaSync)). En el repositorio general se integra mediante `git subtree`, por lo que sus archivos forman parte del repositorio y se sincronizan con:
 >
 > ```bash
-> git remote add nova git@github.com:Eduxrd-o/novaSync.git   # solo la primera vez
+> git remote add nova https://github.com/Eduxrd-o/novaSync.git   # solo la primera vez
 > git subtree pull --prefix=src/Semana_08/Clase_14/nova nova master --squash
 > git subtree push --prefix=src/Semana_08/Clase_14/nova nova master
 > ```
@@ -101,7 +101,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Agrega los permisos `CAMERA`, `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION` en el `AndroidManifest.xml`; el APK entregado se compiló con el Gradle wrapper **9.1.0** (`distributionUrl` en `android/gradle/wrapper/gradle-wrapper.properties`; la plantilla de Capacitor trae 8.14.3). Luego ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada.
+Agrega los permisos `CAMERA`, `ACCESS_COARSE_LOCATION` y `ACCESS_FINE_LOCATION` en el `AndroidManifest.xml`; el APK entregado ([`nova/app-debug.apk`](./nova/app-debug.apk)) se compiló con el Gradle wrapper **9.1.0** (`distributionUrl` en `android/gradle/wrapper/gradle-wrapper.properties`; la plantilla de Capacitor trae 8.14.3). Luego ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada.
 
 ---
 

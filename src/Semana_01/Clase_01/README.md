@@ -12,7 +12,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Visual Studio Code](https://code.visualstudio.com/)   | Editor de código recomendado                              |
@@ -68,20 +68,27 @@ ionic serve
 
 Esta aplicación móvil presenta un currículum vitae interactivo organizado en pestañas de navegación rápida, desarrollada con **Ionic Framework** y **Angular / TypeScript**. La arquitectura modular aprovecha el sistema de navegación por pestañas (`tabs`) para distribuir la información profesional:
 
-| Módulo / Pestaña     | Responsabilidad                                                        |
-| -------------------- | ---------------------------------------------------------------------- |
-| `tab1 (Perfil)`      | Información personal, resumen profesional y contacto directo           |
-| `tab2 (Experiencia)` | Historial laboral, roles desempeñados y proyectos destacados           |
-| `tab3 (Educación)`   | Formación académica, cursos, certificaciones e idiomas                 |
-| `tabs`               | Enrutamiento principal y contenedor de la barra de navegación inferior |
-| `global.scss`        | Configuración visual global y personalización de temas (Light/Dark)    |
+| Módulo / Pestaña            | Responsabilidad                                                                                                                |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `personal` (`tab1`)         | **Datos Personales**: avatar de perfil, nombre completo, cédula, edad, correo electrónico y teléfono                           |
+| `profesional` (`tab2`)      | **Datos Profesionales**: organización, cargo, período, pasantías, habilidades, otros trabajos, nivel de inglés y licencia      |
+| `academic` (`tab3`)         | **Datos Académicos**: universidad, carrera, semestre, facultad, período académico y formación de colegio                       |
+| `tabs`                      | Enrutamiento principal (`/tabs/personal`, `/tabs/profesional`, `/tabs/academic`) con carga diferida y barra inferior           |
+| `global.scss`               | Configuración visual global y soporte para modo oscuro automático del sistema (`dark.system.css`)                              |
 
 ---
 
 ## Características Implementadas
 
-- **Navegación por pestañas (Tabs):** Acceso fluido entre secciones sin recargar la vista mediante `@ionic/angular` routing.
-- **Componentes Ionic nativos:** Uso de `ion-card`, `ion-avatar`, `ion-chip`, `ion-list` e `ion-badge` para estructurar la información con estética nativa móvil.
-- **Acciones interactivas:** Botones integrados con esquemas directos (`mailto:`, `tel:`, `https://`) para enlaces a LinkedIn, GitHub y descarga de CV en PDF.
+- **Navegación por pestañas (Tabs):** Acceso fluido entre las pestañas `personal` ("Datos Personales"), `profesional` ("Datos Profesionales") y `academic` ("Datos Académicos") mediante `ion-tabs`, `ion-tab-bar` y `loadComponent` de Angular.
+- **Componentes Ionic nativos:** Uso de `ion-list` (`[inset]="true"`), `ion-item`, `ion-avatar`, `ion-label` y cabeceras condensables (`ion-header`, `ion-toolbar`, `ion-title`) para estructurar cada sección con estética nativa móvil.
 - **Diseño responsive:** Interfaz adaptable a pantallas de smartphones, tablets y navegador web.
-- **Modo oscuro automático:** Soporte nativo para `prefers-color-scheme` mediante variables CSS de Ionic.
+- **Modo oscuro automático:** Soporte nativo para `prefers-color-scheme` mediante `dark.system.css` de Ionic.
+
+---
+
+## Autor
+
+Desarrollado por:
+
+- **Ortiz Josué** · EPN · Periodo 2026B

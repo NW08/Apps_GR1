@@ -1,4 +1,4 @@
-# Ionic & Android Studio || `SEMANA 02 - CLASE 02 (07|10|2026)`
+# Múltiplos & Primos || `SEMANA 02 - CLASE 02 (07|10|2026)`
 
 Se realizó este proyecto como práctica formativa en la materia de Desarrollo de Aplicaciones Móviles mediante **Ionic**, **Angular** y **Capacitor**, implementando una aplicación interactiva para el cálculo simultáneo de múltiplos (2, 3, 5, 7 y 10) y la generación secuencial de números primos con historial dinámico y función de reinicio, adaptable a dispositivos móviles.
 
@@ -12,7 +12,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Visual Studio Code](https://code.visualstudio.com/)   | Editor de código recomendado                              |
@@ -86,3 +86,11 @@ Esta aplicación móvil presenta una interfaz interactiva desarrollada con **Ion
 - **Componentes Standalone y Directivas Angular:** Estructura modular basada en componentes standalone con integración de `CommonModule` para el renderizado dinámico mediante `*ngFor` y componentes UI de `@ionic/angular`.
 - **Diseño de interfaz con insignias numéricas:** Presentación organizada en tarjeta centralizada, etiquetas tipo insignia (`badges`) para la lista de primos generados y microinteracciones táctiles (`transform: scale`) en botones.
 - **Modo oscuro automático:** Soporte nativo para `prefers-color-scheme` mediante variables CSS y paleta del sistema de Ionic (`dark.system.css`).
+
+---
+
+## Autor
+
+Desarrollado por:
+
+- **Ortiz Josué** · EPN · Periodo 2026B

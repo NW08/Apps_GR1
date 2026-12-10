@@ -14,7 +14,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Android Studio](https://developer.android.com/studio) | Para compilación y ejecución nativa en Android            |
@@ -102,6 +102,20 @@ Una vez en Android Studio, ejecuta el proyecto en un dispositivo físico con dep
 | `main.ts`               | Arranque de la aplicación standalone (zoneless) con `provideIonicAngular` y el router.                   |
 | `capacitor.config.ts`   | Configuración de Capacitor (`io.ionic.starter`) con directorio web `www`.                                 |
 | `e2e/app.spec.ts`       | Prueba end-to-end básica que verifica que la pantalla principal cargue.                                   |
+
+---
+
+## Calidad de Código y Linter
+
+Dentro de la carpeta `ionic-sensores/`, el proyecto incluye scripts configurados para análisis estático y formateo de código:
+
+```bash
+# Ejecutar verificación de linter, tipos y estilos Prettier
+npm run lint
+
+# Aplicar correcciones automáticas de eslint y formateo Prettier
+npm run lint:fix
+```
 
 ---
 

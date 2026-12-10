@@ -2,6 +2,8 @@
 
 Aplicación móvil desarrollada con **Ionic**, **Angular (Standalone Components)** y **Capacitor** para el reporte, registro, geolocalización, inspección climática y control del ciclo de vida de incidencias de infraestructura urbana en el Distrito Metropolitano de Quito (DMQ). Implementa validación reactiva de formularios con **Angular Signals**, captura de fotografías con subida a la nube en **Cloudinary**, geolocalización por hardware y entrada manual, consulta meteorológica en vivo con **Open-Meteo**, autoguardado de borradores y seguimiento local con `@capacitor/preferences`.
 
+> **Nota:** En esta versión (Clase 08), la vista de detalle y el flujo de cambio de estado quedaron como estructura base y se completaron e integraron en la Clase 09. El APK de depuración compilado se encuentra en [`./app-debug.apk`](./app-debug.apk).
+
 ---
 
 ## Cómo Instalar y Ejecutar
@@ -10,7 +12,7 @@ Aplicación móvil desarrollada con **Ionic**, **Angular (Standalone Components)
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Android Studio](https://developer.android.com/studio) | Para compilación y emulación nativa en Android            |
@@ -46,6 +48,7 @@ Para probar la captura de fotos mediante la cámara real del teléfono y el sens
 
 ```bash
 ionic build
+npx cap add android   # solo la primera vez (la carpeta android/ no se versiona)
 npx cap sync android
 npx cap open android
 ```
@@ -53,7 +56,9 @@ npx cap open android
 5. **Visualiza la aplicación**
 
 - En navegador: `http://localhost:8100/` activando el modo responsive móvil (`F12`).
-- En dispositivo físico: Mediante Android Studio seleccionando el dispositivo con depuración USB activada.
+- En dispositivo físico: Mediante Android Studio seleccionando el dispositivo con depuración USB activada, o instalando directamente [`./app-debug.apk`](./app-debug.apk).
+
+> **Datos de prueba (opcional):** Para poblar MockAPI con 28 incidencias de ejemplo, ejecuta `node scripts/seed.mjs` desde esta carpeta.
 
 ---
 
@@ -65,7 +70,8 @@ npx cap open android
 | `incidencias.page.ts / html`   | Catálogo paginado de incidencias con consumo de MockAPI, infinite scroll incremental, pull-to-refresh reactivo y conmutador para marcar seguimiento local.                                      |
 | `registro.page.ts / html`      | Formulario de alta con validaciones dinámicas basadas en Angular Signals, recuperación de borradores inconclusos, geolocalización, captura de imagen y consulta previa de clima.                 |
 | `seguimiento.page.ts / html`   | Bandeja de incidencias favoritas marcadas para monitoreo continuo, persistidas en `Preferences` nativas sin alterar la API central.                                                              |
-| `cambio-estado.component.ts`   | Control visual e interactivo de transiciones de estado (`pendiente` &rarr; `en_proceso` &rarr; `resuelta`), con validación de estados terminales y obligatoriedad de observación en la resolución. |
+| `detalle.page.ts / html`       | Estructura base de la vista de detalle de incidencia (completada e integrada con el cambio de estado en la Clase 09).                                                                            |
+| `cambio-estado.component.ts`   | Componente base para transiciones de estado (`pendiente` &rarr; `en_proceso` &rarr; `resuelta`), con validación de estados terminales y observación de cierre; integrado en detalle en Clase 09.  |
 | `clima.component.ts`           | Componente de verificación meteorológica con Open-Meteo; advierte condiciones de riesgo ante precipitaciones superiores a 5 mm.                                                                   |
 | `foto.component.ts`            | Módulo de toma de fotografía con `@capacitor/camera`, vista previa y envío directo a Cloudinary mediante upload preset unsigned.                                                                  |
 | `ubicacion.component.ts`       | Obtención de coordenadas mediante sensor GPS (`@capacitor/geolocation`) o digitación manual con validación de rangos de latitud y longitud.                                                        |
@@ -73,6 +79,7 @@ npx cap open android
 | `incidencias.service.ts`       | Cliente HTTP para operaciones CRUD sobre el endpoint `/incidencias` en MockAPI.                                                                                                                  |
 | `seguimiento.service.ts`       | Almacenamiento local mediante señales y `@capacitor/preferences` para persistir la lista de incidencias en seguimiento.                                                                         |
 | `estados.ts`                   | Fuente única de verdad para el flujo de estados permitidos y mapa de colores/etiquetas en la interfaz.                                                                                            |
+| `scripts/seed.mjs`             | Script auxiliar en Node.js para poblar el endpoint de MockAPI con 28 incidencias de prueba.                                                                                                       |
 
 ---
 

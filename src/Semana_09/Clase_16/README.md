@@ -26,7 +26,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v26.x                                                     |
+| [Node.js](https://nodejs.org/)                         | v22.x / v26.x o LTS vigente                               |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | Proyecto de [Supabase](https://supabase.com/)          | Plan gratuito                                             |

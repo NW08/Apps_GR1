@@ -14,12 +14,12 @@ La documentación específica de la aplicación está en el [README de `poke_fl`
 
 Antes de empezar, asegúrate de contar con el entorno base:
 
-| Herramienta                                                 | Versión recomendada                                         |
-| ----------------------------------------------------------- | ----------------------------------------------------------- |
-| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0`                                                 |
-| [Dart SDK](https://dart.dev/get-dart)                       | `^3.5.4` (recomendado `>= 3.13.0`, incluido con Flutter)    |
-| [Android Studio](https://developer.android.com/studio)      | Para compilación y ejecución nativa en Android              |
-| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart)      |
+| Herramienta                                                 | Versión recomendada                                                                             |
+| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0` (según `pubspec.lock`)                                                              |
+| [Dart SDK](https://dart.dev/get-dart)                       | `^3.5.4` en `pubspec.yaml` (`>=3.13.0 <4.0.0` resuelto en `pubspec.lock`, incluido con Flutter) |
+| [Android Studio](https://developer.android.com/studio)      | Para compilación y ejecución nativa en Android                                                  |
+| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart)                                          |
 
 ---
 

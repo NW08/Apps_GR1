@@ -1,4 +1,4 @@
-# Ionic & Android Studio || `SEMANA 02 - CLASE 03 (08|10|2026)`
+# Interacción Tabs (Contador) || `SEMANA 02 - CLASE 03 (08|10|2026)`
 
 Se realizó este proyecto como práctica formativa en la materia de Desarrollo de Aplicaciones Móviles mediante **Ionic**, **Angular** y **Capacitor**, implementando una aplicación interactiva centrada en el registro de información de usuario, el control de un contador numérico dinámico y la gestión reactiva de estado global entre pestañas mediante **Angular Signals** y un servicio centralizado (`DatosService`), bajo una estética minimalista en tonalidades blanco, negro y gris adaptable a dispositivos móviles.
 
@@ -14,7 +14,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Visual Studio Code](https://code.visualstudio.com/)   | Editor de código recomendado                              |
@@ -40,18 +40,18 @@ En la carpeta `src/Semana_02/Clase_03`, ejecuta la primera instalación para ten
 npm install
 ```
 
-3. **Ingresa a la carpeta `contador` e instala las dependencias de la aplicación**
+3. **Ingresa a la carpeta del proyecto (`contador` o `producto`) e instala sus dependencias**
 
-Entra al directorio del proyecto `contador` y vuelve a ejecutar la instalación para descargar Angular, Capacitor y los componentes de Ionic:
+Entra al directorio del proyecto que quieras ejecutar (`contador` para la práctica de clase o `producto` para el deber de compra y pago; ver [`./producto/README.md`](./producto/README.md)) e instala Angular, Capacitor y los componentes de Ionic:
 
 ```bash
-cd contador
+cd contador   # o: cd producto
 npm install
 ```
 
 4. **Ejecuta el servidor de desarrollo local**
 
-Dentro del directorio `contador`, inicia la aplicación:
+Dentro del directorio del proyecto seleccionado (`contador` o `producto`), inicia la aplicación:
 
 ```bash
 ionic serve
@@ -106,3 +106,11 @@ Esta aplicación móvil presenta una interfaz interactiva y minimalista desarrol
 - **Navegación fluida y redirección programática:** Enlace directo entre el registro y el resumen utilizando el servicio `Router` de Angular al completar el envío.
 - **Manejo de Estado Vacío (Empty State):** Vista amigable y elegante en el resumen cuando aún no existen datos sincronizados, guiando al usuario de regreso a la pestaña de registro.
 - **Nomenclatura semántica estandarizada:** Variables y funciones con nombres descriptivos en español utilizando la convención `snake_case`.
+
+---
+
+## Autor
+
+Desarrollado por:
+
+- **Ortiz Josué** · EPN · Periodo 2026B

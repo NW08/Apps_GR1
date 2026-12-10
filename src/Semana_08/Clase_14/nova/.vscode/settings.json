@@ -1,7 +1,0 @@
-{
-  // Never use a bare "@ionic/angular" here: it blocks every Ionic auto-import (ionic-team/starters#1873).
-  "typescript.preferences.autoImportFileExcludePatterns": [
-    "@ionic/angular/types/ionic-angular-lazy.d.ts",
-    "@ionic/angular/types/ionic-angular-common.d.ts"
-  ]
-}

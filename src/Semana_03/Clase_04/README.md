@@ -12,7 +12,7 @@ Antes de empezar, asegúrate de contar con el entorno base:
 
 | Herramienta                                            | Versión recomendada                                       |
 | ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
+| [Node.js](https://nodejs.org/)                         | v22.x o LTS vigente                                       |
 | [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
 | [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
 | [Visual Studio Code](https://code.visualstudio.com/)   | Editor de código recomendado                              |
@@ -92,3 +92,11 @@ Esta aplicación móvil implementa un flujo completo de captura, persistencia y 
 - **Eliminación interactiva de fotos:** Las fotografías pueden eliminarse tanto pulsando el botón de papelera directo en cada tarjeta como seleccionando la foto para abrir el menú interactivo (`ActionSheetController`). La eliminación borra la foto reactivamente de la interfaz, sincroniza el almacenamiento de preferencias y elimina el archivo físico del disco (`Filesystem.deleteFile()`).
 - **Manejo de estado vacío (Empty State):** Mensaje visual amigable con icono y llamado a la acción cuando la galería aún no tiene fotos registradas.
 - **Soporte Web / PWA:** Carga de `@ionic/pwa-elements` en `main.ts` para posibilitar el uso de la cámara en entornos web sin requerir un dispositivo físico o emulador Android.
+
+---
+
+## Autor
+
+Desarrollado por:
+
+- **Ortiz Josué** · EPN · Periodo 2026B

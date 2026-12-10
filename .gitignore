@@ -171,10 +171,10 @@ Thumbs.db
 /src/Semana_10/Clase_19/poke_fl/windows
 
 # APKs de entrega (excepciones a *.apk)
-!/src/Semana_05/Clase_08/app-debug.apk
-!/src/Semana_05/Clase_09/debug.apk
-!/src/Semana_06/Clase_11/debug.apk
 !/src/Semana_04/Clase_06/poke/PokeAPP-v1.0.0.apk
+!/src/Semana_05/Clase_08/municipio/app-debug.apk
+!/src/Semana_05/Clase_09/municipio/app-debug.apk
+!/src/Semana_06/Clase_11/municipio/app-debug.apk
 !/src/Semana_07/Clase_12/TalentFlow/app-debug.apk
 !/src/Semana_08/Clase_14/nova/app-debug.apk
 !/src/Semana_09/Clase_16/control-electoral/app-debug.apk

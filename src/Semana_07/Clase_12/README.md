@@ -15,6 +15,8 @@ El equipo fue contratado por **TalentFlow S.A.** para desarrollar un **prototipo
 - **Referencia inicial:** el proyecto _Registro de estudiantes con Ionic y Firebase_ se usa como punto de partida conceptual para la conexión con Firestore, la creación de documentos y su consulta.
 - **Adaptación al caso empresarial:** no basta con cambiar las etiquetas; el modelo de datos, los formularios y la interfaz se adaptan al nuevo caso de negocio.
 
+La documentación completa (funcionalidades, componentes Ionic, arquitectura, modelo de datos, evidencias, pruebas y seguridad) está en el [README de la aplicación](./TalentFlow/README.md), y el APK compilado está disponible en [`TalentFlow/app-debug.apk`](./TalentFlow/app-debug.apk).
+
 ---
 
 ## Cómo Instalar y Ejecutar
@@ -23,13 +25,14 @@ El equipo fue contratado por **TalentFlow S.A.** para desarrollar un **prototipo
 
 Antes de empezar, asegúrate de contar con el entorno base:
 
-| Herramienta                                            | Versión recomendada                                       |
-| ------------------------------------------------------ | --------------------------------------------------------- |
-| [Node.js](https://nodejs.org/)                         | v20.x o LTS vigente                                       |
-| [npm](https://www.npmjs.com/)                          | v10.x o superior                                          |
-| [Ionic CLI](https://ionicframework.com/docs/intro/cli) | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
-| [Android Studio](https://developer.android.com/studio) | Para compilación y ejecución nativa en Android            |
-| [Visual Studio Code](https://code.visualstudio.com/)   | Editor de código recomendado                              |
+| Herramienta                                                  | Versión recomendada                                       |
+| ------------------------------------------------------------ | --------------------------------------------------------- |
+| [Node.js](https://nodejs.org/)                               | v22.x (22.22+, 24.15+ o 26+)                              |
+| [npm](https://www.npmjs.com/)                                | v10.x o superior                                          |
+| [Ionic CLI](https://ionicframework.com/docs/intro/cli)       | Incluido en dependencias o global (`npm i -g @ionic/cli`) |
+| Proyecto de [Firebase](https://console.firebase.google.com/) | Con **Cloud Firestore** habilitado                        |
+| [Android Studio](https://developer.android.com/studio)       | Para compilación y ejecución nativa en Android            |
+| [Visual Studio Code](https://code.visualstudio.com/)         | Editor de código recomendado                              |
 
 ---
 
@@ -65,7 +68,25 @@ cd TalentFlow
 npm install
 ```
 
-4. **Ejecuta el servidor de desarrollo local en el navegador**
+4. **Configura Firebase, el archivo `.env` y las reglas de Firestore**
+
+   - En la [consola de Firebase](https://console.firebase.google.com/) crea un proyecto, habilita **Cloud Firestore** y registra una **app web**.
+   - Copia [`.env.example`](./TalentFlow/.env.example) como `.env` dentro de `TalentFlow/` y completa las variables del SDK (`FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, `FIREBASE_STORAGE_BUCKET`, `FIREBASE_MESSAGING_SENDER_ID`, `FIREBASE_APP_ID` y opcionalmente `FIREBASE_MEASUREMENT_ID`):
+
+```bash
+cp .env.example .env
+```
+
+   - Publica [`TalentFlow/firestore.rules`](./TalentFlow/firestore.rules) en **Firestore → Reglas** desde la consola, o despliega las reglas con la CLI de Firebase:
+
+```bash
+npx firebase-tools login
+npx firebase-tools deploy --only firestore:rules --project <tu-project-id>
+```
+
+> **Importante:** `src/environments/firebase.config.ts` se genera automáticamente desde `.env` antes de `ionic serve`, `ionic build`, el linter y las pruebas (manualmente: `npm run env`). Ninguno de los dos archivos se versiona.
+
+5. **Ejecuta el servidor de desarrollo local en el navegador**
 
 ```bash
 npx ionic serve
@@ -73,7 +94,7 @@ npx ionic serve
 
 > **Nota:** Se utiliza `npx` para ejecutar Ionic CLI directamente desde las dependencias del proyecto o las instaladas en el sistema.
 
-5. **Compila y sincroniza con Android Studio (Nativo)**
+6. **Compila y sincroniza con Android Studio (Nativo)**
 
 ```bash
 npx ionic build
@@ -82,7 +103,7 @@ npx cap sync android
 npx cap open android
 ```
 
-Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada.
+Una vez en Android Studio, ejecuta el proyecto en un emulador o dispositivo físico con depuración USB habilitada. El APK compilado de la aplicación está disponible en [`TalentFlow/app-debug.apk`](./TalentFlow/app-debug.apk).
 
 ---
 
