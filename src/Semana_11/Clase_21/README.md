@@ -4,7 +4,7 @@
 
 **Crash SOS** corresponde a la etapa inicial y propuesta preliminar de una aplicación móvil multi-sensor en **Flutter** y **Dart** orientada a la detección temprana de impactos, accidentes de tránsito o caídas severas, combinando sensores inerciales del dispositivo con una cuenta regresiva anti-falsos positivos y alertas de emergencia con geolocalización.
 
-> **Ubicación del código fuente:** Para mantener una única integración `git subtree` con el repositorio compartido [`Eduxrd-o/Flutter_proyects`](https://github.com/Eduxrd-o/Flutter_proyects), el proyecto base `crash_sos/` se encuentra alojado en [`../Clase_20/FT_projects/crash_sos/`](../Clase_20/FT_projects/crash_sos/). La documentación específica de la propuesta está en el [README de `crash_sos`](../Clase_20/FT_projects/crash_sos/README.md).
+> **Ubicación del código fuente:** El código de esta clase (`Clase_21`) vive en **`Clase_20`** ([`../Clase_20/FT_projects/crash_sos/`](../Clase_20/FT_projects/crash_sos/)) para mantener una única integración `git subtree` con el repositorio compartido [`Eduxrd-o/Flutter_proyects`](https://github.com/Eduxrd-o/Flutter_proyects). La documentación técnica del proyecto está en el [README de `crash_sos`](../Clase_20/FT_projects/crash_sos/README.md).
 
 ---
 

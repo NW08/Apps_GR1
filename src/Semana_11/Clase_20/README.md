@@ -119,5 +119,5 @@ flutter test
 
 Desarrollado por:
 
-- **Ganchala Eduardo** · EPN · Periodo 2026B
-- **Ortiz Josué** · EPN · Periodo 2026B
+- **Ganchala Eduardo** · Autor de la colección `FT_projects` · EPN · Periodo 2026B
+- **Ortiz Josué** · Colaborador en `crash_sos` e integración en monorepo · EPN · Periodo 2026B
