@@ -121,6 +121,8 @@ cd PokeAPP
 npm install
 ```
 
+> **Nota (monorepo):** Si ya clonaste el repositorio general de la materia (`Apps_GR1`), la aplicación se encuentra en `src/Semana_04/Clase_06/poke`: ejecuta `cd src/Semana_04/Clase_06/poke` y luego `npm install`.
+
 2. **Ejecutar en el navegador**
 
 ```bash

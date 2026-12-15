@@ -39,8 +39,8 @@ _(o `cd src/Semana_04/Clase_06` si ya estás dentro del repositorio)_
 >
 > ```bash
 > git remote add poke https://github.com/Eduxrd-o/PokeAPP.git   # solo la primera vez
-> git subtree pull --prefix=src/Semana_04/Clase_06/poke poke master --squash
-> git subtree push --prefix=src/Semana_04/Clase_06/poke poke master
+> git subtree pull --prefix=src/Semana_04/Clase_06/poke poke main --squash
+> git subtree push --prefix=src/Semana_04/Clase_06/poke poke main
 > ```
 
 2. **Instala las dependencias raíz de la clase**

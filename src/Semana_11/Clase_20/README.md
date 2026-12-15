@@ -51,7 +51,7 @@ _(o `cd src/Semana_11/Clase_20` si ya estás dentro del repositorio)_
 > **Nota:** La colección `FT_projects` también se mantiene en el repositorio compartido del equipo ([Eduxrd-o/Flutter_proyects](https://github.com/Eduxrd-o/Flutter_proyects)). En el repositorio general se integra mediante `git subtree`, por lo que sus archivos forman parte del repositorio y se sincronizan con:
 >
 > ```bash
-> git remote add ft_projects git@github.com:Eduxrd-o/Flutter_proyects.git   # solo la primera vez
+> git remote add ft_projects https://github.com/Eduxrd-o/Flutter_proyects.git   # solo la primera vez
 > git subtree pull --prefix=src/Semana_11/Clase_20/FT_projects ft_projects main --squash
 > git subtree push --prefix=src/Semana_11/Clase_20/FT_projects ft_projects main
 > ```

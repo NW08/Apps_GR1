@@ -48,7 +48,7 @@ _(o `cd src/Semana_11/Clase_20/FT_projects/crash_sos` si ya estás dentro del re
 > **Nota:** `crash_sos` se sincroniza como parte del subtree `FT_projects` desde [`Eduxrd-o/Flutter_proyects`](https://github.com/Eduxrd-o/Flutter_proyects):
 >
 > ```bash
-> git remote add ft_projects git@github.com:Eduxrd-o/Flutter_proyects.git   # solo la primera vez
+> git remote add ft_projects https://github.com/Eduxrd-o/Flutter_proyects.git   # solo la primera vez
 > git subtree pull --prefix=src/Semana_11/Clase_20/FT_projects ft_projects main --squash
 > git subtree push --prefix=src/Semana_11/Clase_20/FT_projects ft_projects main
 > ```
