@@ -169,6 +169,9 @@ Thumbs.db
 /src/Semana_10/Clase_19/poke_fl/linux
 /src/Semana_10/Clase_19/poke_fl/macos
 /src/Semana_10/Clase_19/poke_fl/windows
+# FT_projects (subtree) versiona sus carpetas de plataforma; los artefactos de compilación se excluyen aquí y en el .gitignore de cada subproyecto
+/src/Semana_11/Clase_20/FT_projects/*/.dart_tool
+/src/Semana_11/Clase_20/FT_projects/*/build
 
 # APKs de entrega (excepciones a *.apk)
 !/src/Semana_04/Clase_06/poke/PokeAPP-v1.0.0.apk
