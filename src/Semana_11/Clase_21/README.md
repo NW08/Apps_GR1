@@ -11,7 +11,7 @@
 | Entregable | Enlace / Estado |
 | --- | --- |
 | **Documentación Técnica (Rúbrica)** | [README maestro de `crash_sos`](../Clase_20/FT_projects/crash_sos/README.md) |
-| **APK Release (Android)** | [`app-release.apk`](../Clase_20/FT_projects/crash_sos/app-release.apk) (51.1 MB) · [GitHub Releases](https://github.com/Eduxrd-o/Flutter_proyects/releases) |
+| **APK Release (Android)** | [`app-release.apk`](../Clase_20/FT_projects/crash_sos/app-release.apk) (51.1 MB) · [GitHub Release (`crash-sos-v1.0.0`)](https://github.com/Eduxrd-o/Flutter_proyects/releases/tag/crash-sos-v1.0.0) |
 | **Video Demostrativo** | Pendiente de enlace YouTube (3–5 min) |
 | **Repositorio Compartido** | [`Eduxrd-o/Flutter_proyects`](https://github.com/Eduxrd-o/Flutter_proyects) (acceso habilitado para `jzaldumbide@gmail.com`) |
 
