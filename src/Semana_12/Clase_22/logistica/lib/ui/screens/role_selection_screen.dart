@@ -22,7 +22,7 @@ class RoleSelectionScreen extends StatelessWidget {
     );
 
     if (context.mounted) {
-      viewModel.clearRole();
+      viewModel.exitRole();
     }
   }
 

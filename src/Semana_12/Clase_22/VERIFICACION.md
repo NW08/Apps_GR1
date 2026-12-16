@@ -2,10 +2,11 @@
 
 Registro de validación funcional por funcionalidad y escenario en modo simulado y modo real. Las capturas se almacenan en [`evidencias/`](./evidencias/).
 
-| Funcionalidad | Escenario              | Cómo lo probé                                        | Resultado | Evidencia                     |
-| ------------- | ---------------------- | ---------------------------------------------------- | --------- | ----------------------------- |
-| Selección de Rol | Entrar con un rol | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
-| Prioridad 2   | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
-| Prioridad 3   | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
-| Prioridad 4   | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
-| Prioridad 5   | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Funcionalidad    | Escenario              | Cómo lo probé                                        | Resultado | Evidencia                     |
+| ---------------- | ---------------------- | ---------------------------------------------------- | --------- | ----------------------------- |
+| Selección de Rol | Entrar con un rol      | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Selección de Rol | Salir del Rol          | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Prioridad 2      | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Prioridad 3      | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Prioridad 4      | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Prioridad 5      | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |

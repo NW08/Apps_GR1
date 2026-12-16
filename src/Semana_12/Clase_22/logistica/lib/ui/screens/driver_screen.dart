@@ -6,9 +6,9 @@ import 'package:provider/provider.dart';
 class DriverScreen extends StatelessWidget {
   const DriverScreen({super.key});
 
-  Future<void> _changeRole(BuildContext context) async {
-    context.read<RoleViewModel>().clearRole();
-    await Navigator.of(context).maybePop();
+  void _exitRole(BuildContext context) {
+    context.read<RoleViewModel>().exitRole();
+    Navigator.of(context).pop();
   }
 
   @override
@@ -19,12 +19,19 @@ class DriverScreen extends StatelessWidget {
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) {
-          context.read<RoleViewModel>().clearRole();
+          context.read<RoleViewModel>().exitRole();
         }
       },
       child: Scaffold(
         appBar: AppBar(
           title: Text(AppRole.driver.label),
+          actions: [
+            TextButton.icon(
+              onPressed: () => _exitRole(context),
+              icon: const Icon(Icons.logout),
+              label: const Text('Salir'),
+            ),
+          ],
         ),
         body: SafeArea(
           child: Center(
@@ -49,13 +56,6 @@ class DriverScreen extends StatelessWidget {
                           style: theme.textTheme.titleMedium?.copyWith(
                             fontWeight: FontWeight.w700,
                           ),
-                        ),
-                        const SizedBox(height: 20),
-                        OutlinedButton(
-                          onPressed: () async {
-                            await _changeRole(context);
-                          },
-                          child: const Text('Cambiar rol'),
                         ),
                       ],
                     ),

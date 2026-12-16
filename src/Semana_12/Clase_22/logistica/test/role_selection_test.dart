@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logistica/data/services/position_transmission_service.dart';
 import 'package:logistica/main.dart';
 import 'package:logistica/models/app_role.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
@@ -7,8 +8,29 @@ import 'package:logistica/ui/screens/supervisor_screen.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
 import 'package:provider/provider.dart';
 
+class _FakePositionTransmissionService implements PositionTransmissionService {
+  bool _isSendingPositions = false;
+  int startCalls = 0;
+  int stopCalls = 0;
+
+  @override
+  bool get isSendingPositions => _isSendingPositions;
+
+  @override
+  void startSendingPositions() {
+    startCalls++;
+    _isSendingPositions = true;
+  }
+
+  @override
+  void stopSendingPositions() {
+    stopCalls++;
+    _isSendingPositions = false;
+  }
+}
+
 void main() {
-  group('RoleSelectionScreen', () {
+  group('RoleSelectionScreen (F1 y F2)', () {
     testWidgets('shows both role entry buttons on startup', (tester) async {
       await tester.pumpWidget(const LogisticaApp());
 
@@ -18,7 +40,7 @@ void main() {
     });
 
     testWidgets(
-      'navigates to DriverScreen and updates RoleViewModel on driver tap',
+      'driver entry starts sending positions and Salir exits to RoleSelectionScreen (default service)',
       (tester) async {
         await tester.pumpWidget(const LogisticaApp());
 
@@ -27,39 +49,112 @@ void main() {
 
         expect(find.byType(DriverScreen), findsOneWidget);
         expect(find.text('Conductor'), findsOneWidget);
+        expect(find.text('Salir'), findsOneWidget);
 
         final element = tester.element(find.byType(DriverScreen));
         final viewModel = Provider.of<RoleViewModel>(element, listen: false);
         expect(viewModel.selectedRole, AppRole.driver);
+        expect(viewModel.isSendingPositions, isTrue);
 
-        await tester.tap(find.text('Cambiar rol'));
+        await tester.tap(find.text('Salir'));
         await tester.pumpAndSettle();
 
         expect(find.byType(RoleSelectionScreen), findsOneWidget);
         expect(viewModel.selectedRole, isNull);
+        expect(viewModel.isSendingPositions, isFalse);
       },
     );
 
     testWidgets(
-      'navigates to SupervisorScreen and updates RoleViewModel on supervisor tap',
+      'driver Salir returns to RoleSelectionScreen, clears role, and stops transmission via service',
       (tester) async {
-        await tester.pumpWidget(const LogisticaApp());
+        final service = _FakePositionTransmissionService();
+        await tester.pumpWidget(
+          LogisticaApp(positionTransmissionService: service),
+        );
+
+        await tester.tap(find.text('Entrar como conductor'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(DriverScreen), findsOneWidget);
+        expect(service.startCalls, 1);
+        expect(service.isSendingPositions, isTrue);
+
+        final element = tester.element(find.byType(DriverScreen));
+        final viewModel = Provider.of<RoleViewModel>(element, listen: false);
+        expect(viewModel.selectedRole, AppRole.driver);
+        expect(viewModel.isSendingPositions, isTrue);
+
+        await tester.tap(find.text('Salir'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(RoleSelectionScreen), findsOneWidget);
+        expect(viewModel.selectedRole, isNull);
+        expect(viewModel.isSendingPositions, isFalse);
+        expect(service.isSendingPositions, isFalse);
+        expect(service.stopCalls, greaterThanOrEqualTo(1));
+      },
+    );
+
+    testWidgets(
+      'supervisor Salir returns to RoleSelectionScreen, clears role, and calls stopSendingPositions',
+      (tester) async {
+        final service = _FakePositionTransmissionService();
+        await tester.pumpWidget(
+          LogisticaApp(positionTransmissionService: service),
+        );
 
         await tester.tap(find.text('Entrar como supervisor'));
         await tester.pumpAndSettle();
 
         expect(find.byType(SupervisorScreen), findsOneWidget);
         expect(find.text('Supervisor'), findsOneWidget);
+        expect(find.text('Salir'), findsOneWidget);
+        expect(service.startCalls, 0);
+        expect(service.isSendingPositions, isFalse);
 
         final element = tester.element(find.byType(SupervisorScreen));
         final viewModel = Provider.of<RoleViewModel>(element, listen: false);
         expect(viewModel.selectedRole, AppRole.supervisor);
+
+        final stopCallsBeforeExit = service.stopCalls;
+
+        await tester.tap(find.text('Salir'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(RoleSelectionScreen), findsOneWidget);
+        expect(viewModel.selectedRole, isNull);
+        expect(viewModel.isSendingPositions, isFalse);
+        expect(service.isSendingPositions, isFalse);
+        expect(service.stopCalls, greaterThan(stopCallsBeforeExit));
+      },
+    );
+
+    testWidgets(
+      'system back from DriverScreen stops position transmission and returns to RoleSelectionScreen',
+      (tester) async {
+        final service = _FakePositionTransmissionService();
+        await tester.pumpWidget(
+          LogisticaApp(positionTransmissionService: service),
+        );
+
+        await tester.tap(find.text('Entrar como conductor'));
+        await tester.pumpAndSettle();
+
+        expect(find.byType(DriverScreen), findsOneWidget);
+        expect(service.isSendingPositions, isTrue);
+
+        final element = tester.element(find.byType(DriverScreen));
+        final viewModel = Provider.of<RoleViewModel>(element, listen: false);
 
         await tester.pageBack();
         await tester.pumpAndSettle();
 
         expect(find.byType(RoleSelectionScreen), findsOneWidget);
         expect(viewModel.selectedRole, isNull);
+        expect(viewModel.isSendingPositions, isFalse);
+        expect(service.isSendingPositions, isFalse);
+        expect(service.stopCalls, greaterThanOrEqualTo(1));
       },
     );
   });
