@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:logistica/models/app_role.dart';
 import 'package:logistica/models/braking_event.dart';
+import 'package:logistica/ui/screens/chat_screen.dart';
 import 'package:logistica/ui/widgets/sensor_simulator_panel.dart';
 import 'package:logistica/viewmodels/driver_viewmodel.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
@@ -42,6 +43,16 @@ class _DriverScreenState extends State<DriverScreen> {
     super.dispose();
   }
 
+  void _openChat(BuildContext context) {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => const ChatScreen(currentRole: AppRole.driver),
+        ),
+      ),
+    );
+  }
+
   void _exitRole(BuildContext context) {
     _driverViewModel?.stopMonitoring();
     context.read<RoleViewModel>().exitRole();
@@ -77,6 +88,12 @@ class _DriverScreenState extends State<DriverScreen> {
         appBar: AppBar(
           title: Text(AppRole.driver.label),
           actions: [
+            TextButton.icon(
+              key: const Key('open-chat-button'),
+              onPressed: () => _openChat(context),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: const Text('Chat'),
+            ),
             TextButton.icon(
               onPressed: () => _exitRole(context),
               icon: const Icon(Icons.logout),

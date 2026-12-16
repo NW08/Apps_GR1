@@ -6,6 +6,7 @@ import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
 import 'package:logistica/models/route_estimate.dart';
 import 'package:logistica/models/vehicle_position.dart';
+import 'package:logistica/ui/screens/chat_screen.dart';
 import 'package:logistica/ui/widgets/delivery_map_widget.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
 import 'package:logistica/viewmodels/supervisor_viewmodel.dart';
@@ -48,6 +49,16 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
     super.dispose();
   }
 
+  void _openChat(BuildContext context) {
+    unawaited(
+      Navigator.of(context).push<void>(
+        MaterialPageRoute<void>(
+          builder: (_) => const ChatScreen(currentRole: AppRole.supervisor),
+        ),
+      ),
+    );
+  }
+
   void _exitRole(BuildContext context) {
     _supervisorViewModel?.stopMonitoring();
     context.read<RoleViewModel>().exitRole();
@@ -77,6 +88,12 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
         appBar: AppBar(
           title: Text(AppRole.supervisor.label),
           actions: [
+            TextButton.icon(
+              key: const Key('open-chat-button'),
+              onPressed: () => _openChat(context),
+              icon: const Icon(Icons.chat_bubble_outline),
+              label: const Text('Chat'),
+            ),
             TextButton.icon(
               onPressed: () => _exitRole(context),
               icon: const Icon(Icons.logout),

@@ -16,6 +16,7 @@ import 'package:logistica/data/services/routing_api_service.dart';
 import 'package:logistica/data/services/vehicle_position_service.dart';
 import 'package:logistica/domain/braking_detector.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
+import 'package:logistica/viewmodels/chat_viewmodel.dart';
 import 'package:logistica/viewmodels/driver_viewmodel.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
 import 'package:logistica/viewmodels/sensor_control_viewmodel.dart';
@@ -167,6 +168,10 @@ class LogisticaApp extends StatelessWidget {
             positionRepository: context.read<PositionRepository>(),
             routeRepository: context.read<RouteRepository>(),
           ),
+        ),
+        ChangeNotifierProvider<ChatViewModel>(
+          create: (context) =>
+              ChatViewModel(chatRepository: context.read<ChatRepository>()),
         ),
       ],
       child: MaterialApp(

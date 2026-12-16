@@ -14,4 +14,4 @@ Registro de validación funcional por funcionalidad y escenario en modo simulado
 | Posición en el mapa   | Permiso negado         | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
 | Tiempo estimado de llegada | Consulta de la ruta | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
 | Tiempo estimado de llegada | Falla de la API | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
-| Prioridad 5           | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Chat | Mensajes en tiempo real | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
