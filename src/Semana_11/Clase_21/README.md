@@ -1,21 +1,31 @@
-# Crash SOS - Propuesta Multi-Sensor (Flutter) || `SEMANA 11 - CLASE 21 (10|12|2026)`
+# Crash SOS - Detección Multi-Sensor y Alerta SOS (Flutter) || `SEMANA 11 - CLASE 21 (10|12|2026)`
 
 ### Ganchala Eduardo & Ortiz Josué
 
-**Crash SOS** corresponde a la etapa inicial y propuesta preliminar de una aplicación móvil multi-sensor en **Flutter** y **Dart** orientada a la detección temprana de impactos, accidentes de tránsito o caídas severas, combinando sensores inerciales del dispositivo con una cuenta regresiva anti-falsos positivos y alertas de emergencia con geolocalización.
+**Crash SOS** es una aplicación móvil multi-sensor desarrollada en **Flutter** y **Dart** orientada a la detección temprana de impactos, accidentes de tránsito o caídas severas. Combina sensores inerciales del dispositivo (**acelerómetro** y **giroscopio** a 20 Hz) con **GPS**, un motor determinista con ventana post-impacto anti-falsos positivos, cuenta regresiva con alarma y vibración nativas, guardrail anti-911 para simulacros seguros, ficha médica ICE cifrada y consulta de centros de salud cercanos mediante **OpenStreetMap**.
 
-> **Ubicación del código fuente:** El código de esta clase (`Clase_21`) vive en **`Clase_20`** ([`../Clase_20/FT_projects/crash_sos/`](../Clase_20/FT_projects/crash_sos/)) para mantener una única integración `git subtree` con el repositorio compartido [`Eduxrd-o/Flutter_proyects`](https://github.com/Eduxrd-o/Flutter_proyects). La documentación técnica del proyecto está en el [README de `crash_sos`](../Clase_20/FT_projects/crash_sos/README.md).
+> **Ubicación del código fuente:** El código de esta clase (`Clase_21`) vive en **`Clase_20`** ([`../Clase_20/FT_projects/crash_sos/`](../Clase_20/FT_projects/crash_sos/)) para mantener una única integración `git subtree` con el repositorio compartido [`Eduxrd-o/Flutter_proyects`](https://github.com/Eduxrd-o/Flutter_proyects). La documentación técnica completa evaluable (13 secciones según rúbrica) se encuentra en el [README maestro de `crash_sos`](../Clase_20/FT_projects/crash_sos/README.md).
+
+### Entregables
+
+| Entregable | Enlace / Estado |
+| --- | --- |
+| **Documentación Técnica Completa (Rúbrica)** | [README maestro de `crash_sos`](../Clase_20/FT_projects/crash_sos/README.md) |
+| **APK Release (Android)** | `[Pendiente — Fase 15: enlace a GitHub Releases (app-release.apk)]` |
+| **Video Demostrativo (3–5 min)** | `[Pendiente — Fase 15: enlace a YouTube]` |
+| **Repositorio Compartido** | [`Eduxrd-o/Flutter_proyects` (`crash_sos/`)](https://github.com/Eduxrd-o/Flutter_proyects) (acceso habilitado para `jzaldumbide@gmail.com`) |
 
 ---
 
-## Problema y Propuesta Preliminar
+## Resumen de la Solución Implementada
 
-Ante un accidente de tránsito (automóvil, motocicleta o bicicleta) o una caída severa, la persona afectada puede quedar incapacitada para desbloquear el teléfono y pedir ayuda manualmente. La propuesta base plantea:
+Ante un accidente de tránsito o una caída severa, la persona afectada puede quedar incapacitada para desbloquear el teléfono y pedir ayuda manualmente. **Crash SOS** aborda el problema con:
 
-- **Detección multi-sensor de impactos:** Monitoreo en tiempo real de **acelerómetro** y **giroscopio** para detectar picos bruscos de aceleración/desaceleración y cambios abruptos de orientación.
-- **Cuenta regresiva y control de falsos positivos:** Alarma sonora, visual y háptica con ventana de cancelación antes de disparar la alerta.
-- **Alerta SOS con geolocalización:** Envío automático de aviso de emergencia a contactos registrados con las coordenadas del incidente si la cuenta regresiva no se cancela.
-- **Configuración y botón SOS manual:** Gestión de contactos de emergencia, ajuste de sensibilidad y activación manual inmediata.
+- **Motor multi-sensor determinista v2:** Monitoreo en tiempo real (~20 Hz) con pre-buffer de caída libre/postura (1,5 s), ventana post-impacto anti-falsos positivos (2,5 s), puntuación explicable (`0–100`), 3 perfiles de sensibilidad persistentes (`Caída personal`, `Bici / Moto`, `Automóvil`), watchdog de 3 s y reponderación adaptativa cuando el teléfono carece de giroscopio.
+- **Cuenta regresiva con alerta nativa y guardrail anti-911:** Overlay a pantalla completa con alarma audible en canal `STREAM_ALARM`, vibración patrón SOS y `FLAG_KEEP_SCREEN_ON` vía `MethodChannel` en Kotlin (`MainActivity.kt`), botón de cancelación visible sin scroll y guardrail (`EmergencyDispatchGuard`) que garantiza simulacros seguros (dry-run) y limita los números `911/112/123/999` a marcación asistida (`ACTION_DIAL`).
+- **Ficha Médica ICE y despacho SOS asistido:** Tarjeta ICE compacta para socorristas, vista previa + botón **Copiar mensaje SOS**, y despacho asistido por **SMS** (`%20`), **WhatsApp** (`wa.me`) y **llamada** con coordenadas GPS, dirección resuelta y hospital más cercano.
+- **Centros de salud cercanos (OpenStreetMap):** Consulta de hospitales, clínicas y consultorios en 5 km vía **Overpass API** (con servidor espejo automático) y geocodificación inversa con **Nominatim** (UTF-8 explícito, manejo HTTP 429 y caché TTL 60 s).
+- **Privacidad y cifrado local:** Perfil médico, contactos SOS e historial de incidentes (hasta 50 eventos) cifrados en el dispositivo mediante `EncryptedSharedPreferences` / **Android Keystore**, con `allowBackup="false"` y `usesCleartextTraffic="false"`.
 
 ---
 
@@ -25,12 +35,12 @@ Ante un accidente de tránsito (automóvil, motocicleta o bicicleta) o una caíd
 
 Antes de empezar, asegúrate de contar con el entorno base:
 
-| Herramienta                                                 | Versión recomendada                                                                         |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0` (según `pubspec.lock`)                                                          |
-| [Dart SDK](https://dart.dev/get-dart)                       | `^3.14.0` (`>=3.14.0 <4.0.0` en `pubspec.yaml`, incluido con Flutter)                       |
-| [Android Studio](https://developer.android.com/studio)      | Para compilación y ejecución nativa en Android                                              |
-| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart)                                      |
+| Herramienta | Versión recomendada |
+| --- | --- |
+| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0` (según `pubspec.lock`) |
+| [Dart SDK](https://dart.dev/get-dart) | `^3.14.0` (`>=3.14.0 <4.0.0` en `pubspec.yaml`, incluido con Flutter) |
+| [Android Studio](https://developer.android.com/studio) | Android SDK (`minSdk 23+`), JDK 17 y `adb` para compilación nativa |
+| [Visual Studio Code](https://code.visualstudio.com/) | Editor recomendado (con extensiones de Flutter y Dart) |
 
 ---
 
@@ -59,43 +69,52 @@ _(o `cd src/Semana_11/Clase_20/FT_projects/crash_sos` si ya estás dentro del re
 flutter pub get
 ```
 
-3. **Ejecuta la aplicación en el navegador (Web) o en Android**
+3. **Ejecuta la aplicación en un dispositivo Android físico**
 
 ```bash
-# Web
-flutter run -d chrome
-
-# Android (la carpeta android/ ya está versionada en el subtree)
+flutter devices
 flutter run
+```
+
+4. **Compila el APK de Release e instálalo vía ADB**
+
+```bash
+flutter build apk --release
+adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
 ---
 
 ## Vista General del Proyecto
 
-| Componente / Archivo                                                | Responsabilidad                                                                                                                                    |
-| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `../Clase_20/FT_projects/crash_sos/lib/main.dart`                   | Punto de entrada base de la plantilla Flutter (`MyApp`, `MyHomePage`) sobre la cual se implementará la detección multi-sensor y el flujo SOS.      |
-| `../Clase_20/FT_projects/crash_sos/pubspec.yaml`                    | Metadatos del paquete `crash_sos` (`v1.0.0+1`), SDK Dart `^3.14.0` y dependencias iniciales (`flutter`, `material_ui`, `cupertino_icons`, `flutter_lints`). |
-| `../Clase_20/FT_projects/crash_sos/analysis_options.yaml`           | Reglas de análisis estático basadas en `flutter_lints`.                                                                                            |
-| `../Clase_20/FT_projects/crash_sos/test/widget_test.dart`           | Prueba de widget inicial de la plantilla base de Flutter.                                                                                          |
-| `../Clase_20/FT_projects/crash_sos/android/` y `web/`               | Configuración base multiplataforma (Android con Kotlin/Gradle KTS y Web).                                                                          |
-| `../Clase_20/FT_projects/crash_sos/README.md`                       | Documento de planteamiento del problema, integrantes y propuesta preliminar de Crash SOS.                                                          |
+| Componente / Archivo | Responsabilidad |
+| --- | --- |
+| `../Clase_20/FT_projects/crash_sos/lib/main.dart` | Punto de entrada de la app, inyección de servicios y `MultiProvider` con los 4 controladores reactivos. |
+| `../Clase_20/FT_projects/crash_sos/lib/core/` | Configuración (`app_config.dart` con `--dart-define`), jerarquía de errores (`app_failure.dart`), tema Material 3 (`app_theme.dart`), utilidades geográficas y validadores. |
+| `../Clase_20/FT_projects/crash_sos/lib/models/` | Modelos inmutables: `CrashAssessment` (con `CrashScoreBreakdown`), `EmergencyProfile`, `HealthFacility`, `IncidentRecord`, `LocationSnapshot`, `SensitivityProfile` y `SensorSample`. |
+| `../Clase_20/FT_projects/crash_sos/lib/domain/` | Reglas de negocio puras: `CrashDetectionEngine` (motor v2), `EmergencyDispatchGuard` (anti-911 / simulacro) y `SosMessageBuilder`. |
+| `../Clase_20/FT_projects/crash_sos/lib/services/` | Servicios de sensores (`DeviceSensorService` con watchdog 3 s), GPS, Nominatim, Overpass (failover + caché 60 s), `UrlLauncherSosDispatchService`, `DeviceAlertFeedbackService` y almacenamiento cifrado (`FlutterSecureProfileStorage`, `SecureHistoryStorage`). |
+| `../Clase_20/FT_projects/crash_sos/lib/controllers/` | Controladores `Provider`: `MonitorController`, `NearbyHealthController`, `HistoryController` y `ProfileController`. |
+| `../Clase_20/FT_projects/crash_sos/lib/ui/` | `HomeShell`, 5 pantallas (`MonitorScreen`, `SosCountdownScreen`, `NearbyHospitalsScreen`, `HistoryScreen`, `ProfileScreen`) y widgets reutilizables (`GForceGauge`, `SeverityBadge`, `StateFeedbackView`). |
+| `../Clase_20/FT_projects/crash_sos/android/` | Configuración nativa Android (`ec.edu.epn.crash_sos`, `minSdk >= 23`, `AndroidManifest.xml` endurecido) y puente `MethodChannel` en `MainActivity.kt` (alarma `STREAM_ALARM`, vibración SOS y `FLAG_KEEP_SCREEN_ON`). |
+| `../Clase_20/FT_projects/crash_sos/test/` | Suite de **15 archivos / 115 pruebas** unitarias y de widgets cubriendo dominio, servicios, controladores, flujos SOS, manejo de errores y layout 360 dp. |
+| `../Clase_20/FT_projects/crash_sos/pubspec.yaml` | Metadatos (`v1.0.0+1`), SDK Dart `^3.14.0` y dependencias (`material_ui`, `provider`, `sensors_plus`, `geolocator`, `http`, `url_launcher`, `flutter_secure_storage`, `shared_preferences`, `intl`). |
+| `../Clase_20/FT_projects/crash_sos/README.md` | Documentación maestra completa con las 13 secciones de la rúbrica, diagrama Mermaid, decisiones técnicas, uso responsable de IA y plan de pruebas. |
 
 ---
 
 ## Calidad de Código y Pruebas
 
-El proyecto utiliza `flutter_lints` (`^6.0.0`), el formateador oficial de Dart y pruebas de widgets con `flutter_test`:
+El proyecto utiliza `flutter_lints` (`^6.0.0`), el formateador oficial de Dart y una suite automatizada de **115 pruebas** (`flutter analyze`: **0 issues**, `flutter test`: **115/115 passing**):
 
 ```bash
-# Ejecutar verificación de linter y tipos
+# Ejecutar verificación de linter y tipos (0 issues)
 flutter analyze
 
 # Formatear el código Dart
 dart format .
 
-# Ejecutar las pruebas automatizadas
+# Ejecutar las 115 pruebas unitarias y de widgets
 flutter test
 ```
 

@@ -10,7 +10,7 @@ Cada carpeta corresponde a un proyecto independiente con su propio README.md don
 
 | #   | Proyecto                                                            | Descripción                                                                   | Novedad                                  |
 | --- | ------------------------------------------------------------------- | ----------------------------------------------------------------------------- | ---------------------------------------- |
-| 21  | [`Crash SOS`](./src/Semana_11/Clase_21/)                            | Propuesta y base Flutter multi-sensor para detección de impactos y SOS.       | Flutter, Sensores, SOS (base)            |
+| 21  | [`Crash SOS`](./src/Semana_11/Clase_21/)                            | Aplicativo Flutter multi-sensor de detección de impactos, alerta SOS y hospitales OSM. | Flutter, Sensores, MethodChannel, OSM    |
 | 20  | [`Proyectos Flutter (FT_projects)`](./src/Semana_11/Clase_20/)      | Colección de 5 apps Flutter: Birdle, Wikipedia, Rolodex, Namer y GraviPulse.  | Flutter, Provider, Cupertino, Sensores   |
 | 19  | [`PokéAPI Flutter`](./src/Semana_10/Clase_19/)                      | Consumo de PokéAPI en Flutter con paginación infinite scroll.                 | Flutter, HTTP, Infinite Scroll           |
 | 18  | [`Turismo`](./src/Semana_10/Clase_18/)                  | Primer Proyecto Flutter: interfaz base con cantones de Loja.     | Flutter, Dart, material_ui      |
@@ -32,7 +32,7 @@ Cada carpeta corresponde a un proyecto independiente con su propio README.md don
 | 2   | [`Múltiplos & Primos`](./src/Semana_02/Clase_02/)       | Cálculo de múltiplos y números primos.                           | Angular Standalone              |
 | 1   | [`CV Ionic`](./src/Semana_01/Clase_01/)                 | Hoja de vida interactiva.                                        | Ionic, Angular                  |
 
-> **Nota sobre la numeración:** [`Clase_03`](./src/Semana_02/Clase_03/) contiene dos proyectos independientes (`contador` y `producto`), [`Clase_17`](./src/Semana_09/Clase_17/) corresponde a una jornada sin clase (*Actividades Universitarias*), por lo que no se lista como proyecto, y [`Clase_20`](./src/Semana_11/Clase_20/) integra la colección `FT_projects` (que además aloja en el mismo subtree la base de `crash_sos` documentada en [`Clase_21`](./src/Semana_11/Clase_21/)).
+> **Nota sobre la numeración:** [`Clase_03`](./src/Semana_02/Clase_03/) contiene dos proyectos independientes (`contador` y `producto`), [`Clase_17`](./src/Semana_09/Clase_17/) corresponde a una jornada sin clase (*Actividades Universitarias*), por lo que no se lista como proyecto, y [`Clase_20`](./src/Semana_11/Clase_20/) integra la colección `FT_projects` (que además aloja en el mismo subtree la aplicación `crash_sos` documentada en [`Clase_21`](./src/Semana_11/Clase_21/)).
 
 ---
 
