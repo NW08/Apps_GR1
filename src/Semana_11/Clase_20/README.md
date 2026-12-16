@@ -96,7 +96,7 @@ flutter build apk --release
 | `FT_projects/rolodex/`             | Agenda Cupertino responsiva (`v0.1.0+1`, `cupertino_ui`, `material_ui`, `lib/data/`, `lib/screens/`).                          |
 | `FT_projects/namer_app/`           | Generador de nombres con estado reactivo (`v0.1.0+1`, `provider`, `english_words`, `material_ui`, `lib/main.dart`).            |
 | `FT_projects/gravipulse/`          | Videojuego multi-sensor Steel Ball Run (`v1.0.0+1`, `sensors_plus`, `shared_preferences`, motor físico en `lib/engine/` y `test/`). |
-| `FT_projects/crash_sos/`           | Aplicativo multi-sensor Crash SOS (`v1.0.0+1`, `sensors_plus`, `geolocator`, `MethodChannel`, APIs OSM, Keystore, 115 pruebas; portada en [`Clase_21`](../Clase_21/README.md)). |
+| `FT_projects/crash_sos/`           | Aplicativo multi-sensor Crash SOS (`v1.0.0+1`, `sensors_plus`, `geolocator`, `MethodChannel`, APIs OSM, Keystore, 121 pruebas; portada en [`Clase_21`](../Clase_21/README.md)). |
 | `FT_projects/capturas/`            | Capturas de pantalla de evidencia de Birdle, Wikipedia Reader, Rolodex y Namer App.                                            |
 | `FT_projects/README.md`            | Índice general y guía rápida del repositorio compartido `Flutter_proyects`.                                                    |
 
