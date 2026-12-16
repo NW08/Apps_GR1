@@ -178,6 +178,14 @@ Thumbs.db
 !/src/Semana_11/Clase_20/FT_projects/*/windows/
 /src/Semana_11/Clase_20/FT_projects/*/.dart_tool
 /src/Semana_11/Clase_20/FT_projects/*/build
+# logistica (subtree NW08/Prueba_Autos) versiona android/ (permisos GPS y sensores); excluye artefactos de compilación
+!/src/Semana_12/Clase_22/logistica/android/
+/src/Semana_12/Clase_22/logistica/.dart_tool
+/src/Semana_12/Clase_22/logistica/build
+/src/Semana_12/Clase_22/logistica/ios
+/src/Semana_12/Clase_22/logistica/linux
+/src/Semana_12/Clase_22/logistica/macos
+/src/Semana_12/Clase_22/logistica/windows
 
 # APKs de entrega (excepciones a *.apk)
 !/src/Semana_04/Clase_06/poke/PokeAPP-v1.0.0.apk
@@ -190,3 +198,4 @@ Thumbs.db
 !/src/Semana_10/Clase_18/turismo/app-release.apk
 !/src/Semana_10/Clase_19/poke_fl/app-release.apk
 !/src/Semana_11/Clase_20/FT_projects/crash_sos/app-release.apk
+!/src/Semana_12/Clase_22/logistica/app-release.apk
