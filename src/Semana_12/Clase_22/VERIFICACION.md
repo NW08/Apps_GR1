@@ -12,5 +12,5 @@ Registro de validación funcional por funcionalidad y escenario en modo simulado
 | Detección de Frenazos | Frenazos separados     | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
 | Posición en el mapa   | Seguimiento            | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
 | Posición en el mapa   | Permiso negado         | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
-| Prioridad 4           | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
+| Tiempo estimado de llegada | Consulta de la ruta | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |
 | Prioridad 5           | _Pendiente de definir_ | **Simulado:** _Pendiente._<br>**Real:** _Pendiente._ | Pendiente | _Pendiente (`./evidencias/`)_ |

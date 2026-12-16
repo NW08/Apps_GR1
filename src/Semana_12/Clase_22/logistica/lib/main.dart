@@ -3,6 +3,7 @@ import 'package:logistica/core/app_theme.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/repositories/chat_repository.dart';
 import 'package:logistica/data/repositories/position_repository.dart';
+import 'package:logistica/data/repositories/route_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/sensors/real_accelerometer_source.dart';
 import 'package:logistica/data/sensors/simulated_accelerometer_source.dart';
@@ -11,6 +12,7 @@ import 'package:logistica/data/services/braking_event_service.dart';
 import 'package:logistica/data/services/chat_message_service.dart';
 import 'package:logistica/data/services/location_service.dart';
 import 'package:logistica/data/services/position_transmission_service.dart';
+import 'package:logistica/data/services/routing_api_service.dart';
 import 'package:logistica/data/services/vehicle_position_service.dart';
 import 'package:logistica/domain/braking_detector.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
@@ -36,6 +38,7 @@ class LogisticaApp extends StatelessWidget {
     super.key,
     this.positionTransmissionService,
     this.positionRepository,
+    this.routeRepository,
     this.accelerometerSource,
     this.switchableSource,
     this.brakingRepository,
@@ -46,6 +49,7 @@ class LogisticaApp extends StatelessWidget {
 
   final PositionTransmissionService? positionTransmissionService;
   final PositionRepository? positionRepository;
+  final RouteRepository? routeRepository;
   final AccelerometerSource? accelerometerSource;
   final SwitchableAccelerometerSource? switchableSource;
   final BrakingRepository? brakingRepository;
@@ -60,6 +64,7 @@ class LogisticaApp extends StatelessWidget {
     final injectedRepository = brakingRepository;
     final injectedChatRepository = chatRepository;
     final injectedPositionRepository = positionRepository;
+    final injectedRouteRepository = routeRepository;
     final injectedTransmissionService = positionTransmissionService;
 
     return MultiProvider(
@@ -115,6 +120,13 @@ class LogisticaApp extends StatelessWidget {
               vehiclePositionService: SupabaseVehiclePositionService(),
             ),
           ),
+        if (injectedRouteRepository != null)
+          Provider<RouteRepository>.value(value: injectedRouteRepository)
+        else
+          Provider<RouteRepository>(
+            create: (_) =>
+                RouteRepository(routingApiService: OsmRoutingApiService()),
+          ),
         if (injectedTransmissionService != null)
           Provider<PositionTransmissionService>.value(
             value: injectedTransmissionService,
@@ -153,6 +165,7 @@ class LogisticaApp extends StatelessWidget {
             brakingRepository: context.read<BrakingRepository>(),
             chatRepository: context.read<ChatRepository>(),
             positionRepository: context.read<PositionRepository>(),
+            routeRepository: context.read<RouteRepository>(),
           ),
         ),
       ],

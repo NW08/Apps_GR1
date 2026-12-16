@@ -9,6 +9,7 @@ class DeliveryMapWidget extends StatefulWidget {
     super.key,
     required this.vehiclePosition,
     required this.deliveryPoint,
+    this.routePoints = const <GeoPoint>[],
     this.showTiles = true,
     this.tileProvider,
     this.height = 280,
@@ -16,6 +17,7 @@ class DeliveryMapWidget extends StatefulWidget {
 
   final VehiclePosition? vehiclePosition;
   final GeoPoint deliveryPoint;
+  final List<GeoPoint> routePoints;
   final bool showTiles;
   final TileProvider? tileProvider;
   final double height;
@@ -104,6 +106,10 @@ class _DeliveryMapWidgetState extends State<DeliveryMapWidget> {
             (deliveryLatLng.longitude + vehicleLatLng.longitude) / 2,
           );
 
+    final routePolylinePoints = widget.routePoints
+        .map((point) => LatLng(point.latitude, point.longitude))
+        .toList(growable: false);
+
     final markers = <Marker>[
       Marker(
         key: const Key('delivery-point-marker'),
@@ -164,6 +170,16 @@ class _DeliveryMapWidgetState extends State<DeliveryMapWidget> {
                           'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
                       userAgentPackageName: 'com.epn.logistica',
                       tileProvider: widget.tileProvider,
+                    ),
+                  if (routePolylinePoints.length >= 2)
+                    PolylineLayer(
+                      polylines: <Polyline>[
+                        Polyline(
+                          points: routePolylinePoints,
+                          color: colorScheme.primary,
+                          strokeWidth: 4.0,
+                        ),
+                      ],
                     ),
                   MarkerLayer(markers: markers),
                 ],

@@ -5,9 +5,11 @@ import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/repositories/chat_repository.dart';
 import 'package:logistica/data/repositories/position_repository.dart';
+import 'package:logistica/data/repositories/route_repository.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/route_estimate.dart';
 import 'package:logistica/models/vehicle_position.dart';
 
 class SupervisorViewModel extends ChangeNotifier {
@@ -15,11 +17,13 @@ class SupervisorViewModel extends ChangeNotifier {
     required this._brakingRepository,
     required this._chatRepository,
     required this._positionRepository,
+    required this._routeRepository,
   });
 
   final BrakingRepository _brakingRepository;
   final ChatRepository _chatRepository;
   final PositionRepository _positionRepository;
+  final RouteRepository _routeRepository;
 
   StreamSubscription<BrakingEvent>? _alertSubscription;
   StreamSubscription<ChatMessage>? _messageSubscription;
@@ -29,6 +33,10 @@ class SupervisorViewModel extends ChangeNotifier {
   final List<ChatMessage> _chatMessages = <ChatMessage>[];
   BrakingEvent? _activeAlert;
   VehiclePosition? _vehiclePosition;
+  RouteEstimate? _routeEstimate;
+  bool _isLoadingRoute = false;
+  bool _hasRouteError = false;
+  int _routeRequestId = 0;
   bool _isMonitoring = false;
   bool _isDisposed = false;
   String? _errorMessage;
@@ -39,6 +47,9 @@ class SupervisorViewModel extends ChangeNotifier {
   List<ChatMessage> get chatMessages =>
       List<ChatMessage>.unmodifiable(_chatMessages);
   VehiclePosition? get vehiclePosition => _vehiclePosition;
+  RouteEstimate? get routeEstimate => _routeEstimate;
+  bool get isLoadingRoute => _isLoadingRoute;
+  bool get hasRouteError => _hasRouteError;
   GeoPoint get deliveryPoint => const GeoPoint(
     latitude: AppConstants.deliveryLatitude,
     longitude: AppConstants.deliveryLongitude,
@@ -56,6 +67,10 @@ class SupervisorViewModel extends ChangeNotifier {
     _chatMessages.clear();
     _activeAlert = null;
     _vehiclePosition = null;
+    _routeEstimate = null;
+    _isLoadingRoute = false;
+    _hasRouteError = false;
+    _routeRequestId++;
 
     _alertSubscription = _brakingRepository.watchDangerousAlerts().listen(
       (event) {
@@ -93,6 +108,9 @@ class SupervisorViewModel extends ChangeNotifier {
         _vehiclePosition = position;
         _errorMessage = null;
         notifyListeners();
+        if (_routeEstimate == null && !_isLoadingRoute && !_hasRouteError) {
+          unawaited(refreshRouteEstimate());
+        }
       },
       onError: (Object _) {
         if (_isDisposed || !_isMonitoring) return;
@@ -104,6 +122,41 @@ class SupervisorViewModel extends ChangeNotifier {
 
     notifyListeners();
     unawaited(_loadInitialData());
+  }
+
+  Future<void> refreshRouteEstimate() async {
+    if (_isDisposed) return;
+
+    final position = _vehiclePosition;
+    if (position == null) {
+      _routeEstimate = null;
+      _hasRouteError = false;
+      _isLoadingRoute = false;
+      notifyListeners();
+      return;
+    }
+
+    final requestId = ++_routeRequestId;
+    _isLoadingRoute = true;
+    _hasRouteError = false;
+    notifyListeners();
+
+    try {
+      final estimate = await _routeRepository.fetchRouteToDelivery(
+        GeoPoint(latitude: position.latitude, longitude: position.longitude),
+      );
+      if (_isDisposed || requestId != _routeRequestId) return;
+      _routeEstimate = estimate;
+      _hasRouteError = false;
+    } catch (_) {
+      if (_isDisposed || requestId != _routeRequestId) return;
+      _hasRouteError = true;
+    } finally {
+      if (!_isDisposed && requestId == _routeRequestId) {
+        _isLoadingRoute = false;
+        notifyListeners();
+      }
+    }
   }
 
   void dismissActiveAlert() {
@@ -133,6 +186,8 @@ class SupervisorViewModel extends ChangeNotifier {
 
     final wasMonitoring = _isMonitoring;
     _isMonitoring = false;
+    _isLoadingRoute = false;
+    _routeRequestId++;
 
     if (notify && !_isDisposed && wasMonitoring) {
       notifyListeners();
@@ -140,6 +195,7 @@ class SupervisorViewModel extends ChangeNotifier {
   }
 
   Future<void> _loadInitialData() async {
+    var shouldFetchRoute = false;
     try {
       final alerts = await _brakingRepository.fetchDangerousAlerts();
       final messages = await _chatRepository.fetchMessages();
@@ -165,6 +221,9 @@ class SupervisorViewModel extends ChangeNotifier {
             latestPosition.recordedAt.isAfter(current.recordedAt)) {
           _vehiclePosition = latestPosition;
         }
+        if (_routeEstimate == null && !_isLoadingRoute) {
+          shouldFetchRoute = true;
+        }
       }
 
       _errorMessage = null;
@@ -174,6 +233,9 @@ class SupervisorViewModel extends ChangeNotifier {
     } finally {
       if (!_isDisposed && _isMonitoring) {
         notifyListeners();
+        if (shouldFetchRoute) {
+          unawaited(refreshRouteEstimate());
+        }
       }
     }
   }

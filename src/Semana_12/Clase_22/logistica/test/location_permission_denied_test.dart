@@ -5,10 +5,12 @@ import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/repositories/chat_repository.dart';
 import 'package:logistica/data/repositories/position_repository.dart';
+import 'package:logistica/data/repositories/route_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/services/braking_event_service.dart';
 import 'package:logistica/data/services/chat_message_service.dart';
 import 'package:logistica/data/services/location_service.dart';
+import 'package:logistica/data/services/routing_api_service.dart';
 import 'package:logistica/data/services/vehicle_position_service.dart';
 import 'package:logistica/main.dart';
 import 'package:logistica/models/acceleration_reading.dart';
@@ -16,6 +18,7 @@ import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
 import 'package:logistica/models/location_access_status.dart';
+import 'package:logistica/models/route_estimate.dart';
 import 'package:logistica/models/vehicle_position.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
@@ -159,6 +162,20 @@ class _FakeChatMessageService implements ChatMessageService {
       const Stream<ChatMessage>.empty();
 }
 
+class _FakeRoutingApiService implements RoutingApiService {
+  const _FakeRoutingApiService();
+
+  @override
+  Future<RouteEstimate> fetchRoute({
+    required GeoPoint origin,
+    required GeoPoint destination,
+  }) async => const RouteEstimate(distanceMeters: 4200, durationSeconds: 420);
+}
+
+RouteRepository _createFakeRouteRepository() {
+  return RouteRepository(routingApiService: const _FakeRoutingApiService());
+}
+
 void main() {
   group('Location permission denied handling (P3-F2)', () {
     testWidgets(
@@ -192,6 +209,7 @@ void main() {
             brakingRepository: brakingRepository,
             chatRepository: chatRepository,
             positionRepository: positionRepository,
+            routeRepository: _createFakeRouteRepository(),
             showMapTiles: false,
           ),
         );
@@ -283,6 +301,7 @@ void main() {
               chatMessageService: _FakeChatMessageService(),
             ),
             positionRepository: positionRepository,
+            routeRepository: _createFakeRouteRepository(),
             showMapTiles: false,
           ),
         );
@@ -337,6 +356,7 @@ void main() {
               chatMessageService: _FakeChatMessageService(),
             ),
             positionRepository: positionRepository,
+            routeRepository: _createFakeRouteRepository(),
             showMapTiles: false,
           ),
         );
@@ -392,6 +412,7 @@ void main() {
               chatMessageService: _FakeChatMessageService(),
             ),
             positionRepository: positionRepository,
+            routeRepository: _createFakeRouteRepository(),
             showMapTiles: false,
           ),
         );

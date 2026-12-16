@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:logistica/models/app_role.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/route_estimate.dart';
 import 'package:logistica/models/vehicle_position.dart';
 import 'package:logistica/ui/widgets/delivery_map_widget.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
@@ -121,7 +124,20 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
                     _TripMapCard(
                       vehiclePosition: viewModel.vehiclePosition,
                       deliveryPoint: viewModel.deliveryPoint,
+                      routePoints:
+                          viewModel.routeEstimate?.routePoints ??
+                          const <GeoPoint>[],
                       showTiles: widget.showMapTiles,
+                    ),
+                    const SizedBox(height: 16),
+                    _RouteEstimateCard(
+                      key: const Key('eta-card'),
+                      hasVehiclePosition: viewModel.vehiclePosition != null,
+                      routeEstimate: viewModel.routeEstimate,
+                      isLoading: viewModel.isLoadingRoute,
+                      onRefresh: () {
+                        unawaited(viewModel.refreshRouteEstimate());
+                      },
                     ),
                     const SizedBox(height: 16),
                     _DangerousAlertCard(
@@ -174,11 +190,13 @@ class _TripMapCard extends StatelessWidget {
   const _TripMapCard({
     required this.vehiclePosition,
     required this.deliveryPoint,
+    required this.routePoints,
     required this.showTiles,
   });
 
   final VehiclePosition? vehiclePosition;
   final GeoPoint deliveryPoint;
+  final List<GeoPoint> routePoints;
   final bool showTiles;
 
   @override
@@ -211,6 +229,7 @@ class _TripMapCard extends StatelessWidget {
             DeliveryMapWidget(
               vehiclePosition: position,
               deliveryPoint: deliveryPoint,
+              routePoints: routePoints,
               showTiles: showTiles,
             ),
             const SizedBox(height: 12),
@@ -252,6 +271,173 @@ class _TripMapCard extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+class _RouteEstimateCard extends StatelessWidget {
+  const _RouteEstimateCard({
+    super.key,
+    required this.hasVehiclePosition,
+    required this.routeEstimate,
+    required this.isLoading,
+    required this.onRefresh,
+  });
+
+  final bool hasVehiclePosition;
+  final RouteEstimate? routeEstimate;
+  final bool isLoading;
+  final VoidCallback onRefresh;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final estimate = routeEstimate;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(
+                  Icons.route_outlined,
+                  size: 22,
+                  color: colorScheme.primary,
+                ),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Tiempo estimado de llegada',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                TextButton.icon(
+                  onPressed: (isLoading || !hasVehiclePosition)
+                      ? null
+                      : onRefresh,
+                  icon: const Icon(Icons.refresh, size: 18),
+                  label: const Text('Actualizar'),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (isLoading)
+              Row(
+                children: [
+                  const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Calculando ruta...',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              )
+            else if (!hasVehiclePosition)
+              Text(
+                'Esperando posición del vehículo.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              )
+            else if (estimate != null)
+              Row(
+                children: [
+                  Expanded(
+                    child: _EtaMetricTile(
+                      icon: Icons.straighten,
+                      label: 'Distancia',
+                      value: estimate.formattedDistance,
+                    ),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: _EtaMetricTile(
+                      icon: Icons.schedule,
+                      label: 'Tiempo estimado',
+                      value: estimate.formattedDuration,
+                    ),
+                  ),
+                ],
+              )
+            else
+              Text(
+                'Sin estimación de ruta disponible.',
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _EtaMetricTile extends StatelessWidget {
+  const _EtaMetricTile({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Container(
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: theme.scaffoldBackgroundColor,
+        borderRadius: BorderRadius.circular(12),
+        border: Border.all(color: colorScheme.outlineVariant),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Icon(icon, size: 16, color: colorScheme.primary),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  label,
+                  style: theme.textTheme.labelMedium?.copyWith(
+                    color: colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          Text(
+            value,
+            style: theme.textTheme.titleMedium?.copyWith(
+              fontWeight: FontWeight.w700,
+              color: colorScheme.onSurface,
+            ),
+          ),
+        ],
       ),
     );
   }
