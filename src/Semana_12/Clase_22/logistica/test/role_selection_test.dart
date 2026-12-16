@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/services/position_transmission_service.dart';
 import 'package:logistica/main.dart';
+import 'package:logistica/models/acceleration_reading.dart';
 import 'package:logistica/models/app_role.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
@@ -29,10 +33,39 @@ class _FakePositionTransmissionService implements PositionTransmissionService {
   }
 }
 
+class _FakeAccelerometerSource implements AccelerometerSource {
+  final StreamController<AccelerationReading> _controller =
+      StreamController<AccelerationReading>.broadcast();
+
+  @override
+  Stream<AccelerationReading> get readings => _controller.stream;
+
+  @override
+  SensorSourceMode get currentMode => SensorSourceMode.real;
+
+  @override
+  void start() {}
+
+  @override
+  void stop() {}
+
+  @override
+  void dispose() {
+    if (!_controller.isClosed) {
+      unawaited(_controller.close());
+    }
+  }
+}
+
 void main() {
   group('RoleSelectionScreen (F1 y F2)', () {
     testWidgets('shows both role entry buttons on startup', (tester) async {
-      await tester.pumpWidget(const LogisticaApp());
+      final accelerometerSource = _FakeAccelerometerSource();
+      addTearDown(accelerometerSource.dispose);
+
+      await tester.pumpWidget(
+        LogisticaApp(accelerometerSource: accelerometerSource),
+      );
 
       expect(find.byType(RoleSelectionScreen), findsOneWidget);
       expect(find.text('Entrar como conductor'), findsOneWidget);
@@ -42,7 +75,12 @@ void main() {
     testWidgets(
       'driver entry starts sending positions and Salir exits to RoleSelectionScreen (default service)',
       (tester) async {
-        await tester.pumpWidget(const LogisticaApp());
+        final accelerometerSource = _FakeAccelerometerSource();
+        addTearDown(accelerometerSource.dispose);
+
+        await tester.pumpWidget(
+          LogisticaApp(accelerometerSource: accelerometerSource),
+        );
 
         await tester.tap(find.text('Entrar como conductor'));
         await tester.pumpAndSettle();
@@ -69,8 +107,14 @@ void main() {
       'driver Salir returns to RoleSelectionScreen, clears role, and stops transmission via service',
       (tester) async {
         final service = _FakePositionTransmissionService();
+        final accelerometerSource = _FakeAccelerometerSource();
+        addTearDown(accelerometerSource.dispose);
+
         await tester.pumpWidget(
-          LogisticaApp(positionTransmissionService: service),
+          LogisticaApp(
+            positionTransmissionService: service,
+            accelerometerSource: accelerometerSource,
+          ),
         );
 
         await tester.tap(find.text('Entrar como conductor'));
@@ -100,8 +144,14 @@ void main() {
       'supervisor Salir returns to RoleSelectionScreen, clears role, and calls stopSendingPositions',
       (tester) async {
         final service = _FakePositionTransmissionService();
+        final accelerometerSource = _FakeAccelerometerSource();
+        addTearDown(accelerometerSource.dispose);
+
         await tester.pumpWidget(
-          LogisticaApp(positionTransmissionService: service),
+          LogisticaApp(
+            positionTransmissionService: service,
+            accelerometerSource: accelerometerSource,
+          ),
         );
 
         await tester.tap(find.text('Entrar como supervisor'));
@@ -134,8 +184,14 @@ void main() {
       'system back from DriverScreen stops position transmission and returns to RoleSelectionScreen',
       (tester) async {
         final service = _FakePositionTransmissionService();
+        final accelerometerSource = _FakeAccelerometerSource();
+        addTearDown(accelerometerSource.dispose);
+
         await tester.pumpWidget(
-          LogisticaApp(positionTransmissionService: service),
+          LogisticaApp(
+            positionTransmissionService: service,
+            accelerometerSource: accelerometerSource,
+          ),
         );
 
         await tester.tap(find.text('Entrar como conductor'));
