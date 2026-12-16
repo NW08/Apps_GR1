@@ -31,14 +31,20 @@ create table if not exists public.vehicle_positions (
 create index if not exists idx_vehicle_positions_trip_recorded
   on public.vehicle_positions (trip_id, recorded_at desc);
 
--- 3. Mensajes de chat entre conductor y supervisor
+-- 3. Mensajes de chat entre conductor, supervisor y sistema
 create table if not exists public.chat_messages (
   id uuid primary key default gen_random_uuid(),
   trip_id text not null default 'traslado-001',
-  sender_role text not null check (sender_role in ('driver', 'supervisor')),
+  sender_role text not null check (sender_role in ('driver', 'supervisor', 'system')),
   content text not null,
   created_at timestamptz not null default now()
 );
+
+alter table public.chat_messages
+  drop constraint if exists chat_messages_sender_role_check;
+alter table public.chat_messages
+  add constraint chat_messages_sender_role_check
+  check (sender_role in ('driver', 'supervisor', 'system'));
 
 create index if not exists idx_chat_messages_trip_created
   on public.chat_messages (trip_id, created_at desc);

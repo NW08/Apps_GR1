@@ -1,11 +1,13 @@
 import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/core/app_theme.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
+import 'package:logistica/data/repositories/chat_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/sensors/real_accelerometer_source.dart';
 import 'package:logistica/data/sensors/simulated_accelerometer_source.dart';
 import 'package:logistica/data/sensors/switchable_accelerometer_source.dart';
 import 'package:logistica/data/services/braking_event_service.dart';
+import 'package:logistica/data/services/chat_message_service.dart';
 import 'package:logistica/data/services/location_service.dart';
 import 'package:logistica/data/services/position_transmission_service.dart';
 import 'package:logistica/domain/braking_detector.dart';
@@ -13,6 +15,7 @@ import 'package:logistica/ui/screens/role_selection_screen.dart';
 import 'package:logistica/viewmodels/driver_viewmodel.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
 import 'package:logistica/viewmodels/sensor_control_viewmodel.dart';
+import 'package:logistica/viewmodels/supervisor_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -33,6 +36,7 @@ class LogisticaApp extends StatelessWidget {
     this.accelerometerSource,
     this.switchableSource,
     this.brakingRepository,
+    this.chatRepository,
     this.brakingDetector,
   });
 
@@ -40,6 +44,7 @@ class LogisticaApp extends StatelessWidget {
   final AccelerometerSource? accelerometerSource;
   final SwitchableAccelerometerSource? switchableSource;
   final BrakingRepository? brakingRepository;
+  final ChatRepository? chatRepository;
   final BrakingDetector? brakingDetector;
 
   @override
@@ -47,6 +52,7 @@ class LogisticaApp extends StatelessWidget {
     final injectedSwitchable = switchableSource;
     final injectedSource = accelerometerSource;
     final injectedRepository = brakingRepository;
+    final injectedChatRepository = chatRepository;
 
     return MultiProvider(
       providers: [
@@ -74,13 +80,22 @@ class LogisticaApp extends StatelessWidget {
         Provider<AccelerometerSource>(
           create: (context) => context.read<SwitchableAccelerometerSource>(),
         ),
+        if (injectedChatRepository != null)
+          Provider<ChatRepository>.value(value: injectedChatRepository)
+        else
+          Provider<ChatRepository>(
+            create: (_) => ChatRepository(
+              chatMessageService: SupabaseChatMessageService(),
+            ),
+          ),
         if (injectedRepository != null)
           Provider<BrakingRepository>.value(value: injectedRepository)
         else
           Provider<BrakingRepository>(
-            create: (_) => BrakingRepository(
+            create: (context) => BrakingRepository(
               locationService: const GeolocatorLocationService(),
               brakingEventService: SupabaseBrakingEventService(),
+              chatRepository: context.read<ChatRepository>(),
             ),
           ),
         ChangeNotifierProvider<RoleViewModel>(
@@ -98,6 +113,12 @@ class LogisticaApp extends StatelessWidget {
             accelerometerSource: context.read<AccelerometerSource>(),
             brakingRepository: context.read<BrakingRepository>(),
             brakingDetector: brakingDetector,
+          ),
+        ),
+        ChangeNotifierProvider<SupervisorViewModel>(
+          create: (context) => SupervisorViewModel(
+            brakingRepository: context.read<BrakingRepository>(),
+            chatRepository: context.read<ChatRepository>(),
           ),
         ),
       ],

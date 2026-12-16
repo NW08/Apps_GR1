@@ -3,14 +3,17 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
+import 'package:logistica/data/repositories/chat_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/sensors/simulated_accelerometer_source.dart';
 import 'package:logistica/data/sensors/switchable_accelerometer_source.dart';
 import 'package:logistica/data/services/braking_event_service.dart';
+import 'package:logistica/data/services/chat_message_service.dart';
 import 'package:logistica/data/services/location_service.dart';
 import 'package:logistica/main.dart';
 import 'package:logistica/models/acceleration_reading.dart';
 import 'package:logistica/models/braking_event.dart';
+import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -73,6 +76,36 @@ class _FakeBrakingEventService implements BrakingEventService {
     savedEvents.add(stored);
     return stored;
   }
+
+  @override
+  Future<List<BrakingEvent>> fetchDangerousAlerts({
+    required String tripId,
+  }) async {
+    return savedEvents
+        .where((event) => event.tripId == tripId && event.isDangerousAlert)
+        .toList();
+  }
+
+  @override
+  Stream<BrakingEvent> watchDangerousAlerts({required String tripId}) =>
+      const Stream<BrakingEvent>.empty();
+}
+
+class _FakeChatMessageService implements ChatMessageService {
+  @override
+  Future<ChatMessage> saveMessage(ChatMessage message) async => message;
+
+  @override
+  Future<List<ChatMessage>> fetchMessages({required String tripId}) async =>
+      const <ChatMessage>[];
+
+  @override
+  Stream<ChatMessage> watchMessages({required String tripId}) =>
+      const Stream<ChatMessage>.empty();
+}
+
+ChatRepository _createFakeChatRepository() {
+  return ChatRepository(chatMessageService: _FakeChatMessageService());
 }
 
 void main() {
@@ -99,6 +132,7 @@ void main() {
           LogisticaApp(
             switchableSource: switchable,
             brakingRepository: repository,
+            chatRepository: _createFakeChatRepository(),
           ),
         );
 
@@ -169,6 +203,7 @@ void main() {
           LogisticaApp(
             switchableSource: switchable,
             brakingRepository: repository,
+            chatRepository: _createFakeChatRepository(),
           ),
         );
 
@@ -230,6 +265,7 @@ void main() {
           LogisticaApp(
             switchableSource: switchable,
             brakingRepository: repository,
+            chatRepository: _createFakeChatRepository(),
           ),
         );
 

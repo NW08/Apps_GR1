@@ -2,14 +2,17 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
+import 'package:logistica/data/repositories/chat_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/services/braking_event_service.dart';
+import 'package:logistica/data/services/chat_message_service.dart';
 import 'package:logistica/data/services/location_service.dart';
 import 'package:logistica/data/services/position_transmission_service.dart';
 import 'package:logistica/main.dart';
 import 'package:logistica/models/acceleration_reading.dart';
 import 'package:logistica/models/app_role.dart';
 import 'package:logistica/models/braking_event.dart';
+import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
@@ -73,6 +76,28 @@ class _FakeLocationService implements LocationService {
 class _FakeBrakingEventService implements BrakingEventService {
   @override
   Future<BrakingEvent> saveEvent(BrakingEvent event) async => event;
+
+  @override
+  Future<List<BrakingEvent>> fetchDangerousAlerts({
+    required String tripId,
+  }) async => const <BrakingEvent>[];
+
+  @override
+  Stream<BrakingEvent> watchDangerousAlerts({required String tripId}) =>
+      const Stream<BrakingEvent>.empty();
+}
+
+class _FakeChatMessageService implements ChatMessageService {
+  @override
+  Future<ChatMessage> saveMessage(ChatMessage message) async => message;
+
+  @override
+  Future<List<ChatMessage>> fetchMessages({required String tripId}) async =>
+      const <ChatMessage>[];
+
+  @override
+  Stream<ChatMessage> watchMessages({required String tripId}) =>
+      const Stream<ChatMessage>.empty();
 }
 
 BrakingRepository _createFakeRepository() {
@@ -80,6 +105,10 @@ BrakingRepository _createFakeRepository() {
     locationService: const _FakeLocationService(),
     brakingEventService: _FakeBrakingEventService(),
   );
+}
+
+ChatRepository _createFakeChatRepository() {
+  return ChatRepository(chatMessageService: _FakeChatMessageService());
 }
 
 void main() {
@@ -92,6 +121,7 @@ void main() {
         LogisticaApp(
           accelerometerSource: accelerometerSource,
           brakingRepository: _createFakeRepository(),
+          chatRepository: _createFakeChatRepository(),
         ),
       );
 
@@ -110,6 +140,7 @@ void main() {
           LogisticaApp(
             accelerometerSource: accelerometerSource,
             brakingRepository: _createFakeRepository(),
+            chatRepository: _createFakeChatRepository(),
           ),
         );
 
@@ -146,6 +177,7 @@ void main() {
             positionTransmissionService: service,
             accelerometerSource: accelerometerSource,
             brakingRepository: _createFakeRepository(),
+            chatRepository: _createFakeChatRepository(),
           ),
         );
 
@@ -184,6 +216,7 @@ void main() {
             positionTransmissionService: service,
             accelerometerSource: accelerometerSource,
             brakingRepository: _createFakeRepository(),
+            chatRepository: _createFakeChatRepository(),
           ),
         );
 
@@ -225,6 +258,7 @@ void main() {
             positionTransmissionService: service,
             accelerometerSource: accelerometerSource,
             brakingRepository: _createFakeRepository(),
+            chatRepository: _createFakeChatRepository(),
           ),
         );
 

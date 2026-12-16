@@ -333,51 +333,78 @@ class _BrakingEventStatusCard extends StatelessWidget {
             ],
             if (recordedEvent != null) ...[
               if (isSaving || saveError != null) const SizedBox(height: 12),
-              Row(
-                children: [
-                  Icon(
-                    recordedEvent.isDangerousAlert
-                        ? Icons.report_problem_outlined
-                        : Icons.check_circle_outline,
-                    size: 22,
-                    color: recordedEvent.isDangerousAlert
-                        ? colorScheme.error
-                        : colorScheme.secondary,
-                  ),
-                  const SizedBox(width: 8),
-                  Expanded(
-                    child: Text(
-                      recordedEvent.isDangerousAlert
-                          ? 'Frenazo registrado (conducción peligrosa)'
-                          : 'Frenazo aislado guardado',
-                      style: theme.textTheme.titleSmall?.copyWith(
-                        fontWeight: FontWeight.w700,
+              Container(
+                padding: recordedEvent.isDangerousAlert
+                    ? const EdgeInsets.all(12)
+                    : EdgeInsets.zero,
+                decoration: recordedEvent.isDangerousAlert
+                    ? BoxDecoration(
+                        color: colorScheme.errorContainer,
+                        borderRadius: BorderRadius.circular(12),
+                      )
+                    : null,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          recordedEvent.isDangerousAlert
+                              ? Icons.report_problem_outlined
+                              : Icons.check_circle_outline,
+                          size: 22,
+                          color: recordedEvent.isDangerousAlert
+                              ? colorScheme.onErrorContainer
+                              : colorScheme.secondary,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            recordedEvent.isDangerousAlert
+                                ? 'Conducción brusca detectada'
+                                : 'Frenazo aislado guardado',
+                            style: theme.textTheme.titleSmall?.copyWith(
+                              fontWeight: FontWeight.w700,
+                              color: recordedEvent.isDangerousAlert
+                                  ? colorScheme.onErrorContainer
+                                  : colorScheme.onSurface,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Intensidad: ${recordedEvent.magnitude.toStringAsFixed(2)} m/s²',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: recordedEvent.isDangerousAlert
+                            ? colorScheme.onErrorContainer
+                            : colorScheme.onSurface,
                       ),
                     ),
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Intensidad: ${recordedEvent.magnitude.toStringAsFixed(2)} m/s²',
-                style: theme.textTheme.bodyMedium,
-              ),
-              const SizedBox(height: 4),
-              Text(
-                'Lat: ${recordedEvent.latitude.toStringAsFixed(5)}, '
-                'Lng: ${recordedEvent.longitude.toStringAsFixed(5)}',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                recordedEvent.notifiedSupervisor
-                    ? 'Aviso enviado al supervisor'
-                    : 'Sin aviso al supervisor',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: colorScheme.onSurfaceVariant,
-                  fontWeight: FontWeight.w600,
+                    const SizedBox(height: 4),
+                    Text(
+                      'Lat: ${recordedEvent.latitude.toStringAsFixed(5)}, '
+                      'Lng: ${recordedEvent.longitude.toStringAsFixed(5)}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: recordedEvent.isDangerousAlert
+                            ? colorScheme.onErrorContainer
+                            : colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      recordedEvent.isDangerousAlert
+                          ? 'Aviso enviado al supervisor y al chat'
+                          : 'Sin aviso al supervisor',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: recordedEvent.isDangerousAlert
+                            ? colorScheme.onErrorContainer
+                            : colorScheme.onSurfaceVariant,
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],
