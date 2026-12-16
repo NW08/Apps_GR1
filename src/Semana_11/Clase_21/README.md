@@ -24,7 +24,7 @@ Ante un accidente de tránsito o una caída severa, la persona afectada puede qu
 - **Motor multi-sensor determinista v2:** Monitoreo en tiempo real (~20 Hz) con pre-buffer de caída libre/postura (1,5 s), ventana post-impacto anti-falsos positivos (2,5 s), puntuación explicable (`0–100`), 3 perfiles de sensibilidad persistentes (`Caída personal`, `Bici / Moto`, `Automóvil`), watchdog de 3 s y reponderación adaptativa cuando el teléfono carece de giroscopio.
 - **Cuenta regresiva con alerta nativa y guardrail anti-911:** Overlay a pantalla completa con alarma audible en canal `STREAM_ALARM`, vibración patrón SOS y `FLAG_KEEP_SCREEN_ON` vía `MethodChannel` en Kotlin (`MainActivity.kt`), botón de cancelación visible sin scroll y guardrail (`EmergencyDispatchGuard`) que garantiza simulacros seguros (dry-run) y limita los números `911/112/123/999` a marcación asistida (`ACTION_DIAL`).
 - **Ficha Médica ICE y despacho SOS asistido:** Tarjeta ICE compacta para socorristas, vista previa + botón **Copiar mensaje SOS**, y despacho asistido por **SMS** (`%20`), **WhatsApp** (`wa.me`) y **llamada** con coordenadas GPS, dirección resuelta y hospital más cercano.
-- **Centros de salud cercanos (OpenStreetMap):** Consulta de hospitales, clínicas y consultorios en 5 km vía **Overpass API** (con servidor espejo automático) y geocodificación inversa con **Nominatim** (UTF-8 explícito, manejo HTTP 429 y caché TTL 60 s).
+- **Centros de salud cercanos (OpenStreetMap):** Consulta de hospitales, clínicas y consultorios en 5 km vía **Overpass API** (con servidor espejo `overpass.private.coffee` y respaldo automático vía Nominatim Search) y geocodificación inversa con **Nominatim** (UTF-8 explícito, manejo HTTP 429 y caché TTL 60 s).
 - **Privacidad y cifrado local:** Perfil médico, contactos SOS e historial de incidentes (hasta 50 eventos) cifrados en el dispositivo mediante `EncryptedSharedPreferences` / **Android Keystore**, con `allowBackup="false"` y `usesCleartextTraffic="false"`.
 
 ---
@@ -93,11 +93,11 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 | `../Clase_20/FT_projects/crash_sos/lib/core/` | Configuración (`app_config.dart` con `--dart-define`), jerarquía de errores (`app_failure.dart`), tema Material 3 (`app_theme.dart`), utilidades geográficas y validadores. |
 | `../Clase_20/FT_projects/crash_sos/lib/models/` | Modelos inmutables: `CrashAssessment` (con `CrashScoreBreakdown`), `EmergencyProfile`, `HealthFacility`, `IncidentRecord`, `LocationSnapshot`, `SensitivityProfile` y `SensorSample`. |
 | `../Clase_20/FT_projects/crash_sos/lib/domain/` | Reglas de negocio puras: `CrashDetectionEngine` (motor v2), `EmergencyDispatchGuard` (anti-911 / simulacro) y `SosMessageBuilder`. |
-| `../Clase_20/FT_projects/crash_sos/lib/services/` | Servicios de sensores (`DeviceSensorService` con watchdog 3 s), GPS, Nominatim, Overpass (failover + caché 60 s), `UrlLauncherSosDispatchService`, `DeviceAlertFeedbackService` y almacenamiento cifrado (`FlutterSecureProfileStorage`, `SecureHistoryStorage`). |
+| `../Clase_20/FT_projects/crash_sos/lib/services/` | Servicios de sensores (`DeviceSensorService` con watchdog 3 s), GPS, Nominatim, Overpass (failover `overpass.private.coffee` + fallback Nominatim Search + caché 60 s), `UrlLauncherSosDispatchService`, `DeviceAlertFeedbackService` y almacenamiento cifrado (`FlutterSecureProfileStorage`, `SecureHistoryStorage`). |
 | `../Clase_20/FT_projects/crash_sos/lib/controllers/` | Controladores `Provider`: `MonitorController`, `NearbyHealthController`, `HistoryController` y `ProfileController`. |
 | `../Clase_20/FT_projects/crash_sos/lib/ui/` | `HomeShell`, 5 pantallas (`MonitorScreen`, `SosCountdownScreen`, `NearbyHospitalsScreen`, `HistoryScreen`, `ProfileScreen`) y widgets reutilizables (`GForceGauge`, `SeverityBadge`, `StateFeedbackView`). |
 | `../Clase_20/FT_projects/crash_sos/android/` | Configuración nativa Android (`ec.edu.epn.crash_sos`, `minSdk >= 23`, `AndroidManifest.xml` endurecido) y puente `MethodChannel` en `MainActivity.kt` (alarma `STREAM_ALARM`, vibración SOS y `FLAG_KEEP_SCREEN_ON`). |
-| `../Clase_20/FT_projects/crash_sos/test/` | Suite de **15 archivos / 115 pruebas** unitarias y de widgets cubriendo dominio, servicios, controladores, flujos SOS, manejo de errores y layout 360 dp. |
+| `../Clase_20/FT_projects/crash_sos/test/` | Suite de **15 archivos / 121 pruebas** unitarias y de widgets cubriendo dominio, servicios, controladores, flujos SOS, manejo de errores y layout 360 dp. |
 | `../Clase_20/FT_projects/crash_sos/pubspec.yaml` | Metadatos (`v1.0.0+1`), SDK Dart `^3.14.0` y dependencias (`material_ui`, `provider`, `sensors_plus`, `geolocator`, `http`, `url_launcher`, `flutter_secure_storage`, `shared_preferences`, `intl`). |
 | `../Clase_20/FT_projects/crash_sos/README.md` | Documentación maestra completa con las 13 secciones de la rúbrica, diagrama Mermaid, decisiones técnicas, uso responsable de IA y plan de pruebas. |
 
@@ -105,7 +105,7 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 
 ## Calidad de Código y Pruebas
 
-El proyecto utiliza `flutter_lints` (`^6.0.0`), el formateador oficial de Dart y una suite automatizada de **115 pruebas** (`flutter analyze`: **0 issues**, `flutter test`: **115/115 passing**):
+El proyecto utiliza `flutter_lints` (`^6.0.0`), el formateador oficial de Dart y una suite automatizada de **121 pruebas** (`flutter analyze`: **0 issues**, `flutter test`: **121/121 passing**):
 
 ```bash
 # Ejecutar verificación de linter y tipos (0 issues)
@@ -114,7 +114,7 @@ flutter analyze
 # Formatear el código Dart
 dart format .
 
-# Ejecutar las 115 pruebas unitarias y de widgets
+# Ejecutar las 121 pruebas unitarias y de widgets
 flutter test
 ```
 
