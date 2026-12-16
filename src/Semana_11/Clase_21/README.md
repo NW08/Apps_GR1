@@ -11,8 +11,8 @@
 | Entregable | Enlace / Estado |
 | --- | --- |
 | **Documentación Técnica Completa (Rúbrica)** | [README maestro de `crash_sos`](../Clase_20/FT_projects/crash_sos/README.md) |
-| **APK Release (Android)** | `[Pendiente — Fase 15: enlace a GitHub Releases (app-release.apk)]` |
-| **Video Demostrativo (3–5 min)** | `[Pendiente — Fase 15: enlace a YouTube]` |
+| **APK Release (Android)** | [`app-release.apk`](../Clase_20/FT_projects/crash_sos/app-release.apk) (51.1 MB) · [GitHub Releases](https://github.com/Eduxrd-o/Flutter_proyects/releases) |
+| **Video Demostrativo (3–5 min)** | Pendiente de enlace YouTube (3–5 min) |
 | **Repositorio Compartido** | [`Eduxrd-o/Flutter_proyects` (`crash_sos/`)](https://github.com/Eduxrd-o/Flutter_proyects) (acceso habilitado para `jzaldumbide@gmail.com`) |
 
 ---
@@ -76,9 +76,15 @@ flutter devices
 flutter run
 ```
 
-4. **Compila el APK de Release e instálalo vía ADB**
+4. **Instala el APK de Release (o compílalo desde cero) vía ADB**
+
+El APK release compilado se encuentra en [`../Clase_20/FT_projects/crash_sos/app-release.apk`](../Clase_20/FT_projects/crash_sos/app-release.apk):
 
 ```bash
+# Instalar el APK release compilado (desde crash_sos/)
+adb install -r app-release.apk
+
+# O recompilar el APK desde cero
 flutter build apk --release
 adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
@@ -100,6 +106,8 @@ adb install -r build/app/outputs/flutter-apk/app-release.apk
 | `../Clase_20/FT_projects/crash_sos/test/` | Suite de **15 archivos / 121 pruebas** unitarias y de widgets cubriendo dominio, servicios, controladores, flujos SOS, manejo de errores y layout 360 dp. |
 | `../Clase_20/FT_projects/crash_sos/pubspec.yaml` | Metadatos (`v1.0.0+1`), SDK Dart `^3.14.0` y dependencias (`material_ui`, `provider`, `sensors_plus`, `geolocator`, `http`, `url_launcher`, `flutter_secure_storage`, `shared_preferences`, `intl`). |
 | `../Clase_20/FT_projects/crash_sos/README.md` | Documentación maestra completa con las 13 secciones de la rúbrica, diagrama Mermaid, decisiones técnicas, uso responsable de IA y plan de pruebas. |
+| `../Clase_20/FT_projects/crash_sos/app-release.apk` | APK release compilado (51.1 MB) y validado en Redmi Note 12 (Android 15). |
+| `../Clase_20/FT_projects/crash_sos/docs/evidencias/` | 8 capturas reales de la aplicación en dispositivo físico. |
 
 ---
 
