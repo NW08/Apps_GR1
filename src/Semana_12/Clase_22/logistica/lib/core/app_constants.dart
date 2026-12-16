@@ -24,4 +24,5 @@ class AppConstants {
   static const Duration brakingCooldown = Duration(seconds: 3);
   static const Duration dangerousDrivingWindow = Duration(seconds: 60);
   static const double simulatedBrakePeakMs2 = 14.0;
+  static const Duration positionUpdateInterval = Duration(seconds: 15);
 }

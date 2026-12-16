@@ -1,26 +1,34 @@
 import 'dart:async';
 
 import 'package:flutter/foundation.dart';
+import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/repositories/chat_repository.dart';
+import 'package:logistica/data/repositories/position_repository.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
+import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/vehicle_position.dart';
 
 class SupervisorViewModel extends ChangeNotifier {
   SupervisorViewModel({
     required this._brakingRepository,
     required this._chatRepository,
+    required this._positionRepository,
   });
 
   final BrakingRepository _brakingRepository;
   final ChatRepository _chatRepository;
+  final PositionRepository _positionRepository;
 
   StreamSubscription<BrakingEvent>? _alertSubscription;
   StreamSubscription<ChatMessage>? _messageSubscription;
+  StreamSubscription<VehiclePosition>? _positionSubscription;
 
   final List<BrakingEvent> _dangerousAlerts = <BrakingEvent>[];
   final List<ChatMessage> _chatMessages = <ChatMessage>[];
   BrakingEvent? _activeAlert;
+  VehiclePosition? _vehiclePosition;
   bool _isMonitoring = false;
   bool _isDisposed = false;
   String? _errorMessage;
@@ -30,6 +38,11 @@ class SupervisorViewModel extends ChangeNotifier {
       List<BrakingEvent>.unmodifiable(_dangerousAlerts);
   List<ChatMessage> get chatMessages =>
       List<ChatMessage>.unmodifiable(_chatMessages);
+  VehiclePosition? get vehiclePosition => _vehiclePosition;
+  GeoPoint get deliveryPoint => const GeoPoint(
+    latitude: AppConstants.deliveryLatitude,
+    longitude: AppConstants.deliveryLongitude,
+  );
   bool get hasActiveAlert => _activeAlert != null;
   bool get isMonitoring => _isMonitoring;
   String? get errorMessage => _errorMessage;
@@ -42,6 +55,7 @@ class SupervisorViewModel extends ChangeNotifier {
     _dangerousAlerts.clear();
     _chatMessages.clear();
     _activeAlert = null;
+    _vehiclePosition = null;
 
     _alertSubscription = _brakingRepository.watchDangerousAlerts().listen(
       (event) {
@@ -73,6 +87,21 @@ class SupervisorViewModel extends ChangeNotifier {
       },
     );
 
+    _positionSubscription = _positionRepository.watchPositions().listen(
+      (position) {
+        if (_isDisposed || !_isMonitoring) return;
+        _vehiclePosition = position;
+        _errorMessage = null;
+        notifyListeners();
+      },
+      onError: (Object _) {
+        if (_isDisposed || !_isMonitoring) return;
+        _errorMessage =
+            'No se pudo conectar con la ubicación del vehículo en tiempo real.';
+        notifyListeners();
+      },
+    );
+
     notifyListeners();
     unawaited(_loadInitialData());
   }
@@ -96,6 +125,12 @@ class SupervisorViewModel extends ChangeNotifier {
       unawaited(_ignoreError(messageCancel));
     }
 
+    final positionCancel = _positionSubscription?.cancel();
+    _positionSubscription = null;
+    if (positionCancel != null) {
+      unawaited(_ignoreError(positionCancel));
+    }
+
     final wasMonitoring = _isMonitoring;
     _isMonitoring = false;
 
@@ -108,6 +143,7 @@ class SupervisorViewModel extends ChangeNotifier {
     try {
       final alerts = await _brakingRepository.fetchDangerousAlerts();
       final messages = await _chatRepository.fetchMessages();
+      final latestPosition = await _positionRepository.fetchLatestPosition();
       if (_isDisposed || !_isMonitoring) return;
 
       for (final alert in alerts) {
@@ -122,10 +158,19 @@ class SupervisorViewModel extends ChangeNotifier {
         _mergeMessage(message);
       }
       _chatMessages.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+
+      if (latestPosition != null) {
+        final current = _vehiclePosition;
+        if (current == null ||
+            latestPosition.recordedAt.isAfter(current.recordedAt)) {
+          _vehiclePosition = latestPosition;
+        }
+      }
+
       _errorMessage = null;
     } catch (_) {
       if (_isDisposed || !_isMonitoring) return;
-      _errorMessage = 'No se pudieron cargar las alertas y el chat.';
+      _errorMessage = 'No se pudieron cargar los datos del seguimiento.';
     } finally {
       if (!_isDisposed && _isMonitoring) {
         notifyListeners();

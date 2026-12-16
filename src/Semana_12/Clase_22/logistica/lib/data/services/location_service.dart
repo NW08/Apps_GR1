@@ -6,14 +6,18 @@ import 'package:logistica/models/geo_point.dart';
 
 abstract class LocationService {
   Future<GeoPoint> getCurrentPosition();
+
+  Future<GeoPoint?> getPermittedPosition();
 }
 
 class GeolocatorLocationService implements LocationService {
   const GeolocatorLocationService({
     this.timeout = const Duration(seconds: 5),
+    this.permittedTimeout = const Duration(seconds: 8),
   });
 
   final Duration timeout;
+  final Duration permittedTimeout;
 
   static const GeoPoint _fallbackPosition = GeoPoint(
     latitude: AppConstants.fallbackOriginLatitude,
@@ -23,14 +27,26 @@ class GeolocatorLocationService implements LocationService {
 
   @override
   Future<GeoPoint> getCurrentPosition() async {
+    final point = await _readPositionWithPermission(timeout: timeout);
+    return point ?? _fallbackPosition;
+  }
+
+  @override
+  Future<GeoPoint?> getPermittedPosition() {
+    return _readPositionWithPermission(timeout: permittedTimeout);
+  }
+
+  Future<GeoPoint?> _readPositionWithPermission({
+    required Duration timeout,
+  }) async {
     final bool serviceEnabled;
     try {
       serviceEnabled = await Geolocator.isLocationServiceEnabled();
     } catch (_) {
-      return _fallbackPosition;
+      return null;
     }
     if (!serviceEnabled) {
-      return _fallbackPosition;
+      return null;
     }
 
     LocationPermission permission;
@@ -40,12 +56,12 @@ class GeolocatorLocationService implements LocationService {
         permission = await Geolocator.requestPermission();
       }
     } catch (_) {
-      return _fallbackPosition;
+      return null;
     }
 
-    if (permission == LocationPermission.denied ||
-        permission == LocationPermission.deniedForever) {
-      return _fallbackPosition;
+    if (permission != LocationPermission.whileInUse &&
+        permission != LocationPermission.always) {
+      return null;
     }
 
     try {
@@ -60,13 +76,13 @@ class GeolocatorLocationService implements LocationService {
         longitude: position.longitude,
       );
     } on TimeoutException {
-      return _fallbackToLastKnown();
+      return _readLastKnownPosition();
     } catch (_) {
-      return _fallbackToLastKnown();
+      return _readLastKnownPosition();
     }
   }
 
-  Future<GeoPoint> _fallbackToLastKnown() async {
+  Future<GeoPoint?> _readLastKnownPosition() async {
     try {
       final lastKnown = await Geolocator.getLastKnownPosition().timeout(
         const Duration(seconds: 3),
@@ -79,6 +95,6 @@ class GeolocatorLocationService implements LocationService {
         );
       }
     } catch (_) {}
-    return _fallbackPosition;
+    return null;
   }
 }

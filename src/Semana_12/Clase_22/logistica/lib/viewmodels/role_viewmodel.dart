@@ -35,4 +35,10 @@ class RoleViewModel extends ChangeNotifier {
       notifyListeners();
     }
   }
+
+  @override
+  void dispose() {
+    _positionTransmissionService.stopSendingPositions();
+    super.dispose();
+  }
 }

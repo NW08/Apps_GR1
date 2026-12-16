@@ -3,15 +3,18 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/repositories/chat_repository.dart';
+import 'package:logistica/data/repositories/position_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/services/braking_event_service.dart';
 import 'package:logistica/data/services/chat_message_service.dart';
 import 'package:logistica/data/services/location_service.dart';
+import 'package:logistica/data/services/vehicle_position_service.dart';
 import 'package:logistica/main.dart';
 import 'package:logistica/models/acceleration_reading.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/vehicle_position.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
 
@@ -72,6 +75,24 @@ class _FakeLocationService implements LocationService {
   @override
   Future<GeoPoint> getCurrentPosition() async =>
       const GeoPoint(latitude: -0.1807, longitude: -78.4852);
+
+  @override
+  Future<GeoPoint?> getPermittedPosition() async =>
+      const GeoPoint(latitude: -0.1807, longitude: -78.4852);
+}
+
+class _FakeVehiclePositionService implements VehiclePositionService {
+  @override
+  Future<VehiclePosition> savePosition(VehiclePosition position) async =>
+      position;
+
+  @override
+  Future<VehiclePosition?> fetchLatestPosition({required String tripId}) async =>
+      null;
+
+  @override
+  Stream<VehiclePosition> watchPositions({required String tripId}) =>
+      const Stream<VehiclePosition>.empty();
 }
 
 class _FakeBrakingEventService implements BrakingEventService {
@@ -112,6 +133,13 @@ ChatRepository _createFakeChatRepository() {
   return ChatRepository(chatMessageService: _FakeChatMessageService());
 }
 
+PositionRepository _createFakePositionRepository() {
+  return PositionRepository(
+    locationService: const _FakeLocationService(),
+    vehiclePositionService: _FakeVehiclePositionService(),
+  );
+}
+
 void main() {
   group('DriverScreen accelerometer sensor (P2-F1)', () {
     testWidgets(
@@ -125,6 +153,8 @@ void main() {
             accelerometerSource: source,
             brakingRepository: _createFakeRepository(),
             chatRepository: _createFakeChatRepository(),
+            positionRepository: _createFakePositionRepository(),
+            showMapTiles: false,
           ),
         );
 
@@ -153,6 +183,8 @@ void main() {
             accelerometerSource: source,
             brakingRepository: _createFakeRepository(),
             chatRepository: _createFakeChatRepository(),
+            positionRepository: _createFakePositionRepository(),
+            showMapTiles: false,
           ),
         );
 
@@ -207,6 +239,8 @@ void main() {
             accelerometerSource: source,
             brakingRepository: _createFakeRepository(),
             chatRepository: _createFakeChatRepository(),
+            positionRepository: _createFakePositionRepository(),
+            showMapTiles: false,
           ),
         );
 
@@ -248,6 +282,8 @@ void main() {
             accelerometerSource: source,
             brakingRepository: _createFakeRepository(),
             chatRepository: _createFakeChatRepository(),
+            positionRepository: _createFakePositionRepository(),
+            showMapTiles: false,
           ),
         );
 
@@ -278,6 +314,8 @@ void main() {
           accelerometerSource: source,
           brakingRepository: _createFakeRepository(),
           chatRepository: _createFakeChatRepository(),
+          positionRepository: _createFakePositionRepository(),
+          showMapTiles: false,
         ),
       );
 

@@ -51,6 +51,9 @@ class _DriverScreenState extends State<DriverScreen> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final driverViewModel = context.watch<DriverViewModel>();
+    final isSendingPositions = context.select<RoleViewModel, bool>(
+      (roleViewModel) => roleViewModel.isSendingPositions,
+    );
     final reading = driverViewModel.currentReading;
     final sensorError = driverViewModel.sensorError;
     final lastEvent = driverViewModel.lastRecordedEvent;
@@ -100,11 +103,26 @@ class _DriverScreenState extends State<DriverScreen> {
                             ),
                             const SizedBox(width: 12),
                             Expanded(
-                              child: Text(
-                                'Rol activo: ${AppRole.driver.label}',
-                                style: theme.textTheme.titleMedium?.copyWith(
-                                  fontWeight: FontWeight.w700,
-                                ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    'Rol activo: ${AppRole.driver.label}',
+                                    style: theme.textTheme.titleMedium
+                                        ?.copyWith(fontWeight: FontWeight.w700),
+                                  ),
+                                  if (isSendingPositions) ...[
+                                    const SizedBox(height: 2),
+                                    Text(
+                                      'Envío de posición activo (cada 15 s)',
+                                      style: theme.textTheme.bodySmall
+                                          ?.copyWith(
+                                            color: colorScheme.secondary,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                    ),
+                                  ],
+                                ],
                               ),
                             ),
                           ],

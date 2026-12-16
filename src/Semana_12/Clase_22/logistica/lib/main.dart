@@ -2,6 +2,7 @@ import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/core/app_theme.dart';
 import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/repositories/chat_repository.dart';
+import 'package:logistica/data/repositories/position_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/sensors/real_accelerometer_source.dart';
 import 'package:logistica/data/sensors/simulated_accelerometer_source.dart';
@@ -10,6 +11,7 @@ import 'package:logistica/data/services/braking_event_service.dart';
 import 'package:logistica/data/services/chat_message_service.dart';
 import 'package:logistica/data/services/location_service.dart';
 import 'package:logistica/data/services/position_transmission_service.dart';
+import 'package:logistica/data/services/vehicle_position_service.dart';
 import 'package:logistica/domain/braking_detector.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
 import 'package:logistica/viewmodels/driver_viewmodel.dart';
@@ -33,19 +35,23 @@ class LogisticaApp extends StatelessWidget {
   const LogisticaApp({
     super.key,
     this.positionTransmissionService,
+    this.positionRepository,
     this.accelerometerSource,
     this.switchableSource,
     this.brakingRepository,
     this.chatRepository,
     this.brakingDetector,
+    this.showMapTiles = true,
   });
 
   final PositionTransmissionService? positionTransmissionService;
+  final PositionRepository? positionRepository;
   final AccelerometerSource? accelerometerSource;
   final SwitchableAccelerometerSource? switchableSource;
   final BrakingRepository? brakingRepository;
   final ChatRepository? chatRepository;
   final BrakingDetector? brakingDetector;
+  final bool showMapTiles;
 
   @override
   Widget build(BuildContext context) {
@@ -53,6 +59,8 @@ class LogisticaApp extends StatelessWidget {
     final injectedSource = accelerometerSource;
     final injectedRepository = brakingRepository;
     final injectedChatRepository = chatRepository;
+    final injectedPositionRepository = positionRepository;
+    final injectedTransmissionService = positionTransmissionService;
 
     return MultiProvider(
       providers: [
@@ -98,9 +106,34 @@ class LogisticaApp extends StatelessWidget {
               chatRepository: context.read<ChatRepository>(),
             ),
           ),
+        if (injectedPositionRepository != null)
+          Provider<PositionRepository>.value(value: injectedPositionRepository)
+        else
+          Provider<PositionRepository>(
+            create: (_) => PositionRepository(
+              locationService: const GeolocatorLocationService(),
+              vehiclePositionService: SupabaseVehiclePositionService(),
+            ),
+          ),
+        if (injectedTransmissionService != null)
+          Provider<PositionTransmissionService>.value(
+            value: injectedTransmissionService,
+          )
+        else
+          Provider<PositionTransmissionService>(
+            create: (context) => PeriodicPositionTransmissionService(
+              positionRepository: context.read<PositionRepository>(),
+            ),
+            dispose: (_, service) {
+              if (service is PeriodicPositionTransmissionService) {
+                service.dispose();
+              }
+            },
+          ),
         ChangeNotifierProvider<RoleViewModel>(
-          create: (_) => RoleViewModel(
-            positionTransmissionService: positionTransmissionService,
+          create: (context) => RoleViewModel(
+            positionTransmissionService: context
+                .read<PositionTransmissionService>(),
           ),
         ),
         ChangeNotifierProvider<SensorControlViewModel>(
@@ -119,6 +152,7 @@ class LogisticaApp extends StatelessWidget {
           create: (context) => SupervisorViewModel(
             brakingRepository: context.read<BrakingRepository>(),
             chatRepository: context.read<ChatRepository>(),
+            positionRepository: context.read<PositionRepository>(),
           ),
         ),
       ],
@@ -126,7 +160,7 @@ class LogisticaApp extends StatelessWidget {
         title: 'Logística',
         debugShowCheckedModeBanner: false,
         theme: AppTheme.light,
-        home: const RoleSelectionScreen(),
+        home: RoleSelectionScreen(showMapTiles: showMapTiles),
       ),
     );
   }

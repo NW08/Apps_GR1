@@ -1,13 +1,18 @@
 import 'package:logistica/models/app_role.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
+import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/vehicle_position.dart';
+import 'package:logistica/ui/widgets/delivery_map_widget.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
 import 'package:logistica/viewmodels/supervisor_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class SupervisorScreen extends StatefulWidget {
-  const SupervisorScreen({super.key});
+  const SupervisorScreen({super.key, this.showMapTiles = true});
+
+  final bool showMapTiles;
 
   @override
   State<SupervisorScreen> createState() => _SupervisorScreenState();
@@ -113,6 +118,12 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
                       ),
                     ),
                     const SizedBox(height: 16),
+                    _TripMapCard(
+                      vehiclePosition: viewModel.vehiclePosition,
+                      deliveryPoint: viewModel.deliveryPoint,
+                      showTiles: widget.showMapTiles,
+                    ),
+                    const SizedBox(height: 16),
                     _DangerousAlertCard(
                       latestAlert: latestAlert,
                       hasActiveAlert: viewModel.hasActiveAlert,
@@ -153,6 +164,93 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _TripMapCard extends StatelessWidget {
+  const _TripMapCard({
+    required this.vehiclePosition,
+    required this.deliveryPoint,
+    required this.showTiles,
+  });
+
+  final VehiclePosition? vehiclePosition;
+  final GeoPoint deliveryPoint;
+  final bool showTiles;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final position = vehiclePosition;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(20),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Icon(Icons.map_outlined, size: 22, color: colorScheme.primary),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: Text(
+                    'Mapa del traslado',
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            DeliveryMapWidget(
+              vehiclePosition: position,
+              deliveryPoint: deliveryPoint,
+              showTiles: showTiles,
+            ),
+            const SizedBox(height: 12),
+            Row(
+              children: [
+                Icon(
+                  Icons.directions_car,
+                  size: 16,
+                  color: colorScheme.primary,
+                ),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    position == null
+                        ? 'Vehículo: Sin posición recibida'
+                        : 'Vehículo: ${position.coordinatesLabel}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Row(
+              children: [
+                Icon(Icons.location_on, size: 16, color: colorScheme.error),
+                const SizedBox(width: 6),
+                Expanded(
+                  child: Text(
+                    'Entrega: ${deliveryPoint.formatted}',
+                    style: theme.textTheme.bodySmall?.copyWith(
+                      color: colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ],
         ),
       ),
     );

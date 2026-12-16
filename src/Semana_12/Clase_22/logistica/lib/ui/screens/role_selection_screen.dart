@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class RoleSelectionScreen extends StatelessWidget {
-  const RoleSelectionScreen({super.key});
+  const RoleSelectionScreen({super.key, this.showMapTiles = true});
+
+  final bool showMapTiles;
 
   Future<void> _enterRole(BuildContext context, AppRole role) async {
     final viewModel = context.read<RoleViewModel>();
@@ -14,7 +16,7 @@ class RoleSelectionScreen extends StatelessWidget {
 
     final Widget destination = switch (role) {
       AppRole.driver => const DriverScreen(),
-      AppRole.supervisor => const SupervisorScreen(),
+      AppRole.supervisor => SupervisorScreen(showMapTiles: showMapTiles),
     };
 
     await Navigator.of(context).push<void>(
