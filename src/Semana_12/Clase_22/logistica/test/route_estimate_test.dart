@@ -160,6 +160,26 @@ class _RecordingRoutingApiService implements RoutingApiService {
   }
 }
 
+class _ScriptedRoutingApiService implements RoutingApiService {
+  _ScriptedRoutingApiService(this._handlers);
+
+  final List<Future<RouteEstimate> Function()> _handlers;
+  final List<({GeoPoint origin, GeoPoint destination})> requests =
+      <({GeoPoint origin, GeoPoint destination})>[];
+
+  @override
+  Future<RouteEstimate> fetchRoute({
+    required GeoPoint origin,
+    required GeoPoint destination,
+  }) async {
+    final index = requests.length < _handlers.length
+        ? requests.length
+        : _handlers.length - 1;
+    requests.add((origin: origin, destination: destination));
+    return _handlers[index]();
+  }
+}
+
 String _osrmPayload({
   required double distance,
   required double duration,
@@ -528,6 +548,256 @@ void main() {
         expect(routingService.requests.last.origin.longitude, -78.49010);
         expect(find.text('1.8 km'), findsOneWidget);
         expect(find.text('4 min'), findsOneWidget);
+
+        await tester.tap(find.text('Salir'));
+        await tester.pumpAndSettle();
+      },
+    );
+  });
+
+  group('SupervisorScreen route API failure (P4-F2)', () {
+    testWidgets(
+      'shows error message and retry button when route API fails on open without crashing',
+      (tester) async {
+        final accelerometerSource = _FakeAccelerometerSource();
+        final positionService = _InMemoryVehiclePositionService();
+        final routingService = _ScriptedRoutingApiService(
+          <Future<RouteEstimate> Function()>[
+            () async => throw const RoutingApiException(
+              'Sin respuesta del servidor de rutas',
+            ),
+          ],
+        );
+        addTearDown(() {
+          accelerometerSource.dispose();
+          positionService.dispose();
+        });
+
+        await positionService.savePosition(
+          VehiclePosition(
+            tripId: AppConstants.defaultTripId,
+            latitude: -0.19500,
+            longitude: -78.48800,
+            recordedAt: DateTime(2026, 4, 16, 12, 0, 0),
+          ),
+        );
+
+        await tester.pumpWidget(
+          LogisticaApp(
+            accelerometerSource: accelerometerSource,
+            brakingRepository: BrakingRepository(
+              locationService: const _FakeLocationService(),
+              brakingEventService: _FakeBrakingEventService(),
+            ),
+            chatRepository: ChatRepository(
+              chatMessageService: _FakeChatMessageService(),
+            ),
+            positionRepository: PositionRepository(
+              locationService: const _FakeLocationService(),
+              vehiclePositionService: positionService,
+            ),
+            routeRepository: RouteRepository(routingApiService: routingService),
+            showMapTiles: false,
+          ),
+        );
+
+        await tester.tap(find.text('Entrar como supervisor'));
+        await tester.pumpAndSettle();
+
+        final etaCard = find.byKey(const Key('eta-card'));
+        expect(find.byType(SupervisorScreen), findsOneWidget);
+        expect(etaCard, findsOneWidget);
+        expect(
+          find.descendant(
+            of: etaCard,
+            matching: find.text('No se pudo calcular el tiempo de llegada'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: etaCard, matching: find.text('Reintentar')),
+          findsOneWidget,
+        );
+        expect(find.text('Mapa del traslado'), findsOneWidget);
+        expect(find.text('Sin alertas de conducción brusca'), findsOneWidget);
+        expect(find.text('Mensajes del chat'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Salir'));
+        await tester.pumpAndSettle();
+        expect(find.byType(SupervisorScreen), findsNothing);
+        expect(find.text('Entrar como supervisor'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'pressing Reintentar queries route again and replaces error with distance and duration on success',
+      (tester) async {
+        final accelerometerSource = _FakeAccelerometerSource();
+        final positionService = _InMemoryVehiclePositionService();
+        final routingService = _ScriptedRoutingApiService(
+          <Future<RouteEstimate> Function()>[
+            () async => throw const RoutingApiException('Falla temporal'),
+            () async =>
+                const RouteEstimate(distanceMeters: 4200, durationSeconds: 420),
+          ],
+        );
+        addTearDown(() {
+          accelerometerSource.dispose();
+          positionService.dispose();
+        });
+
+        await positionService.savePosition(
+          VehiclePosition(
+            tripId: AppConstants.defaultTripId,
+            latitude: -0.19500,
+            longitude: -78.48800,
+            recordedAt: DateTime(2026, 4, 16, 12, 0, 0),
+          ),
+        );
+
+        await tester.pumpWidget(
+          LogisticaApp(
+            accelerometerSource: accelerometerSource,
+            brakingRepository: BrakingRepository(
+              locationService: const _FakeLocationService(),
+              brakingEventService: _FakeBrakingEventService(),
+            ),
+            chatRepository: ChatRepository(
+              chatMessageService: _FakeChatMessageService(),
+            ),
+            positionRepository: PositionRepository(
+              locationService: const _FakeLocationService(),
+              vehiclePositionService: positionService,
+            ),
+            routeRepository: RouteRepository(routingApiService: routingService),
+            showMapTiles: false,
+          ),
+        );
+
+        await tester.tap(find.text('Entrar como supervisor'));
+        await tester.pumpAndSettle();
+
+        final etaCard = find.byKey(const Key('eta-card'));
+        expect(routingService.requests, hasLength(1));
+        expect(
+          find.descendant(
+            of: etaCard,
+            matching: find.text('No se pudo calcular el tiempo de llegada'),
+          ),
+          findsOneWidget,
+        );
+
+        final retryButton = find.descendant(
+          of: etaCard,
+          matching: find.text('Reintentar'),
+        );
+        await tester.ensureVisible(retryButton);
+        await tester.tap(retryButton);
+        await tester.pumpAndSettle();
+
+        expect(routingService.requests, hasLength(2));
+        expect(
+          find.text('No se pudo calcular el tiempo de llegada'),
+          findsNothing,
+        );
+        expect(find.text('Reintentar'), findsNothing);
+        expect(
+          find.descendant(of: etaCard, matching: find.text('4.2 km')),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: etaCard, matching: find.text('7 min')),
+          findsOneWidget,
+        );
+
+        await tester.tap(find.text('Salir'));
+        await tester.pumpAndSettle();
+      },
+    );
+
+    testWidgets(
+      'pressing Actualizar after an initial route succeeds enters error state if API fails',
+      (tester) async {
+        final accelerometerSource = _FakeAccelerometerSource();
+        final positionService = _InMemoryVehiclePositionService();
+        final routingService = _ScriptedRoutingApiService(
+          <Future<RouteEstimate> Function()>[
+            () async =>
+                const RouteEstimate(distanceMeters: 4200, durationSeconds: 420),
+            () async => throw TimeoutException('Tiempo de espera agotado'),
+          ],
+        );
+        addTearDown(() {
+          accelerometerSource.dispose();
+          positionService.dispose();
+        });
+
+        await positionService.savePosition(
+          VehiclePosition(
+            tripId: AppConstants.defaultTripId,
+            latitude: -0.19500,
+            longitude: -78.48800,
+            recordedAt: DateTime(2026, 4, 16, 12, 0, 0),
+          ),
+        );
+
+        await tester.pumpWidget(
+          LogisticaApp(
+            accelerometerSource: accelerometerSource,
+            brakingRepository: BrakingRepository(
+              locationService: const _FakeLocationService(),
+              brakingEventService: _FakeBrakingEventService(),
+            ),
+            chatRepository: ChatRepository(
+              chatMessageService: _FakeChatMessageService(),
+            ),
+            positionRepository: PositionRepository(
+              locationService: const _FakeLocationService(),
+              vehiclePositionService: positionService,
+            ),
+            routeRepository: RouteRepository(routingApiService: routingService),
+            showMapTiles: false,
+          ),
+        );
+
+        await tester.tap(find.text('Entrar como supervisor'));
+        await tester.pumpAndSettle();
+
+        final etaCard = find.byKey(const Key('eta-card'));
+        expect(
+          find.descendant(of: etaCard, matching: find.text('4.2 km')),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: etaCard, matching: find.text('7 min')),
+          findsOneWidget,
+        );
+
+        final refreshButton = find.descendant(
+          of: etaCard,
+          matching: find.text('Actualizar'),
+        );
+        await tester.ensureVisible(refreshButton);
+        await tester.tap(refreshButton);
+        await tester.pumpAndSettle();
+
+        expect(routingService.requests, hasLength(2));
+        expect(
+          find.descendant(
+            of: etaCard,
+            matching: find.text('No se pudo calcular el tiempo de llegada'),
+          ),
+          findsOneWidget,
+        );
+        expect(
+          find.descendant(of: etaCard, matching: find.text('Reintentar')),
+          findsOneWidget,
+        );
+        expect(find.text('4.2 km'), findsNothing);
+        expect(find.text('7 min'), findsNothing);
+        expect(find.byType(SupervisorScreen), findsOneWidget);
+        expect(tester.takeException(), isNull);
 
         await tester.tap(find.text('Salir'));
         await tester.pumpAndSettle();

@@ -150,6 +150,7 @@ class SupervisorViewModel extends ChangeNotifier {
       _hasRouteError = false;
     } catch (_) {
       if (_isDisposed || requestId != _routeRequestId) return;
+      _routeEstimate = null;
       _hasRouteError = true;
     } finally {
       if (!_isDisposed && requestId == _routeRequestId) {
@@ -221,7 +222,7 @@ class SupervisorViewModel extends ChangeNotifier {
             latestPosition.recordedAt.isAfter(current.recordedAt)) {
           _vehiclePosition = latestPosition;
         }
-        if (_routeEstimate == null && !_isLoadingRoute) {
+        if (_routeEstimate == null && !_isLoadingRoute && !_hasRouteError) {
           shouldFetchRoute = true;
         }
       }

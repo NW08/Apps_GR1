@@ -135,6 +135,7 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
                       hasVehiclePosition: viewModel.vehiclePosition != null,
                       routeEstimate: viewModel.routeEstimate,
                       isLoading: viewModel.isLoadingRoute,
+                      hasError: viewModel.hasRouteError,
                       onRefresh: () {
                         unawaited(viewModel.refreshRouteEstimate());
                       },
@@ -282,12 +283,14 @@ class _RouteEstimateCard extends StatelessWidget {
     required this.hasVehiclePosition,
     required this.routeEstimate,
     required this.isLoading,
+    required this.hasError,
     required this.onRefresh,
   });
 
   final bool hasVehiclePosition;
   final RouteEstimate? routeEstimate;
   final bool isLoading;
+  final bool hasError;
   final VoidCallback onRefresh;
 
   @override
@@ -353,6 +356,62 @@ class _RouteEstimateCard extends StatelessWidget {
                 'Esperando posición del vehículo.',
                 style: theme.textTheme.bodyMedium?.copyWith(
                   color: colorScheme.onSurfaceVariant,
+                ),
+              )
+            else if (hasError)
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: colorScheme.errorContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.error_outline,
+                          size: 20,
+                          color: colorScheme.onErrorContainer,
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(
+                          child: Text(
+                            'No se pudo calcular el tiempo de llegada',
+                            style: theme.textTheme.bodyMedium?.copyWith(
+                              color: colorScheme.onErrorContainer,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 12),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: OutlinedButton.icon(
+                        onPressed: isLoading ? null : onRefresh,
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(0, 40),
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 14,
+                            vertical: 8,
+                          ),
+                          foregroundColor: colorScheme.onErrorContainer,
+                          side: BorderSide(
+                            color: colorScheme.onErrorContainer,
+                            width: 1.2,
+                          ),
+                          textStyle: theme.textTheme.labelLarge?.copyWith(
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        icon: const Icon(Icons.refresh, size: 18),
+                        label: const Text('Reintentar'),
+                      ),
+                    ),
+                  ],
                 ),
               )
             else if (estimate != null)
