@@ -31,13 +31,13 @@ Aplicación móvil desarrollada en **Flutter** con **Supabase (PostgreSQL + Real
 
 Antes de empezar, asegúrate de contar con el entorno base:
 
-| Herramienta                                                 | Versión recomendada                                                   |
-| ----------------------------------------------------------- | --------------------------------------------------------------------- |
-| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0`                                                           |
-| [Dart SDK](https://dart.dev/get-dart)                       | `^3.14.0` (incluido con Flutter)                                      |
-| Proyecto de [Supabase](https://supabase.com/)               | Plan gratuito (PostgreSQL + Realtime habilitado)                      |
-| [Android Studio](https://developer.android.com/studio)      | Para compilación y ejecución nativa en Android                        |
-| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart)                |
+| Herramienta                                                 | Versión recomendada                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------ |
+| [Flutter SDK](https://docs.flutter.dev/get-started/install) | `>= 3.47.0`                                            |
+| [Dart SDK](https://dart.dev/get-dart)                       | `^3.14.0` (incluido con Flutter)                       |
+| Proyecto de [Supabase](https://supabase.com/)               | Plan gratuito (PostgreSQL + Realtime habilitado)       |
+| [Android Studio](https://developer.android.com/studio)      | Para compilación y ejecución nativa en Android         |
+| [Visual Studio Code](https://code.visualstudio.com/)        | Editor recomendado (con extensiones de Flutter y Dart) |
 
 ---
 
@@ -62,7 +62,7 @@ _(o `cd src/Semana_12/Clase_22` si ya estás dentro del repositorio)_
 
 2. **Configura la base de datos en Supabase**
 
-_(Pendiente: enlace al script SQL que se ejecuta en el SQL Editor de Supabase para crear las tablas, datos iniciales y publicación Realtime.)_
+Ejecuta el script [`logistica/supabase/schema.sql`](./logistica/supabase/schema.sql) en el **SQL Editor** del proyecto de Supabase para crear las tablas (`braking_events`, `vehicle_positions`, `chat_messages`), insertar la posición inicial y habilitar Realtime.
 
 3. **Ingresa a la carpeta `logistica`, instala dependencias y ejecuta la aplicación**
 
@@ -82,11 +82,11 @@ flutter build apk --release
 
 ## Vista General del Proyecto
 
-| Componente / Archivo | Responsabilidad                                                                                  |
-| -------------------- | ------------------------------------------------------------------------------------------------ |
-| `README.md`          | Documentación general de la prueba práctica, requisitos, instalación y estructura.               |
-| `VERIFICACION.md`    | Registro de verificación por funcionalidad y escenario en modo simulado y real con evidencia.    |
-| `evidencias/`        | Capturas de pantalla que respaldan cada escenario verificado.                                    |
+| Componente / Archivo | Responsabilidad                                                                                   |
+| -------------------- | ------------------------------------------------------------------------------------------------- |
+| `README.md`          | Documentación general de la prueba práctica, requisitos, instalación y estructura.                |
+| `VERIFICACION.md`    | Registro de verificación por funcionalidad y escenario en modo simulado y real con evidencia.     |
+| `evidencias/`        | Capturas de pantalla que respaldan cada escenario verificado.                                     |
 | `logistica/`         | Aplicación Flutter con arquitectura MVVM, OpenStreetMap, Supabase Realtime y simulador de sensor. |
 
 ---

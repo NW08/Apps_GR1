@@ -1,11 +1,16 @@
 import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
+import 'package:logistica/data/services/braking_event_service.dart';
+import 'package:logistica/data/services/location_service.dart';
 import 'package:logistica/data/services/position_transmission_service.dart';
 import 'package:logistica/main.dart';
 import 'package:logistica/models/acceleration_reading.dart';
 import 'package:logistica/models/app_role.dart';
+import 'package:logistica/models/braking_event.dart';
+import 'package:logistica/models/geo_point.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
 import 'package:logistica/ui/screens/supervisor_screen.dart';
@@ -57,6 +62,26 @@ class _FakeAccelerometerSource implements AccelerometerSource {
   }
 }
 
+class _FakeLocationService implements LocationService {
+  const _FakeLocationService();
+
+  @override
+  Future<GeoPoint> getCurrentPosition() async =>
+      const GeoPoint(latitude: -0.1807, longitude: -78.4852);
+}
+
+class _FakeBrakingEventService implements BrakingEventService {
+  @override
+  Future<BrakingEvent> saveEvent(BrakingEvent event) async => event;
+}
+
+BrakingRepository _createFakeRepository() {
+  return BrakingRepository(
+    locationService: const _FakeLocationService(),
+    brakingEventService: _FakeBrakingEventService(),
+  );
+}
+
 void main() {
   group('RoleSelectionScreen (F1 y F2)', () {
     testWidgets('shows both role entry buttons on startup', (tester) async {
@@ -64,7 +89,10 @@ void main() {
       addTearDown(accelerometerSource.dispose);
 
       await tester.pumpWidget(
-        LogisticaApp(accelerometerSource: accelerometerSource),
+        LogisticaApp(
+          accelerometerSource: accelerometerSource,
+          brakingRepository: _createFakeRepository(),
+        ),
       );
 
       expect(find.byType(RoleSelectionScreen), findsOneWidget);
@@ -79,7 +107,10 @@ void main() {
         addTearDown(accelerometerSource.dispose);
 
         await tester.pumpWidget(
-          LogisticaApp(accelerometerSource: accelerometerSource),
+          LogisticaApp(
+            accelerometerSource: accelerometerSource,
+            brakingRepository: _createFakeRepository(),
+          ),
         );
 
         await tester.tap(find.text('Entrar como conductor'));
@@ -114,6 +145,7 @@ void main() {
           LogisticaApp(
             positionTransmissionService: service,
             accelerometerSource: accelerometerSource,
+            brakingRepository: _createFakeRepository(),
           ),
         );
 
@@ -151,6 +183,7 @@ void main() {
           LogisticaApp(
             positionTransmissionService: service,
             accelerometerSource: accelerometerSource,
+            brakingRepository: _createFakeRepository(),
           ),
         );
 
@@ -191,6 +224,7 @@ void main() {
           LogisticaApp(
             positionTransmissionService: service,
             accelerometerSource: accelerometerSource,
+            brakingRepository: _createFakeRepository(),
           ),
         );
 

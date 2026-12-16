@@ -1,15 +1,28 @@
+import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/core/app_theme.dart';
+import 'package:logistica/data/repositories/braking_repository.dart';
 import 'package:logistica/data/sensors/accelerometer_source.dart';
 import 'package:logistica/data/sensors/real_accelerometer_source.dart';
+import 'package:logistica/data/sensors/simulated_accelerometer_source.dart';
+import 'package:logistica/data/sensors/switchable_accelerometer_source.dart';
+import 'package:logistica/data/services/braking_event_service.dart';
+import 'package:logistica/data/services/location_service.dart';
 import 'package:logistica/data/services/position_transmission_service.dart';
+import 'package:logistica/domain/braking_detector.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
 import 'package:logistica/viewmodels/driver_viewmodel.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
+import 'package:logistica/viewmodels/sensor_control_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await Supabase.initialize(
+    url: AppConstants.supabaseUrl,
+    publishableKey: AppConstants.supabaseAnonKey,
+  );
   runApp(const LogisticaApp());
 }
 
@@ -18,32 +31,73 @@ class LogisticaApp extends StatelessWidget {
     super.key,
     this.positionTransmissionService,
     this.accelerometerSource,
+    this.switchableSource,
+    this.brakingRepository,
+    this.brakingDetector,
   });
 
   final PositionTransmissionService? positionTransmissionService;
   final AccelerometerSource? accelerometerSource;
+  final SwitchableAccelerometerSource? switchableSource;
+  final BrakingRepository? brakingRepository;
+  final BrakingDetector? brakingDetector;
 
   @override
   Widget build(BuildContext context) {
+    final injectedSwitchable = switchableSource;
     final injectedSource = accelerometerSource;
+    final injectedRepository = brakingRepository;
 
     return MultiProvider(
       providers: [
-        if (injectedSource != null)
-          Provider<AccelerometerSource>.value(value: injectedSource)
-        else
-          Provider<AccelerometerSource>(
-            create: (_) => RealAccelerometerSource(),
+        if (injectedSwitchable != null)
+          Provider<SwitchableAccelerometerSource>.value(
+            value: injectedSwitchable,
+          )
+        else if (injectedSource != null)
+          Provider<SwitchableAccelerometerSource>(
+            create: (_) => SwitchableAccelerometerSource(
+              realSource: injectedSource,
+              simulatedSource: SimulatedAccelerometerSource(),
+              disposeRealSource: false,
+            ),
             dispose: (_, source) => source.dispose(),
+          )
+        else
+          Provider<SwitchableAccelerometerSource>(
+            create: (_) => SwitchableAccelerometerSource(
+              realSource: RealAccelerometerSource(),
+              simulatedSource: SimulatedAccelerometerSource(),
+            ),
+            dispose: (_, source) => source.dispose(),
+          ),
+        Provider<AccelerometerSource>(
+          create: (context) => context.read<SwitchableAccelerometerSource>(),
+        ),
+        if (injectedRepository != null)
+          Provider<BrakingRepository>.value(value: injectedRepository)
+        else
+          Provider<BrakingRepository>(
+            create: (_) => BrakingRepository(
+              locationService: const GeolocatorLocationService(),
+              brakingEventService: SupabaseBrakingEventService(),
+            ),
           ),
         ChangeNotifierProvider<RoleViewModel>(
           create: (_) => RoleViewModel(
             positionTransmissionService: positionTransmissionService,
           ),
         ),
+        ChangeNotifierProvider<SensorControlViewModel>(
+          create: (context) => SensorControlViewModel(
+            switchableSource: context.read<SwitchableAccelerometerSource>(),
+          ),
+        ),
         ChangeNotifierProvider<DriverViewModel>(
           create: (context) => DriverViewModel(
             accelerometerSource: context.read<AccelerometerSource>(),
+            brakingRepository: context.read<BrakingRepository>(),
+            brakingDetector: brakingDetector,
           ),
         ),
       ],

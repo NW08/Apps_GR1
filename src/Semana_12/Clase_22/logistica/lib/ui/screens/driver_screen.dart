@@ -1,4 +1,6 @@
 import 'package:logistica/models/app_role.dart';
+import 'package:logistica/models/braking_event.dart';
+import 'package:logistica/ui/widgets/sensor_simulator_panel.dart';
 import 'package:logistica/viewmodels/driver_viewmodel.dart';
 import 'package:logistica/viewmodels/role_viewmodel.dart';
 import 'package:material_ui/material_ui.dart';
@@ -51,6 +53,9 @@ class _DriverScreenState extends State<DriverScreen> {
     final driverViewModel = context.watch<DriverViewModel>();
     final reading = driverViewModel.currentReading;
     final sensorError = driverViewModel.sensorError;
+    final lastEvent = driverViewModel.lastRecordedEvent;
+    final saveError = driverViewModel.saveError;
+    final isSavingEvent = driverViewModel.isSavingEvent;
 
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
@@ -233,11 +238,150 @@ class _DriverScreenState extends State<DriverScreen> {
                         ),
                       ),
                     ),
+                    const SizedBox(height: 16),
+                    const SensorSimulatorPanel(),
+                    if (isSavingEvent ||
+                        lastEvent != null ||
+                        saveError != null) ...[
+                      const SizedBox(height: 16),
+                      _BrakingEventStatusCard(
+                        event: lastEvent,
+                        isSaving: isSavingEvent,
+                        saveError: saveError,
+                      ),
+                    ],
                   ],
                 ),
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _BrakingEventStatusCard extends StatelessWidget {
+  const _BrakingEventStatusCard({
+    required this.event,
+    required this.isSaving,
+    required this.saveError,
+  });
+
+  final BrakingEvent? event;
+  final bool isSaving;
+  final String? saveError;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final recordedEvent = event;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            if (isSaving)
+              Row(
+                children: [
+                  const SizedBox(
+                    width: 18,
+                    height: 18,
+                    child: CircularProgressIndicator(strokeWidth: 2),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Text(
+                      'Guardando frenazo...',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w600,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            if (saveError != null) ...[
+              if (isSaving) const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(12),
+                decoration: BoxDecoration(
+                  color: colorScheme.errorContainer,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: Row(
+                  children: [
+                    Icon(
+                      Icons.cloud_off_outlined,
+                      size: 20,
+                      color: colorScheme.onErrorContainer,
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        saveError!,
+                        style: theme.textTheme.bodySmall?.copyWith(
+                          color: colorScheme.onErrorContainer,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+            if (recordedEvent != null) ...[
+              if (isSaving || saveError != null) const SizedBox(height: 12),
+              Row(
+                children: [
+                  Icon(
+                    recordedEvent.isDangerousAlert
+                        ? Icons.report_problem_outlined
+                        : Icons.check_circle_outline,
+                    size: 22,
+                    color: recordedEvent.isDangerousAlert
+                        ? colorScheme.error
+                        : colorScheme.secondary,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      recordedEvent.isDangerousAlert
+                          ? 'Frenazo registrado (conducción peligrosa)'
+                          : 'Frenazo aislado guardado',
+                      style: theme.textTheme.titleSmall?.copyWith(
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'Intensidad: ${recordedEvent.magnitude.toStringAsFixed(2)} m/s²',
+                style: theme.textTheme.bodyMedium,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Lat: ${recordedEvent.latitude.toStringAsFixed(5)}, '
+                'Lng: ${recordedEvent.longitude.toStringAsFixed(5)}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                recordedEvent.notifiedSupervisor
+                    ? 'Aviso enviado al supervisor'
+                    : 'Sin aviso al supervisor',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: colorScheme.onSurfaceVariant,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ],
         ),
       ),
     );
