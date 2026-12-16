@@ -118,6 +118,7 @@ Thumbs.db
 /src/Semana_04/Clase_06/node_modules
 # poke versiona su android/ (identidad y firma); los artefactos los excluye su propio .gitignore
 !/src/Semana_04/Clase_06/poke/android/
+!/src/Semana_04/Clase_06/poke/android/gradle/wrapper/gradle-wrapper.jar
 /src/Semana_04/Clase_06/poke/node_modules
 /src/Semana_04/Clase_07/node_modules
 /src/Semana_04/Clase_07/explorer/android
@@ -170,6 +171,11 @@ Thumbs.db
 /src/Semana_10/Clase_19/poke_fl/macos
 /src/Semana_10/Clase_19/poke_fl/windows
 # FT_projects (subtree) versiona sus carpetas de plataforma; los artefactos de compilación se excluyen aquí y en el .gitignore de cada subproyecto
+!/src/Semana_11/Clase_20/FT_projects/*/android/
+!/src/Semana_11/Clase_20/FT_projects/*/ios/
+!/src/Semana_11/Clase_20/FT_projects/*/linux/
+!/src/Semana_11/Clase_20/FT_projects/*/macos/
+!/src/Semana_11/Clase_20/FT_projects/*/windows/
 /src/Semana_11/Clase_20/FT_projects/*/.dart_tool
 /src/Semana_11/Clase_20/FT_projects/*/build
 
