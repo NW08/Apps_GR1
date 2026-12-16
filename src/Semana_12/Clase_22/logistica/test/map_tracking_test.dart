@@ -18,6 +18,7 @@ import 'package:logistica/models/acceleration_reading.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/location_access_status.dart';
 import 'package:logistica/models/vehicle_position.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:logistica/ui/screens/role_selection_screen.dart';
@@ -71,16 +72,28 @@ class _ControllableLocationService implements LocationService {
   }
 
   @override
-  Future<GeoPoint?> getPermittedPosition() async {
-    if (!grantPermission || permittedPoints.isEmpty) {
-      return null;
+  Future<LocationFetchResult> fetchPermittedPositionWithStatus() async {
+    if (!grantPermission) {
+      return const LocationFetchResult(status: LocationAccessStatus.denied);
+    }
+    if (permittedPoints.isEmpty) {
+      return const LocationFetchResult(status: LocationAccessStatus.granted);
     }
     final point =
         permittedPoints[_index < permittedPoints.length
             ? _index
             : permittedPoints.length - 1];
     _index++;
-    return point;
+    return LocationFetchResult(
+      status: LocationAccessStatus.granted,
+      position: point,
+    );
+  }
+
+  @override
+  Future<GeoPoint?> getPermittedPosition() async {
+    final result = await fetchPermittedPositionWithStatus();
+    return result.position;
   }
 }
 

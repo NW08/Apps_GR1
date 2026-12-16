@@ -17,6 +17,7 @@ import 'package:logistica/models/acceleration_reading.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/models/chat_message.dart';
 import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/location_access_status.dart';
 import 'package:logistica/models/vehicle_position.dart';
 import 'package:logistica/ui/screens/driver_screen.dart';
 import 'package:logistica/ui/screens/supervisor_screen.dart';
@@ -66,6 +67,13 @@ class _SequentialLocationService implements LocationService {
 
   @override
   Future<GeoPoint?> getPermittedPosition() async => _points.first;
+
+  @override
+  Future<LocationFetchResult> fetchPermittedPositionWithStatus() async =>
+      LocationFetchResult(
+        status: LocationAccessStatus.granted,
+        position: _points.first,
+      );
 }
 
 class _FakeVehiclePositionService implements VehiclePositionService {

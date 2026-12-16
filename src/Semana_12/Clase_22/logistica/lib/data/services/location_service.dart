@@ -3,11 +3,14 @@ import 'dart:async';
 import 'package:geolocator/geolocator.dart';
 import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/models/geo_point.dart';
+import 'package:logistica/models/location_access_status.dart';
 
 abstract class LocationService {
   Future<GeoPoint> getCurrentPosition();
 
   Future<GeoPoint?> getPermittedPosition();
+
+  Future<LocationFetchResult> fetchPermittedPositionWithStatus();
 }
 
 class GeolocatorLocationService implements LocationService {
@@ -27,26 +30,36 @@ class GeolocatorLocationService implements LocationService {
 
   @override
   Future<GeoPoint> getCurrentPosition() async {
-    final point = await _readPositionWithPermission(timeout: timeout);
-    return point ?? _fallbackPosition;
+    final result = await _fetchPositionWithStatus(timeout: timeout);
+    return result.position ?? _fallbackPosition;
   }
 
   @override
-  Future<GeoPoint?> getPermittedPosition() {
-    return _readPositionWithPermission(timeout: permittedTimeout);
+  Future<GeoPoint?> getPermittedPosition() async {
+    final result = await fetchPermittedPositionWithStatus();
+    return result.position;
   }
 
-  Future<GeoPoint?> _readPositionWithPermission({
+  @override
+  Future<LocationFetchResult> fetchPermittedPositionWithStatus() {
+    return _fetchPositionWithStatus(timeout: permittedTimeout);
+  }
+
+  Future<LocationFetchResult> _fetchPositionWithStatus({
     required Duration timeout,
   }) async {
     final bool serviceEnabled;
     try {
       serviceEnabled = await Geolocator.isLocationServiceEnabled();
     } catch (_) {
-      return null;
+      return const LocationFetchResult(
+        status: LocationAccessStatus.serviceDisabled,
+      );
     }
     if (!serviceEnabled) {
-      return null;
+      return const LocationFetchResult(
+        status: LocationAccessStatus.serviceDisabled,
+      );
     }
 
     LocationPermission permission;
@@ -56,12 +69,21 @@ class GeolocatorLocationService implements LocationService {
         permission = await Geolocator.requestPermission();
       }
     } catch (_) {
-      return null;
+      return const LocationFetchResult(status: LocationAccessStatus.denied);
     }
 
+    if (permission == LocationPermission.deniedForever) {
+      return const LocationFetchResult(
+        status: LocationAccessStatus.deniedForever,
+      );
+    }
+    if (permission == LocationPermission.denied ||
+        permission == LocationPermission.unableToDetermine) {
+      return const LocationFetchResult(status: LocationAccessStatus.denied);
+    }
     if (permission != LocationPermission.whileInUse &&
         permission != LocationPermission.always) {
-      return null;
+      return const LocationFetchResult(status: LocationAccessStatus.denied);
     }
 
     try {
@@ -71,14 +93,25 @@ class GeolocatorLocationService implements LocationService {
           timeLimit: timeout,
         ),
       ).timeout(timeout);
-      return GeoPoint(
-        latitude: position.latitude,
-        longitude: position.longitude,
+      return LocationFetchResult(
+        status: LocationAccessStatus.granted,
+        position: GeoPoint(
+          latitude: position.latitude,
+          longitude: position.longitude,
+        ),
       );
     } on TimeoutException {
-      return _readLastKnownPosition();
+      final fallback = await _readLastKnownPosition();
+      return LocationFetchResult(
+        status: LocationAccessStatus.granted,
+        position: fallback,
+      );
     } catch (_) {
-      return _readLastKnownPosition();
+      final fallback = await _readLastKnownPosition();
+      return LocationFetchResult(
+        status: LocationAccessStatus.granted,
+        position: fallback,
+      );
     }
   }
 

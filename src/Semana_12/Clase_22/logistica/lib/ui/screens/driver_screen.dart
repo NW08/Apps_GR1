@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:logistica/models/app_role.dart';
 import 'package:logistica/models/braking_event.dart';
 import 'package:logistica/ui/widgets/sensor_simulator_panel.dart';
@@ -54,6 +56,10 @@ class _DriverScreenState extends State<DriverScreen> {
     final isSendingPositions = context.select<RoleViewModel, bool>(
       (roleViewModel) => roleViewModel.isSendingPositions,
     );
+    final locationPermissionMessage = context.select<RoleViewModel, String?>(
+      (roleViewModel) => roleViewModel.locationPermissionMessage,
+    );
+    final isLocationBlocked = locationPermissionMessage != null;
     final reading = driverViewModel.currentReading;
     final sensorError = driverViewModel.sensorError;
     final lastEvent = driverViewModel.lastRecordedEvent;
@@ -114,10 +120,14 @@ class _DriverScreenState extends State<DriverScreen> {
                                   if (isSendingPositions) ...[
                                     const SizedBox(height: 2),
                                     Text(
-                                      'Envío de posición activo (cada 15 s)',
+                                      isLocationBlocked
+                                          ? 'Envío de posición en pausa: sin permiso de ubicación'
+                                          : 'Envío de posición activo (cada 15 s)',
                                       style: theme.textTheme.bodySmall
                                           ?.copyWith(
-                                            color: colorScheme.secondary,
+                                            color: isLocationBlocked
+                                                ? colorScheme.error
+                                                : colorScheme.secondary,
                                             fontWeight: FontWeight.w600,
                                           ),
                                     ),
@@ -129,6 +139,19 @@ class _DriverScreenState extends State<DriverScreen> {
                         ),
                       ),
                     ),
+                    if (locationPermissionMessage != null) ...[
+                      const SizedBox(height: 16),
+                      _LocationPermissionNoticeCard(
+                        message: locationPermissionMessage,
+                        onRetry: () {
+                          unawaited(
+                            context
+                                .read<RoleViewModel>()
+                                .retryLocationPermission(),
+                          );
+                        },
+                      ),
+                    ],
                     const SizedBox(height: 16),
                     Card(
                       child: Padding(
@@ -273,6 +296,89 @@ class _DriverScreenState extends State<DriverScreen> {
               ),
             ),
           ),
+        ),
+      ),
+    );
+  }
+}
+
+class _LocationPermissionNoticeCard extends StatelessWidget {
+  const _LocationPermissionNoticeCard({
+    required this.message,
+    required this.onRetry,
+  });
+
+  final String message;
+  final VoidCallback onRetry;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+
+    return Card(
+      key: const Key('location-permission-notice'),
+      color: colorScheme.errorContainer,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+        side: BorderSide(color: colorScheme.error),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Icon(
+                  Icons.location_off_outlined,
+                  size: 22,
+                  color: colorScheme.onErrorContainer,
+                ),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    'Permiso de ubicación necesario',
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: colorScheme.onErrorContainer,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Text(
+              message,
+              style: theme.textTheme.bodySmall?.copyWith(
+                color: colorScheme.onErrorContainer,
+              ),
+            ),
+            const SizedBox(height: 12),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: OutlinedButton(
+                onPressed: onRetry,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 40),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 14,
+                    vertical: 8,
+                  ),
+                  foregroundColor: colorScheme.onErrorContainer,
+                  side: BorderSide(
+                    color: colorScheme.onErrorContainer,
+                    width: 1.2,
+                  ),
+                  textStyle: theme.textTheme.labelLarge?.copyWith(
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+                child: const Text('Reintentar permiso'),
+              ),
+            ),
+          ],
         ),
       ),
     );

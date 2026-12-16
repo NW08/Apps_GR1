@@ -2,12 +2,16 @@ import 'dart:async';
 
 import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/data/repositories/position_repository.dart';
+import 'package:logistica/models/location_access_status.dart';
 import 'package:logistica/models/vehicle_position.dart';
 
 abstract class PositionTransmissionService {
   bool get isSendingPositions;
+  LocationAccessStatus get locationAccessStatus;
+  Stream<LocationAccessStatus> get locationStatusStream;
   void startSendingPositions();
   void stopSendingPositions();
+  Future<void> retryLocationAccess();
 }
 
 class LocalPositionTransmissionService implements PositionTransmissionService {
@@ -15,6 +19,13 @@ class LocalPositionTransmissionService implements PositionTransmissionService {
 
   @override
   bool get isSendingPositions => _isSendingPositions;
+
+  @override
+  LocationAccessStatus get locationAccessStatus => LocationAccessStatus.unknown;
+
+  @override
+  Stream<LocationAccessStatus> get locationStatusStream =>
+      const Stream<LocationAccessStatus>.empty();
 
   @override
   void startSendingPositions() {
@@ -25,6 +36,9 @@ class LocalPositionTransmissionService implements PositionTransmissionService {
   void stopSendingPositions() {
     _isSendingPositions = false;
   }
+
+  @override
+  Future<void> retryLocationAccess() async {}
 }
 
 class PeriodicPositionTransmissionService
@@ -39,14 +53,24 @@ class PeriodicPositionTransmissionService
 
   final StreamController<VehiclePosition> _sentPositionsController =
       StreamController<VehiclePosition>.broadcast();
+  final StreamController<LocationAccessStatus> _statusController =
+      StreamController<LocationAccessStatus>.broadcast();
   Timer? _timer;
   VehiclePosition? _lastSentPosition;
+  LocationAccessStatus _locationAccessStatus = LocationAccessStatus.unknown;
   bool _isSendingPositions = false;
   bool _isDisposed = false;
   bool _isSendingTick = false;
 
   @override
   bool get isSendingPositions => _isSendingPositions;
+
+  @override
+  LocationAccessStatus get locationAccessStatus => _locationAccessStatus;
+
+  @override
+  Stream<LocationAccessStatus> get locationStatusStream =>
+      _statusController.stream;
 
   Stream<VehiclePosition> get sentPositions => _sentPositionsController.stream;
 
@@ -69,6 +93,13 @@ class PeriodicPositionTransmissionService
     _isSendingPositions = false;
     _timer?.cancel();
     _timer = null;
+    _updateLocationStatus(LocationAccessStatus.unknown);
+  }
+
+  @override
+  Future<void> retryLocationAccess() async {
+    if (_isDisposed || !_isSendingPositions) return;
+    await _sendTick();
   }
 
   void dispose() {
@@ -78,6 +109,17 @@ class PeriodicPositionTransmissionService
     if (!_sentPositionsController.isClosed) {
       unawaited(_ignoreError(_sentPositionsController.close()));
     }
+    if (!_statusController.isClosed) {
+      unawaited(_ignoreError(_statusController.close()));
+    }
+  }
+
+  void _updateLocationStatus(LocationAccessStatus status) {
+    if (_locationAccessStatus == status) return;
+    _locationAccessStatus = status;
+    if (!_isDisposed && !_statusController.isClosed) {
+      _statusController.add(status);
+    }
   }
 
   Future<void> _sendTick() async {
@@ -85,8 +127,11 @@ class PeriodicPositionTransmissionService
 
     _isSendingTick = true;
     try {
-      final saved = await _positionRepository.sendCurrentPositionIfPermitted();
-      if (_isDisposed || !_isSendingPositions || saved == null) return;
+      final result = await _positionRepository.sendCurrentPositionWithStatus();
+      if (_isDisposed || !_isSendingPositions) return;
+      _updateLocationStatus(result.status);
+      final saved = result.position;
+      if (saved == null) return;
       _lastSentPosition = saved;
       if (!_sentPositionsController.isClosed) {
         _sentPositionsController.add(saved);
