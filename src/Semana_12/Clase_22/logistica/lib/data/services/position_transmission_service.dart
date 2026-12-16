@@ -3,7 +3,6 @@ import 'dart:async';
 import 'package:logistica/core/app_constants.dart';
 import 'package:logistica/data/repositories/position_repository.dart';
 import 'package:logistica/models/location_access_status.dart';
-import 'package:logistica/models/vehicle_position.dart';
 
 abstract class PositionTransmissionService {
   bool get isSendingPositions;
@@ -51,12 +50,9 @@ class PeriodicPositionTransmissionService
   final PositionRepository _positionRepository;
   final Duration interval;
 
-  final StreamController<VehiclePosition> _sentPositionsController =
-      StreamController<VehiclePosition>.broadcast();
   final StreamController<LocationAccessStatus> _statusController =
       StreamController<LocationAccessStatus>.broadcast();
   Timer? _timer;
-  VehiclePosition? _lastSentPosition;
   LocationAccessStatus _locationAccessStatus = LocationAccessStatus.unknown;
   bool _isSendingPositions = false;
   bool _isDisposed = false;
@@ -72,10 +68,6 @@ class PeriodicPositionTransmissionService
   Stream<LocationAccessStatus> get locationStatusStream =>
       _statusController.stream;
 
-  Stream<VehiclePosition> get sentPositions => _sentPositionsController.stream;
-
-  VehiclePosition? get lastSentPosition => _lastSentPosition;
-
   @override
   void startSendingPositions() {
     if (_isDisposed || _isSendingPositions) return;
@@ -84,6 +76,11 @@ class PeriodicPositionTransmissionService
     // Ejecuta un primer envío inmediato para solicitar permiso y registrar el punto inicial.
     unawaited(_sendTick());
     _timer = Timer.periodic(interval, (_) {
+      // Evita reabrir el diálogo de permiso cada 15 s si ya fue denegado.
+      if (_locationAccessStatus == LocationAccessStatus.denied ||
+          _locationAccessStatus == LocationAccessStatus.deniedForever) {
+        return;
+      }
       unawaited(_sendTick());
     });
   }
@@ -106,9 +103,6 @@ class PeriodicPositionTransmissionService
     if (_isDisposed) return;
     _isDisposed = true;
     stopSendingPositions();
-    if (!_sentPositionsController.isClosed) {
-      unawaited(_ignoreError(_sentPositionsController.close()));
-    }
     if (!_statusController.isClosed) {
       unawaited(_ignoreError(_statusController.close()));
     }
@@ -130,12 +124,6 @@ class PeriodicPositionTransmissionService
       final result = await _positionRepository.sendCurrentPositionWithStatus();
       if (_isDisposed || !_isSendingPositions) return;
       _updateLocationStatus(result.status);
-      final saved = result.position;
-      if (saved == null) return;
-      _lastSentPosition = saved;
-      if (!_sentPositionsController.isClosed) {
-        _sentPositionsController.add(saved);
-      }
     } catch (_) {
       // Mantiene activo el temporizador ante errores temporales de red o GPS.
     } finally {

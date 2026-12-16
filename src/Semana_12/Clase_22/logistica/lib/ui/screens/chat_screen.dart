@@ -20,6 +20,7 @@ class _ChatScreenState extends State<ChatScreen> {
   final ScrollController _scrollController = ScrollController();
   ChatViewModel? _chatViewModel;
   int _lastMessageCount = 0;
+  double _lastBottomInset = 0;
 
   @override
   void initState() {
@@ -91,6 +92,7 @@ class _ChatScreenState extends State<ChatScreen> {
     final viewModel = context.watch<ChatViewModel>();
     final messages = viewModel.messages;
     final errorMessage = viewModel.errorMessage;
+    final bottomInset = MediaQuery.viewInsetsOf(context).bottom;
 
     if (messages.length != _lastMessageCount) {
       final shouldScroll = messages.length > _lastMessageCount;
@@ -99,6 +101,11 @@ class _ChatScreenState extends State<ChatScreen> {
         _scheduleScrollToBottom();
       }
     }
+
+    if (bottomInset > _lastBottomInset && messages.isNotEmpty) {
+      _scheduleScrollToBottom();
+    }
+    _lastBottomInset = bottomInset;
 
     return Scaffold(
       appBar: AppBar(title: Text('Chat — ${widget.currentRole.label}')),

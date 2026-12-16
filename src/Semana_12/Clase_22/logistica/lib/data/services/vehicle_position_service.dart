@@ -14,6 +14,8 @@ abstract class VehiclePositionService {
 class SupabaseVehiclePositionService implements VehiclePositionService {
   SupabaseVehiclePositionService({this._client});
 
+  static int _channelSequence = 0;
+
   final SupabaseClient? _client;
 
   SupabaseClient get _supabase => _client ?? Supabase.instance.client;
@@ -48,7 +50,7 @@ class SupabaseVehiclePositionService implements VehiclePositionService {
     controller = StreamController<VehiclePosition>.broadcast(
       onListen: () {
         final channelName =
-            'vehicle_positions_${tripId}_${DateTime.now().microsecondsSinceEpoch}';
+            'vehicle_positions_${tripId}_${DateTime.now().microsecondsSinceEpoch}_${++_channelSequence}';
         channel = _supabase
             .channel(channelName)
             .onPostgresChanges(

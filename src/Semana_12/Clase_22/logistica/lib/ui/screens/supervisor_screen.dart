@@ -77,6 +77,12 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
             : null);
     final errorMessage = viewModel.errorMessage;
 
+    final compactActionStyle = TextButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      visualDensity: VisualDensity.compact,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    );
+
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) {
@@ -86,16 +92,19 @@ class _SupervisorScreenState extends State<SupervisorScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
+          titleSpacing: 0,
           title: Text(AppRole.supervisor.label),
           actions: [
             TextButton.icon(
               key: const Key('open-chat-button'),
               onPressed: () => _openChat(context),
+              style: compactActionStyle,
               icon: const Icon(Icons.chat_bubble_outline),
               label: const Text('Chat'),
             ),
             TextButton.icon(
               onPressed: () => _exitRole(context),
+              style: compactActionStyle,
               icon: const Icon(Icons.logout),
               label: const Text('Salir'),
             ),

@@ -21,7 +21,8 @@ Aplicación móvil desarrollada en **Flutter** con **Supabase (PostgreSQL + Real
 
 - **Matriz de verificación:** [`logistica/VERIFICACION.md`](./logistica/VERIFICACION.md)
 - **Evidencias (capturas de pantalla):** [`logistica/evidencias/`](./logistica/evidencias/)
-- **APK Release:** _pendiente de compilación (`logistica/app-release.apk`) y publicación en GitHub Releases de [`NW08/Prueba_Autos`](https://github.com/NW08/Prueba_Autos)._
+- **Documentación completa de la aplicación:** [`logistica/README.md`](./logistica/README.md)
+- **APK Release:** [`logistica/app-release.apk`](./logistica/app-release.apk) y [GitHub Releases (`NW08/Prueba_Autos`)](https://github.com/NW08/Prueba_Autos/releases)
 
 ---
 
@@ -113,7 +114,7 @@ flutter test
 Registro resumido de las decisiones técnicas tomadas junto con apoyo de IA durante el diseño y desarrollo del proyecto:
 
 - **Arquitectura (MVVM):** se evaluaron alternativas frente a los requisitos de separación de responsabilidades y se decidió usar MVVM con `provider` y `ChangeNotifier`, manteniendo el cambio entre sensor real y simulador fuera de la interfaz (`SwitchableAccelerometerSource`) para que la pantalla sea independiente de la fuente.
-- **API de rutas:** se compararon servicios basados en OpenStreetMap priorizando disponibilidad sin clave API para la defensa; se optó por encadenar OSRM (FOSSGIS y servidor público OSRM) con respaldo de Valhalla en modo OSRM y cálculo local Haversine si falla la red.
+- **API de rutas:** se compararon servicios basados en OpenStreetMap priorizando disponibilidad sin clave API para la defensa; se optó por encadenar tres motores públicos (FOSSGIS OSRM, Project OSRM y FOSSGIS Valhalla en modo OSRM) con manejo explícito de fallo para cumplir el escenario de error de API.
 - **Reutilización de base propia:** se decidió aprovechar patrones ya probados en proyectos anteriores del repositorio (`crash_sos` para geolocalización, manejo de errores y estructura de sensores; `novaSync` para publicación Realtime en Supabase), eliminando todo lo ajeno al alcance de la prueba.
 - **Base de datos y verificación:** el proyecto de Supabase fue creado y configurado directamente por el autor (incluyendo la ejecución manual de scripts SQL en el SQL Editor) y cada funcionalidad se valida en modo simulado y real en [`VERIFICACION.md`](./VERIFICACION.md).
 

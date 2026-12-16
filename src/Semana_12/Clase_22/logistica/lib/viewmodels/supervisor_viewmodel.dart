@@ -91,7 +91,7 @@ class SupervisorViewModel extends ChangeNotifier {
       (message) {
         if (_isDisposed || !_isMonitoring) return;
         _mergeMessage(message);
-        _chatMessages.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+        _chatMessages.sort(_compareMessages);
         _errorMessage = null;
         notifyListeners();
       },
@@ -214,7 +214,7 @@ class SupervisorViewModel extends ChangeNotifier {
       for (final message in messages) {
         _mergeMessage(message);
       }
-      _chatMessages.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+      _chatMessages.sort(_compareMessages);
 
       if (latestPosition != null) {
         final current = _vehiclePosition;
@@ -259,6 +259,12 @@ class SupervisorViewModel extends ChangeNotifier {
       return;
     }
     _chatMessages.add(message);
+  }
+
+  int _compareMessages(ChatMessage a, ChatMessage b) {
+    final byTimestamp = a.createdAt.compareTo(b.createdAt);
+    if (byTimestamp != 0) return byTimestamp;
+    return (a.id ?? '').compareTo(b.id ?? '');
   }
 
   @override

@@ -14,6 +14,8 @@ abstract class BrakingEventService {
 class SupabaseBrakingEventService implements BrakingEventService {
   SupabaseBrakingEventService({this._client});
 
+  static int _channelSequence = 0;
+
   final SupabaseClient? _client;
 
   SupabaseClient get _supabase => _client ?? Supabase.instance.client;
@@ -50,7 +52,7 @@ class SupabaseBrakingEventService implements BrakingEventService {
     controller = StreamController<BrakingEvent>.broadcast(
       onListen: () {
         final channelName =
-            'braking_alerts_${tripId}_${DateTime.now().microsecondsSinceEpoch}';
+            'braking_alerts_${tripId}_${DateTime.now().microsecondsSinceEpoch}_${++_channelSequence}';
         channel = _supabase
             .channel(channelName)
             .onPostgresChanges(

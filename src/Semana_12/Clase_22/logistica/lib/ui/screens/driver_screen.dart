@@ -77,6 +77,12 @@ class _DriverScreenState extends State<DriverScreen> {
     final saveError = driverViewModel.saveError;
     final isSavingEvent = driverViewModel.isSavingEvent;
 
+    final compactActionStyle = TextButton.styleFrom(
+      padding: const EdgeInsets.symmetric(horizontal: 8),
+      visualDensity: VisualDensity.compact,
+      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+    );
+
     return PopScope(
       onPopInvokedWithResult: (didPop, _) {
         if (didPop) {
@@ -86,16 +92,19 @@ class _DriverScreenState extends State<DriverScreen> {
       },
       child: Scaffold(
         appBar: AppBar(
+          titleSpacing: 0,
           title: Text(AppRole.driver.label),
           actions: [
             TextButton.icon(
               key: const Key('open-chat-button'),
               onPressed: () => _openChat(context),
+              style: compactActionStyle,
               icon: const Icon(Icons.chat_bubble_outline),
               label: const Text('Chat'),
             ),
             TextButton.icon(
               onPressed: () => _exitRole(context),
+              style: compactActionStyle,
               icon: const Icon(Icons.logout),
               label: const Text('Salir'),
             ),
@@ -573,12 +582,16 @@ class _AxisReadingBox extends StatelessWidget {
         borderRadius: BorderRadius.circular(10),
         border: Border.all(color: colorScheme.outlineVariant),
       ),
-      child: Text(
-        label,
-        textAlign: TextAlign.center,
-        style: theme.textTheme.bodyMedium?.copyWith(
-          fontWeight: FontWeight.w600,
-          color: colorScheme.onSurface,
+      child: FittedBox(
+        fit: BoxFit.scaleDown,
+        child: Text(
+          label,
+          maxLines: 1,
+          textAlign: TextAlign.center,
+          style: theme.textTheme.bodyMedium?.copyWith(
+            fontWeight: FontWeight.w600,
+            color: colorScheme.onSurface,
+          ),
         ),
       ),
     );

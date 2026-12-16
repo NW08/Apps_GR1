@@ -14,6 +14,8 @@ abstract class ChatMessageService {
 class SupabaseChatMessageService implements ChatMessageService {
   SupabaseChatMessageService({this._client});
 
+  static int _channelSequence = 0;
+
   final SupabaseClient? _client;
 
   SupabaseClient get _supabase => _client ?? Supabase.instance.client;
@@ -34,9 +36,9 @@ class SupabaseChatMessageService implements ChatMessageService {
         .from('chat_messages')
         .select()
         .eq('trip_id', tripId)
-        .order('created_at', ascending: true)
+        .order('created_at', ascending: false)
         .limit(100);
-    return rows.map(ChatMessage.fromMap).toList();
+    return rows.reversed.map(ChatMessage.fromMap).toList();
   }
 
   @override
@@ -47,7 +49,7 @@ class SupabaseChatMessageService implements ChatMessageService {
     controller = StreamController<ChatMessage>.broadcast(
       onListen: () {
         final channelName =
-            'chat_messages_${tripId}_${DateTime.now().microsecondsSinceEpoch}';
+            'chat_messages_${tripId}_${DateTime.now().microsecondsSinceEpoch}_${++_channelSequence}';
         channel = _supabase
             .channel(channelName)
             .onPostgresChanges(

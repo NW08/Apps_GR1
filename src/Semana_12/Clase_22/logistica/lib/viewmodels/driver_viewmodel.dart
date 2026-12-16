@@ -47,6 +47,7 @@ class DriverViewModel extends ChangeNotifier {
 
     _isMonitoring = true;
     _sensorError = null;
+    _saveError = null;
     _currentReading = AccelerationReading.zero(
       _accelerometerSource.currentMode,
     );

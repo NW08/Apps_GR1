@@ -457,5 +457,63 @@ void main() {
         await tester.pumpAndSettle();
       },
     );
+
+    testWidgets(
+      'periodic 15 s timer skips automatic permission check while denied until retry is tapped',
+      (tester) async {
+        final accelerometerSource = _FakeAccelerometerSource();
+        final locationService = _ConfigurableLocationService(
+          status: LocationAccessStatus.denied,
+        );
+        final positionService = _InMemoryVehiclePositionService();
+        final positionRepository = PositionRepository(
+          locationService: locationService,
+          vehiclePositionService: positionService,
+        );
+        addTearDown(() {
+          accelerometerSource.dispose();
+          positionService.dispose();
+        });
+
+        await tester.pumpWidget(
+          LogisticaApp(
+            accelerometerSource: accelerometerSource,
+            brakingRepository: BrakingRepository(
+              locationService: locationService,
+              brakingEventService: _InMemoryBrakingEventService(),
+            ),
+            chatRepository: ChatRepository(
+              chatMessageService: _FakeChatMessageService(),
+            ),
+            positionRepository: positionRepository,
+            routeRepository: _createFakeRouteRepository(),
+            showMapTiles: false,
+          ),
+        );
+
+        await tester.tap(find.text('Entrar como conductor'));
+        await tester.pumpAndSettle();
+
+        expect(locationService.statusCheckCalls, 1);
+
+        // Avanza dos ciclos de 15 s sin provocar nuevos diálogos automáticos.
+        await tester.pump(AppConstants.positionUpdateInterval);
+        await tester.pump(AppConstants.positionUpdateInterval);
+        expect(locationService.statusCheckCalls, 1);
+
+        final retryButton = find.widgetWithText(
+          OutlinedButton,
+          'Reintentar permiso',
+        );
+        expect(retryButton, findsOneWidget);
+        await tester.tap(retryButton);
+        await tester.pumpAndSettle();
+
+        expect(locationService.statusCheckCalls, 2);
+
+        await tester.tap(find.text('Salir'));
+        await tester.pumpAndSettle();
+      },
+    );
   });
 }
