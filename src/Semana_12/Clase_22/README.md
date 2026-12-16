@@ -19,8 +19,8 @@ Aplicación móvil desarrollada en **Flutter** con **Supabase (PostgreSQL + Real
 
 ## Entregables y Verificación
 
-- **Matriz de verificación:** [`VERIFICACION.md`](./VERIFICACION.md)
-- **Evidencias (capturas de pantalla):** [`evidencias/`](./evidencias/)
+- **Matriz de verificación:** [`logistica/VERIFICACION.md`](./logistica/VERIFICACION.md)
+- **Evidencias (capturas de pantalla):** [`logistica/evidencias/`](./logistica/evidencias/)
 - **APK Release:** _pendiente de compilación (`logistica/app-release.apk`) y publicación en GitHub Releases de [`NW08/Prueba_Autos`](https://github.com/NW08/Prueba_Autos)._
 
 ---
@@ -84,10 +84,10 @@ flutter build apk --release
 
 | Componente / Archivo | Responsabilidad                                                                                   |
 | -------------------- | ------------------------------------------------------------------------------------------------- |
-| `README.md`          | Documentación general de la prueba práctica, requisitos, instalación y estructura.                |
-| `VERIFICACION.md`    | Registro de verificación por funcionalidad y escenario en modo simulado y real con evidencia.     |
-| `evidencias/`        | Capturas de pantalla que respaldan cada escenario verificado.                                     |
-| `logistica/`         | Aplicación Flutter con arquitectura MVVM, OpenStreetMap, Supabase Realtime y simulador de sensor. |
+| `README.md`                | Documentación general de la clase y enlaces a la aplicación y entregables.                          |
+| `logistica/VERIFICACION.md` | Registro de verificación por funcionalidad y escenario en modo simulado y real con evidencia.      |
+| `logistica/evidencias/`    | Capturas de pantalla que respaldan cada escenario verificado.                                       |
+| `logistica/`               | Aplicación Flutter autocontenida (MVVM, OpenStreetMap, Supabase Realtime, simulador y APK release). |
 
 ---
 

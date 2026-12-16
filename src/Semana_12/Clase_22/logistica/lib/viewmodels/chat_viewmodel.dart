@@ -12,6 +12,7 @@ class ChatViewModel extends ChangeNotifier {
 
   StreamSubscription<ChatMessage>? _messageSubscription;
   final List<ChatMessage> _messages = <ChatMessage>[];
+  int _listenGeneration = 0;
   bool _isLoading = false;
   bool _isSending = false;
   bool _isListening = false;
@@ -27,6 +28,7 @@ class ChatViewModel extends ChangeNotifier {
   void startListening() {
     if (_isDisposed || _isListening) return;
 
+    final generation = ++_listenGeneration;
     _isListening = true;
     _isLoading = true;
     _errorMessage = null;
@@ -34,20 +36,24 @@ class ChatViewModel extends ChangeNotifier {
 
     _messageSubscription = _chatRepository.watchMessages().listen(
       (message) {
-        if (_isDisposed || !_isListening) return;
+        if (_isDisposed || !_isListening || generation != _listenGeneration) {
+          return;
+        }
         _upsertMessage(message);
         _errorMessage = null;
         notifyListeners();
       },
       onError: (Object _) {
-        if (_isDisposed || !_isListening) return;
+        if (_isDisposed || !_isListening || generation != _listenGeneration) {
+          return;
+        }
         _errorMessage = 'No se pudo conectar con el chat en tiempo real.';
         notifyListeners();
       },
     );
 
     notifyListeners();
-    unawaited(_loadInitialMessages());
+    unawaited(_loadInitialMessages(generation));
   }
 
   Future<bool> sendMessage({
@@ -87,6 +93,7 @@ class ChatViewModel extends ChangeNotifier {
   }
 
   void stopListening({bool notify = true}) {
+    _listenGeneration++;
     final cancelFuture = _messageSubscription?.cancel();
     _messageSubscription = null;
     if (cancelFuture != null) {
@@ -102,19 +109,23 @@ class ChatViewModel extends ChangeNotifier {
     }
   }
 
-  Future<void> _loadInitialMessages() async {
+  Future<void> _loadInitialMessages(int generation) async {
     try {
       final fetched = await _chatRepository.fetchMessages();
-      if (_isDisposed || !_isListening) return;
+      if (_isDisposed || !_isListening || generation != _listenGeneration) {
+        return;
+      }
       for (final message in fetched) {
         _upsertMessage(message);
       }
       _errorMessage = null;
     } catch (_) {
-      if (_isDisposed || !_isListening) return;
+      if (_isDisposed || !_isListening || generation != _listenGeneration) {
+        return;
+      }
       _errorMessage = 'No se pudieron cargar los mensajes del chat.';
     } finally {
-      if (!_isDisposed && _isListening) {
+      if (!_isDisposed && _isListening && generation == _listenGeneration) {
         _isLoading = false;
         notifyListeners();
       }
@@ -127,12 +138,18 @@ class ChatViewModel extends ChangeNotifier {
       final existingIndex = _messages.indexWhere((item) => item.id == id);
       if (existingIndex != -1) {
         _messages[existingIndex] = message;
-        _messages.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+        _messages.sort(_compareMessages);
         return;
       }
     }
     _messages.add(message);
-    _messages.sort((a, b) => a.createdAt.compareTo(b.createdAt));
+    _messages.sort(_compareMessages);
+  }
+
+  int _compareMessages(ChatMessage a, ChatMessage b) {
+    final byTimestamp = a.createdAt.compareTo(b.createdAt);
+    if (byTimestamp != 0) return byTimestamp;
+    return (a.id ?? '').compareTo(b.id ?? '');
   }
 
   @override
