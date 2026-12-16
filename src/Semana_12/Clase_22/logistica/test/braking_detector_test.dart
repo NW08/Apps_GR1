@@ -161,5 +161,132 @@ void main() {
       expect(second!.isDangerousDriving, isTrue);
       expect(second.peakMagnitude, 14.0);
     });
+
+    test('exact window boundary: 59.999s is dangerous and 60.000s is isolated', () {
+      final dangerousDetector = BrakingDetector();
+      expect(dangerousDetector.processReading(_reading(11.0, baseTime)), isNull);
+      final firstDangerousBase = dangerousDetector.processReading(
+        _reading(12.0, baseTime.add(const Duration(milliseconds: 180))),
+      );
+      expect(firstDangerousBase, isNotNull);
+      expect(firstDangerousBase!.isDangerousDriving, isFalse);
+
+      final t1 = firstDangerousBase.detectedAt;
+      final at59999 = t1.add(const Duration(seconds: 59, milliseconds: 999));
+      expect(
+        dangerousDetector.processReading(
+          _reading(11.0, at59999.subtract(const Duration(milliseconds: 180))),
+        ),
+        isNull,
+      );
+      final insideBoundary = dangerousDetector.processReading(
+        _reading(12.5, at59999),
+      );
+      expect(insideBoundary, isNotNull);
+      expect(insideBoundary!.isDangerousDriving, isTrue);
+
+      final isolatedDetector = BrakingDetector();
+      expect(isolatedDetector.processReading(_reading(11.0, baseTime)), isNull);
+      final firstIsolatedBase = isolatedDetector.processReading(
+        _reading(12.0, baseTime.add(const Duration(milliseconds: 180))),
+      );
+      expect(firstIsolatedBase, isNotNull);
+
+      final at60000 = firstIsolatedBase!.detectedAt.add(
+        const Duration(seconds: 60),
+      );
+      expect(
+        isolatedDetector.processReading(
+          _reading(11.0, at60000.subtract(const Duration(milliseconds: 180))),
+        ),
+        isNull,
+      );
+      final onBoundary = isolatedDetector.processReading(
+        _reading(12.5, at60000),
+      );
+      expect(onBoundary, isNotNull);
+      expect(onBoundary!.isDangerousDriving, isFalse);
+    });
+
+    test('three brakes spaced > 1 minute apart are all isolated', () {
+      final detector = BrakingDetector();
+
+      expect(detector.processReading(_reading(11.0, baseTime)), isNull);
+      final first = detector.processReading(
+        _reading(12.0, baseTime.add(const Duration(milliseconds: 180))),
+      );
+      expect(first, isNotNull);
+      expect(first!.isDangerousDriving, isFalse);
+
+      final secondStart = baseTime.add(const Duration(seconds: 61));
+      expect(detector.processReading(_reading(11.5, secondStart)), isNull);
+      final second = detector.processReading(
+        _reading(13.0, secondStart.add(const Duration(milliseconds: 180))),
+      );
+      expect(second, isNotNull);
+      expect(second!.isDangerousDriving, isFalse);
+
+      final thirdStart = baseTime.add(const Duration(seconds: 122));
+      expect(detector.processReading(_reading(10.5, thirdStart)), isNull);
+      final third = detector.processReading(
+        _reading(12.2, thirdStart.add(const Duration(milliseconds: 180))),
+      );
+      expect(third, isNotNull);
+      expect(third!.isDangerousDriving, isFalse);
+    });
+
+    test('brake > 1 minute after a dangerous pair recovers as isolated', () {
+      final detector = BrakingDetector();
+
+      expect(detector.processReading(_reading(11.0, baseTime)), isNull);
+      final first = detector.processReading(
+        _reading(11.8, baseTime.add(const Duration(milliseconds: 180))),
+      );
+      expect(first, isNotNull);
+      expect(first!.isDangerousDriving, isFalse);
+
+      final secondStart = baseTime.add(const Duration(seconds: 10));
+      expect(detector.processReading(_reading(12.0, secondStart)), isNull);
+      final second = detector.processReading(
+        _reading(13.5, secondStart.add(const Duration(milliseconds: 180))),
+      );
+      expect(second, isNotNull);
+      expect(second!.isDangerousDriving, isTrue);
+
+      final thirdStart = baseTime.add(const Duration(seconds: 75));
+      expect(detector.processReading(_reading(11.2, thirdStart)), isNull);
+      final third = detector.processReading(
+        _reading(12.4, thirdStart.add(const Duration(milliseconds: 180))),
+      );
+      expect(third, isNotNull);
+      expect(third!.isDangerousDriving, isFalse);
+    });
+
+    test('does not double-trigger when timestamp advances cleanly after a brake', () {
+      final detector = BrakingDetector();
+
+      expect(detector.processReading(_reading(12.0, baseTime)), isNull);
+      final first = detector.processReading(
+        _reading(13.0, baseTime.add(const Duration(milliseconds: 180))),
+      );
+      expect(first, isNotNull);
+      expect(first!.isDangerousDriving, isFalse);
+
+      // Muestra residual durante el cooldown no debe dejar candidato pendiente.
+      expect(
+        detector.processReading(
+          _reading(14.0, baseTime.add(const Duration(milliseconds: 300))),
+        ),
+        isNull,
+      );
+
+      final nextStart = baseTime.add(const Duration(seconds: 61));
+      expect(detector.processReading(_reading(12.5, nextStart)), isNull);
+      final second = detector.processReading(
+        _reading(13.2, nextStart.add(const Duration(milliseconds: 180))),
+      );
+      expect(second, isNotNull);
+      expect(second!.isDangerousDriving, isFalse);
+    });
   });
 }

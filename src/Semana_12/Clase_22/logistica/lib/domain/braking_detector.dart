@@ -61,7 +61,7 @@ class BrakingDetector {
     }
 
     _recentBrakes.removeWhere(
-      (timestamp) => reading.timestamp.difference(timestamp) > dangerousWindow,
+      (timestamp) => reading.timestamp.difference(timestamp) >= dangerousWindow,
     );
     final isDangerousDriving = _recentBrakes.isNotEmpty;
 
